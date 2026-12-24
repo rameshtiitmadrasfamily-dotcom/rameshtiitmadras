@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Site Status">
+<meta name="format-detection" content="telephone=no">
+<title>Temporary establishments: daily status</title>
+<style>
+:root{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mu:#6b6a66;--bd:#dedcd1;--ac:#185fa5;--acb:#e6f1fb;--c1:#e6f1fb;--c1t:#185fa5;--c2:#faeeda;--c2t:#854f0b;--c3:#eaf3de;--c3t:#3b6d11;--su:#e8e6df;--bad:#d64545;--badb:#fcebeb;--ok:#3b9d3b;--warn:#e29a12}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1e1d;--card:#2b2a28;--tx:#f2f1ec;--mu:#a7a59d;--bd:#444340;--ac:#85b7eb;--acb:#0c447c;--c1:#0c447c;--c1t:#b5d4f4;--c2:#633806;--c2t:#fac775;--c3:#27500a;--c3t:#c0dd97;--su:#3a3936;--badb:#791f1f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:600px;margin:0 auto;padding:16px 12px 48px}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+h2.sh{font-size:15px;font-weight:600;margin:18px 2px 8px;color:var(--ac)}
+.f{background:var(--card);border:0.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.f label,.f .l{display:block;font-size:15px;font-weight:500;margin:0 0 6px}
+.m{font-size:12px;color:var(--mu);margin:0 0 4px}
+.sm{font-size:13px;color:var(--mu);margin:0 0 8px}
+input[type=text],input[type=date],input[type=number]{width:100%;font:inherit;padding:9px 10px;border:0.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+button{font:inherit}
+.hr{display:flex;gap:8px}.hr button{padding:9px 14px;border-radius:8px;border:0.5px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+.hl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hl span{font-size:13px;background:var(--acb);color:var(--ac);border-radius:8px;padding:4px 8px}
+.hl span button{border:0;background:none;color:inherit;cursor:pointer;padding:0 0 0 6px}
+.lg{font-size:12px;color:var(--mu);margin-top:6px}
+/* heat map */
+.hm{display:grid;align-items:center;gap:2px}
+.hmh{font-size:9px;color:var(--mu);height:12px;white-space:nowrap;overflow:visible;position:relative}
+.rw{display:grid;gap:2px;align-items:center;width:100%;background:none;border:0;border-radius:6px;padding:3px 0;color:var(--tx);cursor:pointer;text-align:left}
+.rw:hover,.rw:focus-visible{background:var(--bg)}
+.rn{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+.rn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rn.e{color:var(--mu)}
+.dt{width:10px;height:10px;border-radius:50%;flex:none;background:var(--su)}
+.dt.g{background:var(--ok)}.dt.a{background:var(--warn)}.dt.r{background:var(--bad)}
+.cl{height:18px;border-radius:3px;background:var(--su);opacity:.45;min-width:0}
+.cl.on{opacity:1}.cl.tdy{box-shadow:0 0 0 1.5px var(--tx)}
+.rf{font-size:11px;color:var(--mu);text-align:right}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.kp div{border-radius:10px;padding:8px 6px;text-align:center}
+.kp b{display:block;font-size:20px;font-weight:600;line-height:1.2}.kp span{font-size:11px}
+.k1{background:var(--c3);color:var(--c3t)}.k2{background:var(--c2);color:var(--c2t)}.k3{background:var(--badb);color:var(--bad)}
+/* groups and items */
+.gp{background:var(--card);border:0.5px solid var(--bd);border-radius:12px;margin:0 0 8px;overflow:hidden}
+.gp.fl{box-shadow:0 0 0 2px var(--ac)}
+.gh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;background:none;border:0;color:var(--tx);cursor:pointer;text-align:left;font-weight:500;font-size:15px}
+.gh .t{flex:1;min-width:0}.gh .s{font-size:12px;color:var(--mu);font-weight:400}
+.gb{border-top:0.5px solid var(--bd)}
+.it{border-top:0.5px solid var(--bd)}.it:first-child{border-top:0}
+.ih{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;background:none;border:0;color:var(--tx);cursor:pointer;text-align:left;font-size:14px}
+.ih .t{flex:1;min-width:0}.ih .s{font-size:11px;color:var(--mu);white-space:nowrap}
+.s.bad{color:var(--bad)}.s.ok{color:var(--ok)}.s.warn{color:var(--warn)}
+.ib{padding:2px 14px 14px}
+.c{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.c button{font-size:13px;padding:7px 10px;border:0.5px solid var(--bd);border-radius:8px;background:transparent;color:var(--tx);cursor:pointer}
+.c button[aria-pressed=true]{background:var(--acb);border-color:var(--ac);color:var(--ac)}
+.o{margin-bottom:8px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.td{font:inherit;font-size:12px;border:0;background:none;color:var(--ac);cursor:pointer;padding:2px 0}
+.pf{border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:14px;background:var(--c3);color:var(--c3t)}
+.pf.n{background:var(--su);color:var(--mu)}
+.vr{font-size:13px;margin-top:6px;min-height:1em}.vr.bad{color:var(--bad)}.vr.ok{color:var(--ok)}.vr.warn{color:var(--warn)}
+.gf{padding:12px 14px;border-top:0.5px solid var(--bd)}
+textarea{width:100%;min-height:120px;font:inherit;font-size:13px;padding:9px 10px;border:0.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);resize:vertical}
+.g{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.g a,.g button{font-size:15px;padding:10px 14px;border-radius:8px;border:0.5px solid var(--ac);background:var(--ac);color:var(--bg);text-decoration:none;cursor:pointer}
+.g button{background:transparent;color:var(--ac)}
+.g a[aria-disabled=true]{opacity:.4;pointer-events:none}
+.st{font-size:13px;color:var(--mu);margin:8px 0 0;min-height:1.2em}
+#pimg{width:100%;border-radius:8px;border:0.5px solid var(--bd);margin-top:10px}
+.bk{font-size:12px;border:0;background:none;color:var(--ac);cursor:pointer;padding:0;margin-top:8px}
+
+html{-webkit-text-size-adjust:100%}
+main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(48px,env(safe-area-inset-bottom))}
+.tip{background:var(--acb);border-color:var(--ac);font-size:14px;color:var(--tx)}
+.tip b{color:var(--ac)}
+.ios input[type=date],.ios input[type=number],.ios input[type=text]{min-height:44px;border-radius:8px}
+.ios input[type=date]{display:block;text-align:left;-webkit-appearance:none;appearance:none}
+.ios input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+.ios button,.ios .g a{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.android button,.android .g a{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Temporary establishments: daily status</h1>
+<p class="sub">Open a section, tap an item, fill what you know: status, planned start, days, actual dates, remarks. Planned finish comes automatically (Sundays and listed holidays skipped). Then tap Send to WhatsApp for that section.</p>
+
+<div class="f tip" id="tip"></div>
+
+<div class="f" id="dash"></div>
+
+<div class="f"><label for="nm">Your name</label><input id="nm" type="text" autocomplete="off" placeholder="Name"></div>
+
+<div class="f"><div class="l">Holidays to skip (optional)</div>
+<p class="m">Add public or site holidays in your work period. Sundays are always skipped.</p>
+<div class="hr"><input id="hd" type="date" aria-label="Holiday date"><button id="ha" type="button">Add</button></div>
+<div id="hl" class="hl"></div></div>
+
+<div class="f" id="pjc"></div>
+
+<div id="gs"></div>
+
+<div class="f"><div class="l">All sections together</div>
+<p class="m">One message with every section you filled. A message you paste in WhatsApp can be up to 65,536 characters, so Copy is the reliable way for the full update. The Send link is only for shorter text.</p>
+<div class="g"><button id="co" type="button" style="background:var(--ac);color:var(--bg)">Copy all and open WhatsApp</button><button id="ca" type="button">Copy all sections</button><a id="sa" href="#" target="_blank" rel="noopener" aria-disabled="true">Send all as link</a></div>
+<p id="sn" class="m" style="margin-top:8px" aria-live="polite"></p>
+<div class="l" style="margin-top:14px">For key leaders: whole progress at a glance</div>
+<p class="m">The image has the dashboard and the items needing attention. The report is a file with every filled item. Your phone will ask where to share it; choose WhatsApp and the group.</p>
+<div class="g"><button id="si" type="button">Share progress image</button><button id="sr" type="button">Share report file (HTML)</button></div>
+<img id="pimg" alt="Progress image preview" hidden>
+<p id="st" class="st" aria-live="polite"></p>
+<div class="g"><button id="cl" type="button">Clear all</button></div></div>
+
+<script>
+var DEFPLAT="ios";
+var PLAT=(function(){var u=navigator.userAgent||"";if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return "ios";if(/Android/.test(u))return "android";return DEFPLAT})();
+document.documentElement.classList.add(PLAT);
+//PURE
+function pad(n){return (n<10?"0":"")+n}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmt(v){if(!v)return "";var p=v.split("-");return (+p[2])+" "+MN[+p[1]-1]+" "+p[0]}
+function isWork(d,hol){return d.getDay()!==0&&hol.indexOf(iso(d))<0}
+function dd(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function calc(start,dur,hol){
+ var n=parseInt(dur,10);if(!start||!(n>0))return null;
+ var c=pd(start),r=n,g=0,first=null;
+ while(g++<4000){
+  if(isWork(c,hol)){if(!first)first=new Date(c);r--;if(r<=0)break}
+  c.setDate(c.getDate()+1)}
+ return {fin:c,shifted:iso(first)!==start,first:first}}
+//ENDPURE
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function $(i){return document.getElementById(i)}
+function dm(d){return d.getDate()+" "+MN[d.getMonth()]}
+var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());var TI=iso(today);
+
+var ST=["Not started","In progress","Completed","Waiting for approval","At risk of delay","Need HO help"];
+var PL=["Location identified (existing / new)","Clearances (CoI / environmental)","Permit for operation","Transit","Delivery at site","Erection","Calibration","Commissioning","Production start"];
+var G=[
+{label:"1. Site office and lab",title:"Site office and lab",pre:"1.",items:["Location identification and survey","Site office","QA/QC lab setup","Testing list identified","Testing machines (existing / new)","Machines delivery at site","Store and stockyard","Employer's office and accommodation"]}];
+["Crusher","Batching plant","WMM plant","Hot-mix plant","Sand washing plant","Precast yard"].forEach(function(n,i){
+ G.push({sec:i===0?"2. Plants":null,label:"2."+(i+1)+" "+n+" (plant)",title:n,pre:"2."+(i+1)+".",items:PL})});
+G.push({label:"3. TBM and survey",title:"TBM and survey",pre:"3.",items:["Pillars: type of material","Delivery at site","Erection start","Erection finish","Survey traverse"]});
+G.push({label:"4. Labour camp",title:"Labour camp",pre:"4.",items:["Location identified (existing / new)","Establishment start","Completion date","Power, water and sanitation"]});
+G.push({label:"5. Borrow area and disposal area",title:"Borrow and disposal area",pre:"5.",items:["Identification","Survey","Sampling by QC","Report submission","Approval","Dumping / disposal area identified"]});
+G.push({label:"6. Statutory approvals and insurance",title:"Approvals and insurance",pre:"6.",items:["Statutory approvals","Workforce insurance","Works and plant insurance CTE & CTO","OHS plan, PPE and first aid kits"]});
+var HUE=[210,25,150,280,45,175,340,95,240,0,120,310];
+
+var KEY="ssqr_v3",S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!S||typeof S!=="object"||!S.it||!Array.isArray(S.hol))S={name:"",hol:[],it:{}};
+function X(k){return S.it[k]||(S.it[k]={st:[],other:"",ps:"",dur:"",as:"",af:"",rm:""})}
+function filled(x){return x.st.length>0||x.ps||x.dur||x.as||x.af||x.rm}
+function labs(x){return x.st.slice().sort(function(a,b){return a-b}).map(function(j){return j===ST.length?(x.other||"Other"):ST[j]})}
+function plural(n){return n+" day"+(n===1?"":"s")}
+function info(k){
+ var x=X(k),r=calc(x.ps,x.dur,S.hol),done=!!x.af||x.st.indexOf(2)>=0,tag="",cls="",dot="",lab=labs(x).join(" ");
+ if(x.af){if(r){var dl=dd(iso(r.fin),x.af);if(dl>0){tag="Finished "+plural(dl)+" late";cls="bad"}else{tag="Finished on time";cls="ok"}}else{tag="Finished";cls="ok"}}
+ else if(r&&TI>iso(r.fin)&&!done){tag="Overdue by "+plural(dd(iso(r.fin),TI));cls="bad"}
+ else if(x.as&&x.ps&&x.as>(r?iso(r.first):x.ps)){tag="Started "+plural(dd(r?iso(r.first):x.ps,x.as))+" late";cls="warn"}
+ else if(done){tag="Completed";cls="ok"}
+ if(done)dot="g";else if(/help/i.test(lab)||cls==="bad")dot="r";else if(/risk|waiting|progress/i.test(lab)||cls==="warn"||x.as)dot="a";
+ return {x:x,r:r,tag:tag,cls:cls,dot:dot,done:done}}
+function ginfo(gi){
+ var g=G[gi],n=g.items.length,done=0,hr=0,ha=0,od=0,tc=0,mn=null,mx=null,wins=[];
+ for(var i=0;i<n;i++){var I=info(gi+"-"+i);
+  if(filled(I.x))tc++;if(I.done)done++;if(I.dot==="r")hr++;if(I.dot==="a")ha++;if(I.cls==="bad"&&!I.x.af)od++;
+  if(I.r){var s=pd(I.x.ps);wins.push([s,I.r.fin]);if(!mn||s<mn)mn=s;if(!mx||I.r.fin>mx)mx=I.r.fin}}
+ return {n:n,done:done,tc:tc,dot:hr?"r":(ha?"a":(done===n?"g":"")),mn:mn,mx:mx,wins:wins,od:od,hr:hr}}
+
+function ibody(gi,ii){
+ var g=G[gi],I=info(gi+"-"+ii),x=I.x;if(!filled(x))return "";
+ var s=g.pre+(ii+1)+" "+g.items[ii]+"\n",l=labs(x);
+ if(l.length)s+="Status: "+l.join(", ")+"\n";
+ var pl=(x.ps||x.dur)?"Plan: "+(x.ps?fmt(x.ps):"-")+" to "+(I.r?fmt(iso(I.r.fin)):"-")+(x.dur?" ("+x.dur+" d)":""):"";
+ var ac=(x.as||x.af)?"Actual: "+(x.as?fmt(x.as):"-")+" to "+(x.af?fmt(x.af):"-"):"";
+ var ln=[pl,ac].filter(Boolean).join(" | ");if(ln)s+=ln+"\n";
+ if(I.tag&&I.tag!=="Completed")s+="Note: "+I.tag+"\n";
+ if(x.rm)s+="Remarks: "+x.rm+"\n";
+ return s}
+function gbody(gi){var s="",c=0;G[gi].items.forEach(function(n,ii){var b=ibody(gi,ii);if(b){s+=b+"\n";c++}});return {s:s,c:c}}
+function head(){return "Kuzuzangpo la, team!\nDaily status "+fmt(TI)+" | "+(S.name||"site")+"\n(Working days exclude Sundays"+(S.hol.length?" and listed holidays":"")+")\n\n"}
+var TAIL="Tashi delek and Kadrinche la!";
+function gtext(gi){var b=gbody(gi);return b.c?head()+"*"+G[gi].label+"*\n"+b.s+TAIL:""}
+function alltext(){var s="",c=0;G.forEach(function(g,gi){var b=gbody(gi);if(b.c){s+="*"+g.label+"*\n"+b.s;c++}});return c?head()+s+TAIL:""}
+
+var R={items:{},groups:{}};
+function refreshItem(gi,ii){
+ var k=gi+"-"+ii,I=info(k),x=I.x,e=R.items[k];
+ e.dot.className="dt "+I.dot;
+ e.s.className="s "+I.cls;e.s.textContent=I.tag||(I.r?"Plan finish "+dm(I.r.fin):"");
+ if(I.r){e.pf.className="pf";e.pf.textContent="Planned finish: "+fmt(iso(I.r.fin))+" ("+WD[I.r.fin.getDay()]+")"+(I.r.shifted?". Start moved to first working day "+fmt(iso(I.r.first)):"")}
+ else{e.pf.className="pf n";e.pf.textContent=(x.ps||x.dur)?"Enter both planned start and days to get the planned finish":"Planned finish: automatic"}
+ e.vr.className="vr "+I.cls;e.vr.textContent=I.tag}
+var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function refreshGroup(gi){
+ var gI=ginfo(gi),e=R.groups[gi],t=gtext(gi);
+ e.dot.className="dt "+gI.dot;
+ e.sum.textContent=gI.done+"/"+gI.n+" done"+(gI.od?" | "+gI.od+" overdue":"");
+ e.ta.value=t;
+ var enc=t?encodeURIComponent(t):"";
+ if(t&&enc.length<=LIM){e.wa.href="https://wa.me/?text="+enc;e.wa.removeAttribute("aria-disabled");e.note.textContent=""}
+ else{e.wa.href="#";e.wa.setAttribute("aria-disabled","true");e.note.textContent=t?"Long message. Use Copy text, then paste in WhatsApp.":""}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function change(gi,ii){
+ refreshItem(gi,ii);refreshGroup(gi);dash();refreshAllBox();save()}
+function refreshAll(){G.forEach(function(g,gi){g.items.forEach(function(n,ii){refreshItem(gi,ii)});refreshGroup(gi)});dash();refreshAllBox();save()}
+
+function openGroup(gi){
+ var gp=R.groups[gi];gp.body.hidden=false;gp.head.setAttribute("aria-expanded","true");
+ gp.card.scrollIntoView({behavior:"smooth",block:"start"});gp.card.classList.add("fl");setTimeout(function(){gp.card.classList.remove("fl")},1800)}
+
+function dash(){
+ var d=$("dash");d.textContent="";
+ d.appendChild(el("div","l","At a glance (tap a row to open that section)"));
+ var gs=G.map(function(g,gi){return ginfo(gi)}),mn=null,mx=null,tot=0,dn=0,od=0,hp=0;
+ gs.forEach(function(q){tot+=q.n;dn+=q.done;od+=q.od;hp+=q.hr;if(q.mn&&(!mn||q.mn<mn))mn=q.mn;if(q.mx&&(!mx||q.mx>mx))mx=q.mx});
+ var kp=el("div","kp");
+ [["k1",dn+"/"+tot,"completed"],["k2",String(hp),"need attention"],["k3",String(od),"overdue"]].forEach(function(a){var b=el("div",a[0]);b.appendChild(el("b","",a[1]));b.appendChild(el("span","",a[2]));kp.appendChild(b)});
+ d.appendChild(kp);
+ if(!mn)d.appendChild(el("p","sm","Fill planned start and days in any item to see the heat map."));
+ var w0=null,cols=0,tk=-1;
+ if(mn){w0=new Date(mn);w0.setDate(w0.getDate()-((w0.getDay()+6)%7));
+  cols=Math.floor(Math.round((mx-w0)/864e5)/7)+1;
+  var k0=Math.floor(Math.round((today-w0)/864e5)/7);if(k0>=0&&k0<cols)tk=k0;
+  d.appendChild(el("p","sm","Plan runs "+dm(mn)+" to "+dm(mx)))}
+ var tpl="108px "+(cols?"repeat("+cols+",minmax(0,1fr))":"1fr")+" 40px";
+ var hd=el("div","hm");hd.style.gridTemplateColumns=tpl;hd.appendChild(el("div","hmh",""));
+ var lb=[],pm=-1,py=-1;
+ for(var k=0;k<cols;k++){var m=new Date(w0);m.setDate(m.getDate()+7*k+3);
+  if(m.getMonth()!==pm){lb[k]=MN[m.getMonth()]+(py!==-1&&m.getFullYear()!==py?" "+String(m.getFullYear()).slice(2):"");pm=m.getMonth();py=m.getFullYear()}}
+ var ks=Object.keys(lb).map(Number);if(ks.length>1&&ks[1]-ks[0]<3)delete lb[ks[0]];
+ for(var k=0;k<cols;k++)hd.appendChild(el("div","hmh",lb[k]||""));
+ hd.appendChild(el("div","hmh",""));d.appendChild(hd);
+ G.forEach(function(g,gi){
+  var q=gs[gi],b=el("button","rw");b.type="button";b.style.gridTemplateColumns=tpl;
+  b.setAttribute("aria-label",g.label+", "+q.done+" of "+q.n+" done, open section");
+  var nm=el("div","rn"+(q.wins.length||q.done?"":" e"));nm.appendChild(el("i","dt "+q.dot));nm.appendChild(el("span","",g.title));b.appendChild(nm);
+  if(!cols)b.appendChild(el("div","",""));
+  for(var k=0;k<cols;k++){var cnt=0;
+   q.wins.forEach(function(w){var on=false;for(var z=0;z<7&&!on;z++){var dy=new Date(w0);dy.setDate(dy.getDate()+7*k+z);if(dy>=w[0]&&dy<=w[1]&&isWork(dy,S.hol))on=true}if(on)cnt++});
+   var c=el("div","cl"+(cnt?" on":"")+(k===tk?" tdy":""));
+   if(cnt)c.style.background="hsl("+HUE[gi%HUE.length]+",70%,"+(68-Math.min(cnt,5)*7)+"%)";
+   b.appendChild(c)}
+  b.appendChild(el("div","rf",q.done+"/"+q.n));
+  b.onclick=function(){openGroup(gi)};d.appendChild(b)});
+ d.appendChild(el("div","lg","Darker colour = more items planned in that week. Black outline = this week. Dot: green all done, amber in progress or waiting, red needs HO help or overdue, grey not started. Right column = items done."))}
+
+function build(){
+ var gs=$("gs");gs.textContent="";R={items:{},groups:{}};
+ G.forEach(function(g,gi){
+  if(g.sec)gs.appendChild(el("h2","sh",g.sec));
+  var card=el("div","gp"),gh=el("button","gh");gh.type="button";gh.setAttribute("aria-expanded","false");
+  var gdot=el("i","dt"),gt=el("span","t",g.label),gsu=el("span","s","");
+  gh.appendChild(gdot);gh.appendChild(gt);gh.appendChild(gsu);card.appendChild(gh);
+  var body=el("div","gb");body.hidden=true;card.appendChild(body);
+  gh.onclick=function(){body.hidden=!body.hidden;gh.setAttribute("aria-expanded",body.hidden?"false":"true")};
+  g.items.forEach(function(name,ii){
+   var k=gi+"-"+ii,x=X(k),it=el("div","it"),ih=el("button","ih");ih.type="button";ih.setAttribute("aria-expanded","false");
+   var dot=el("i","dt"),t=el("span","t",g.pre+(ii+1)+" "+name),s=el("span","s","");
+   ih.appendChild(dot);ih.appendChild(t);ih.appendChild(s);it.appendChild(ih);
+   var ib=el("div","ib");ib.hidden=true;it.appendChild(ib);
+   ih.onclick=function(){ib.hidden=!ib.hidden;ih.setAttribute("aria-expanded",ib.hidden?"false":"true")};
+   ib.appendChild(el("p","m","Status (tap all that apply)"));
+   var c=el("div","c"),o=el("input","o");o.type="text";o.placeholder="Type other status";o.setAttribute("aria-label",name+" other status");o.value=x.other||"";
+   o.hidden=x.st.indexOf(ST.length)<0;
+   ST.concat(["Other"]).forEach(function(lab,j){
+    var b=el("button","",lab);b.type="button";b.setAttribute("aria-pressed",x.st.indexOf(j)>=0?"true":"false");
+    b.onclick=function(){var p=x.st.indexOf(j);if(p>=0)x.st.splice(p,1);else x.st.push(j);
+     b.setAttribute("aria-pressed",p>=0?"false":"true");o.hidden=x.st.indexOf(ST.length)<0;change(gi,ii)};
+    c.appendChild(b)});
+   o.oninput=function(){x.other=o.value;change(gi,ii)};
+   ib.appendChild(c);ib.appendChild(o);
+   function field(lab,type,key,ph){
+    var w=el("div"),l=el("p","m",lab),i=el("input");i.type=type;if(ph)i.placeholder=ph;i.value=x[key]||"";i.setAttribute("aria-label",name+" "+lab);
+    if(type==="number"){i.inputMode="numeric";i.min="1";i.max="365";
+     i.oninput=function(){var v=parseInt(i.value,10);x[key]=v>0?String(Math.min(v,365)):"";change(gi,ii)}}
+    else{i.onchange=i.oninput=function(){x[key]=i.value;change(gi,ii)}}
+    w.appendChild(l);w.appendChild(i);
+    if(type==="date"&&(key==="as"||key==="af")){var tb=el("button","td","Today");tb.type="button";tb.onclick=function(){i.value=TI;x[key]=TI;change(gi,ii)};w.appendChild(tb)}
+    return w}
+   var r1=el("div","r2");r1.appendChild(field("Planned start","date","ps"));r1.appendChild(field("Duration (days)","number","dur","Days"));ib.appendChild(r1);
+   var pf=el("div","pf n","");ib.appendChild(pf);
+   var r2=el("div","r2");r2.appendChild(field("Actual start","date","as"));r2.appendChild(field("Actual finish","date","af"));ib.appendChild(r2);
+   var rmw=el("div"),rl=el("p","m","Remarks (reason if different from plan, support needed)"),ri=el("input");ri.type="text";ri.value=x.rm||"";ri.placeholder="Type here";ri.setAttribute("aria-label",name+" remarks");
+   ri.oninput=function(){x.rm=ri.value;change(gi,ii)};rmw.appendChild(rl);rmw.appendChild(ri);ib.appendChild(rmw);
+   var vr=el("div","vr");vr.setAttribute("aria-live","polite");ib.appendChild(vr);
+   R.items[k]={dot:dot,s:s,pf:pf,vr:vr};body.appendChild(it)});
+  var gf=el("div","gf");gf.appendChild(el("p","m","Message for this section"));
+  var ta=el("textarea");ta.readOnly=true;ta.setAttribute("aria-label",g.label+" message");gf.appendChild(ta);
+  var bx=el("div","g"),wa=el("a","","Send to WhatsApp");wa.target="_blank";wa.rel="noopener";wa.href="#";
+  var cp=el("button","","Copy text");cp.type="button";
+  var stt=el("p","st","");stt.setAttribute("aria-live","polite");var note=el("p","m","");note.style.marginTop="8px";
+  cp.onclick=function(){var t=ta.value;if(!t){stt.textContent="Fill at least one item first";return}
+   function fb(){ta.focus();ta.select();stt.textContent="Press and hold the text, then tap Copy"}
+   try{navigator.clipboard.writeText(t).then(function(){stt.textContent="Copied. Open WhatsApp and paste."},fb)}catch(e){fb()}};
+  bx.appendChild(wa);bx.appendChild(cp);gf.appendChild(bx);gf.appendChild(note);gf.appendChild(stt);
+  var bk=el("button","bk","Back to dashboard \u2191");bk.type="button";bk.onclick=function(){$("dash").scrollIntoView({behavior:"smooth",block:"start"})};gf.appendChild(bk);
+  body.appendChild(gf);gs.appendChild(card);
+  R.groups[gi]={card:card,head:gh,body:body,dot:gdot,sum:gsu,ta:ta,wa:wa,note:note}});
+ $("nm").value=S.name||"";drawHol();refreshAll()}
+
+function drawHol(){
+ var h=$("hl");h.textContent="";
+ S.hol.forEach(function(d){
+  var sp=el("span","",fmt(d)),b=el("button","","x");b.type="button";b.setAttribute("aria-label","Remove "+fmt(d));
+  b.onclick=function(){S.hol=S.hol.filter(function(z){return z!==d});drawHol();refreshAll()};
+  sp.appendChild(b);h.appendChild(sp)})}
+$("nm").oninput=function(){S.name=this.value;refreshAll()};
+$("ha").onclick=function(){var v=$("hd").value;if(v&&S.hol.indexOf(v)<0){S.hol.push(v);S.hol.sort();drawHol();refreshAll()}$("hd").value=""};
+function copyAll(open){
+ var t=alltext(),st=$("st");if(!t){st.textContent="Fill at least one item first";return}
+ if(t.length>MAXMSG){st.textContent="Too long for one message. Send section by section.";return}
+ var ta=el("textarea");ta.value=t;ta.readOnly=true;ta.style.marginTop="8px";
+ function fb(){var o=$("allta");if(o)o.remove();ta.id="allta";st.parentNode.insertBefore(ta,st);ta.focus();ta.select();st.textContent="Press and hold the text, then tap Copy. Then open WhatsApp and paste."}
+ function ok(){st.textContent=open?"Copied. Opening WhatsApp: choose the group, press and hold the message box, tap Paste, then Send.":"Copied all sections. Open WhatsApp and paste.";
+  if(open)setTimeout(function(){window.location.href="whatsapp://send"},500)}
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+$("ca").onclick=function(){copyAll(false)};
+$("co").onclick=function(){copyAll(true)};
+var armed=false;
+$("cl").onclick=function(){
+ var b=this;
+ if(!armed){armed=true;b.textContent="Tap again to clear all";setTimeout(function(){armed=false;b.textContent="Clear all"},4000);return}
+ armed=false;b.textContent="Clear all";S={name:S.name,hol:S.hol,it:{}};build()};
+var PJD={name:"Thimphu Primary Road Project",pkg:"Package I",stretch:"Babesa Living Sculpture to CSI Junction",client:"Department of Human Settlement, MoIT",contractor:"Rigsar Construction (RCPL)",start:"2026-10-29",end:"2028-04-28",rno:""};
+function PJ(){var o={};if(!S.pj)S.pj={};Object.keys(PJD).forEach(function(k){o[k]=Object.prototype.hasOwnProperty.call(S.pj,k)?S.pj[k]:PJD[k]});return o}
+function durTxt(a,b){if(!a||!b)return "";var e=pd(b);e.setDate(e.getDate()+1);var s=pd(a);if(e.getDate()!==s.getDate())return "";var m=(e.getFullYear()-s.getFullYear())*12+e.getMonth()-s.getMonth();return m>0?" ("+m+" months)":""}
+var LIM=2000,MAXMSG=65536;
+function refreshAllBox(){
+ var t=alltext(),a=$("sa"),n=$("sn");
+ if(!t){a.href="#";a.setAttribute("aria-disabled","true");n.textContent="Fill at least one item first.";return}
+ var enc=encodeURIComponent(t),info1=t.length.toLocaleString("en-US")+" of 65,536 characters (WhatsApp message limit). ";
+ if(t.length>MAXMSG){a.href="#";a.setAttribute("aria-disabled","true");n.textContent=info1+"Too long for one message. Send section by section."}
+ else if(enc.length>LIM){a.href="#";a.setAttribute("aria-disabled","true");n.textContent=info1+"Fits in a message, but too long for a link (links over about 2,000 characters can get cut). Use Copy all and open WhatsApp."}
+ else{a.href="https://wa.me/?text="+enc;a.removeAttribute("aria-disabled");n.textContent=info1+"Short enough for the link."}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function stats(){
+ var gs=G.map(function(g,gi){return ginfo(gi)}),tot=0,dn=0,od=0,hp=0,mn=null,mx=null;
+ gs.forEach(function(q){tot+=q.n;dn+=q.done;od+=q.od;hp+=q.hr;if(q.mn&&(!mn||q.mn<mn))mn=q.mn;if(q.mx&&(!mx||q.mx>mx))mx=q.mx});
+ var ip=0,hl=0;G.forEach(function(g,gi){g.items.forEach(function(n,ii){var I=info(gi+"-"+ii);if(I.done)return;if(I.dot==="a")ip++;if(/help/i.test(labs(I.x).join(" ")))hl++})});
+ return {gs:gs,tot:tot,dn:dn,od:od,hp:hp,mn:mn,mx:mx,ip:ip,hl:hl}}
+function attention(){
+ var r=[],a=[];
+ G.forEach(function(g,gi){g.items.forEach(function(nm,ii){
+  var I=info(gi+"-"+ii);if(I.done)return;
+  var o={ref:g.pre+(ii+1),t:(gi>0?g.title+": ":"")+nm,s:I.tag||labs(I.x).join(", ")};
+  if(I.dot==="r")r.push(o);else if(I.dot==="a")a.push(o)})});
+ return {r:r,a:a}}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fit(c,t,w){if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+"...").width>w)t=t.slice(0,-1);return t+"..."}
+function drawImage(){
+ var W=1080,P=40,F="system-ui,-apple-system,Segoe UI,Arial,sans-serif",J=PJ(),S0=stats(),at=attention();
+ var NAVY="#0f2f55",BLUE="#185fa5",INK="#1b2733",MUT="#66717f",LINE="#d7dde5",GRN="#2e8b57",AMB="#e39b1b",RED="#c8403b",GRY="#9aa5b1";
+ var lines=[];at.r.slice(0,12).forEach(function(o){lines.push({c:RED,o:o})});
+ at.a.slice(0,Math.max(0,18-lines.length)).forEach(function(o){lines.push({c:AMB,o:o})});
+ var extra=at.r.length+at.a.length-lines.length,rowsN=Math.max(1,lines.length);
+ var H=198+22+216+18+120+18+130+28+50+44+G.length*54+68+50+44+rowsN*52+(extra>0?44:0)+28+70;
+ var cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");
+ function T(s,x,y,sz,col,wt,al,mw){var z=sz;c.font=(wt?wt+" ":"")+z+"px "+F;
+  if(mw){while(c.measureText(s).width>mw&&z>sz-9){z--;c.font=(wt?wt+" ":"")+z+"px "+F}if(c.measureText(s).width>mw)s=fit(c,s,mw)}
+  c.fillStyle=col;c.textAlign=al||"left";c.textBaseline="alphabetic";c.fillText(s,x,y);c.textAlign="left"}
+ function card(x,y,w,h){c.fillStyle="#fff";rr(c,x,y,w,h,14);c.fill();c.strokeStyle=LINE;c.lineWidth=1.5;rr(c,x,y,w,h,14);c.stroke()}
+ c.fillStyle="#f1f4f8";c.fillRect(0,0,W,H);
+ /* header */
+ c.fillStyle=NAVY;c.fillRect(0,0,W,190);
+ var gr=c.createLinearGradient(0,0,W,0);gr.addColorStop(0,BLUE);gr.addColorStop(.4,GRN);gr.addColorStop(.7,AMB);gr.addColorStop(1,RED);
+ c.fillStyle=gr;c.fillRect(0,190,W,8);
+ T("PROGRESS DASHBOARD  |  TEMPORARY ESTABLISHMENTS",P,50,20,"#9ec5f0","bold");
+ c.fillStyle="rgba(255,255,255,0.14)";rr(c,W-P-300,24,300,40,20);c.fill();
+ T("Report date  "+fmt(TI),W-P-150,51,20,"#ffffff","bold","center");
+ T(J.name,P,112,46,"#ffffff","bold","left",W-2*P);
+ T([J.pkg,J.stretch].filter(Boolean).join("   |   "),P,158,25,"#cfe0f5","","left",W-2*P);
+ /* project info */
+ var y=220;card(P,y,W-2*P,216);
+ var cells=[["CLIENT / EMPLOYER",J.client],["CONTRACTOR",J.contractor],["COMMENCEMENT",J.start?fmt(J.start):"-"],["COMPLETION (BASELINE)",J.end?fmt(J.end)+durTxt(J.start,J.end):"-"],["REPORT DATE",fmt(TI)+(J.rno?"   |   Report no. "+J.rno:"")],["PREPARED BY",S.name||"Planning team, Head Office"]];
+ cells.forEach(function(q,i){var col=i%2,row=Math.floor(i/2),x=P+26+col*490,ly=y+36+row*66;
+  T(q[0],x,ly,19,MUT,"bold");T(q[1],x,ly+31,27,INK,"bold","left",450)});
+ c.strokeStyle=LINE;c.lineWidth=1.5;c.beginPath();c.moveTo(P+W/2-P,y+20);c.lineTo(P+W/2-P,y+196);c.stroke();
+ /* progress bars */
+ y=454;var bw=(W-2*P-20)/2;
+ function pbar(x,label,pct,col,sub){card(x,y,bw,120);T(label,x+22,y+34,19,MUT,"bold");T(pct+"%",x+bw-22,y+40,38,col,"bold","right");
+  c.fillStyle="#e3e8ee";rr(c,x+22,y+56,bw-44,20,10);c.fill();
+  if(pct>0){c.fillStyle=col;rr(c,x+22,y+56,Math.max(20,(bw-44)*pct/100),20,10);c.fill()}
+  T(sub,x+22,y+104,21,MUT,"","left",bw-44)}
+ var tt=(J.start&&J.end)?dd(J.start,J.end)+1:0,el0=J.start?dd(J.start,TI):0,tp=tt>0?Math.max(0,Math.min(100,Math.round(Math.max(0,el0+1)*100/tt))):0;
+ pbar(P,"CONTRACT TIME ELAPSED",tp,BLUE,tt>0?(el0<0?"Starts "+fmt(J.start):"Day "+Math.min(el0+1,tt)+" of "+tt+" calendar days (baseline)"):"Set commencement and completion dates");
+ var cp=S0.tot?Math.round(S0.dn*100/S0.tot):0;
+ pbar(P+bw+20,"ESTABLISHMENTS COMPLETED",cp,GRN,S0.dn+" of "+S0.tot+" items completed");
+ /* KPI */
+ y=592;var kw=(W-2*P-48)/4;
+ [[GRN,S0.dn,"Completed"],[BLUE,S0.ip,"In progress"],[AMB,S0.hl,"Need HO help"],[RED,S0.od,"Overdue"]].forEach(function(k,i){
+  var x=P+i*(kw+16);card(x,y,kw,130);c.fillStyle=k[0];rr(c,x,y,kw,10,5);c.fill();
+  T(String(k[1]),x+kw/2,y+82,56,k[0],"bold","center");T(k[2],x+kw/2,y+114,22,MUT,"","center")});
+ /* sections */
+ y=750;T("Section-wise plan and status",P,y+34,30,NAVY,"bold");
+ c.fillStyle=BLUE;c.fillRect(P,y+44,90,4);
+ y+=50;
+ var x0=P+450,tw=430,w0=null,cols=0,tk=-1;
+ if(S0.mn){w0=new Date(S0.mn);w0.setDate(w0.getDate()-((w0.getDay()+6)%7));cols=Math.floor(Math.round((S0.mx-w0)/864e5)/7)+1;
+  var k0=Math.floor(Math.round((today-w0)/864e5)/7);if(k0>=0&&k0<cols)tk=k0}
+ var gap=cols>60?1:3,cw=cols?Math.max(1.5,(tw-gap*(cols-1))/cols):0;
+ c.fillStyle="#e3eaf3";c.fillRect(P,y,W-2*P,44);
+ T("SECTION",P+20,y+29,18,MUT,"bold");T("DONE",P+300,y+29,18,MUT,"bold");T("STATUS",W-P-60,y+29,18,MUT,"bold","center");
+ var lb=[],pm=-1,lastx=-99;
+ for(var k=0;k<cols;k++){var m=new Date(w0);m.setDate(m.getDate()+7*k+3);if(m.getMonth()!==pm){pm=m.getMonth();var xx=x0+k*(cw+gap);if(xx-lastx>46){T(MN[pm],xx,y+29,18,MUT,"bold");lastx=xx}}}
+ if(!cols)T("TIMELINE",x0,y+29,18,MUT,"bold");
+ y+=44;
+ G.forEach(function(g,gi){
+  var q=S0.gs[gi],yy=y+gi*54,st;
+  if(q.dot==="r")st=["Critical",RED];else if(q.dot==="a")st=["Watch",AMB];else if(q.done===q.n)st=["Complete",GRN];else if(q.tc)st=["On track",BLUE];else st=["Not started",GRY];
+  c.fillStyle=gi%2?"#f6f8fb":"#ffffff";c.fillRect(P,yy,W-2*P,54);
+  c.fillStyle=st[1];c.fillRect(P,yy,6,54);
+  T(g.title,P+22,yy+35,25,INK,"","left",262);
+  c.fillStyle="#dfe5ec";rr(c,P+300,yy+21,80,12,6);c.fill();
+  if(q.done){c.fillStyle=GRN;rr(c,P+300,yy+21,Math.max(12,80*q.done/q.n),12,6);c.fill()}
+  T(q.done+"/"+q.n,P+392,yy+34,22,MUT);
+  for(var k=0;k<cols;k++){var cnt=0;
+   q.wins.forEach(function(wn){var on=false;for(var z=0;z<7&&!on;z++){var dy=new Date(w0);dy.setDate(dy.getDate()+7*k+z);if(dy>=wn[0]&&dy<=wn[1]&&isWork(dy,S.hol))on=true}if(on)cnt++});
+   var x=x0+k*(cw+gap);
+   c.fillStyle=cnt?"hsl("+HUE[gi%HUE.length]+",70%,"+(68-Math.min(cnt,5)*7)+"%)":"#e3e8ee";
+   rr(c,x,yy+12,cw,30,Math.min(4,cw/2));c.fill();
+   if(k===tk){c.strokeStyle=INK;c.lineWidth=2;rr(c,x,yy+12,cw,30,Math.min(4,cw/2));c.stroke()}}
+  c.fillStyle=st[1];rr(c,W-P-114,yy+12,104,30,15);c.fill();T(st[0],W-P-62,yy+33,17,"#ffffff","bold","center")});
+ y+=G.length*54;c.strokeStyle=LINE;c.lineWidth=1.5;c.beginPath();c.moveTo(P,y);c.lineTo(W-P,y);c.stroke();
+ T("Timeline: darker block = more items planned that week  |  outline = current week",P,y+30,19,MUT);
+ /* watch list */
+ y+=68;T("Watch list: items needing attention",P,y+34,30,NAVY,"bold");c.fillStyle=BLUE;c.fillRect(P,y+44,90,4);
+ y+=50;c.fillStyle="#e3eaf3";c.fillRect(P,y,W-2*P,44);
+ T("REF",P+22,y+29,18,MUT,"bold");T("ITEM",P+120,y+29,18,MUT,"bold");T("ISSUE",W-P-20,y+29,18,MUT,"bold","right");
+ y+=44;
+ if(!lines.length){c.fillStyle="#fff";c.fillRect(P,y,W-2*P,52);T("No overdue, waiting or help-needed items.",P+22,y+34,24,GRN,"bold");y+=52}
+ lines.forEach(function(l,i){
+  c.fillStyle=i%2?"#f6f8fb":"#ffffff";c.fillRect(P,y,W-2*P,52);c.fillStyle=l.c;c.fillRect(P,y,6,52);
+  T(l.o.ref,P+22,y+34,24,INK,"bold");
+  c.font="24px "+F;var sw=Math.min(c.measureText(l.o.s).width,300);
+  T(l.o.t,P+120,y+34,24,INK,"","left",W-P-20-sw-30-(P+120));
+  T(l.o.s,W-P-20,y+34,24,l.c,"bold","right",300);y+=52});
+ if(extra>0){T("+ "+extra+" more items in the full report",P+22,y+30,21,MUT);y+=44}
+ /* footer */
+ c.fillStyle=NAVY;c.fillRect(0,H-70,W,70);
+ T("Prepared by Planning, Head Office  |  "+J.contractor,P,H-26,20,"#cfe0f5","","left",640);
+ T("Source: daily site status updates",W-P,H-26,20,"#cfe0f5","","right");
+ return cv}
+function reportHTML(){
+ var S0=stats(),J=PJ(),s='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progress report '+fmt(TI)+'</title><style>'
+ +'body{margin:0;background:#faf9f5;color:#1f1e1d;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:14px}'
+ +'.hd{background:#0f2f55;color:#fff;border-radius:12px;padding:14px 16px;border-bottom:6px solid #185fa5}.hd small{color:#9ec5f0;letter-spacing:.06em}.hd h1{font-size:21px;margin:4px 0 2px}.hd div{color:#cfe0f5;font-size:14px}.ig{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:#fff;border:1px solid #d7dde5;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:13px}.ig span{display:block;color:#66717f;font-size:11px;letter-spacing:.05em}.ig b{font-weight:600}h2{font-size:16px;margin:20px 0 6px}.s{color:#6b6a66;font-size:13px}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.k div{border-radius:10px;padding:8px;text-align:center}.k b{display:block;font-size:22px}'
+ +'.pb{height:8px;background:#e8e6df;border-radius:4px;overflow:hidden;margin:4px 0 8px}.pb i{display:block;height:100%;background:#3b9d3b}'
+ +'.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #dedcd1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1efe8}'
+ +'.r{border-left:4px solid #d64545}.a{border-left:4px solid #e29a12}.g{border-left:4px solid #3b9d3b}.n{border-left:4px solid #c9c7bd}'
+ +'</style></head><body><main><div class="hd"><small>PROGRESS REPORT | TEMPORARY ESTABLISHMENTS</small><h1>'+esc(J.name)+'</h1><div>'+esc([J.pkg,J.stretch].filter(Boolean).join(' | '))+'</div></div>'
+ +'<div class="ig"><div><span>CLIENT / EMPLOYER</span><b>'+esc(J.client)+'</b></div><div><span>CONTRACTOR</span><b>'+esc(J.contractor)+'</b></div><div><span>COMMENCEMENT</span><b>'+(J.start?fmt(J.start):'-')+'</b></div><div><span>COMPLETION (BASELINE)</span><b>'+(J.end?fmt(J.end)+durTxt(J.start,J.end):'-')+'</b></div><div><span>REPORT DATE</span><b>'+fmt(TI)+(J.rno?' | Report no. '+esc(J.rno):'')+'</b></div><div><span>PREPARED BY</span><b>'+esc(S.name||'Planning team, Head Office')+'</b></div></div>'
+ +'<div class="s">Working days exclude Sundays'+(S.hol.length?' and '+S.hol.map(fmt).join(', '):'')+'</div>'
+ +'<div class="k"><div style="background:#eaf3de;color:#3b6d11"><b>'+S0.dn+'/'+S0.tot+'</b>completed</div><div style="background:#faeeda;color:#854f0b"><b>'+S0.hp+'</b>need attention</div><div style="background:#fcebeb;color:#d64545"><b>'+S0.od+'</b>overdue</div></div>';
+ G.forEach(function(g,gi){
+  var q=S0.gs[gi],rows="";
+  g.items.forEach(function(nm,ii){var I=info(gi+"-"+ii),x=I.x;if(!filled(x))return;
+   var pl=(x.ps||x.dur)?(x.ps?fmt(x.ps):"-")+" to "+(I.r?fmt(iso(I.r.fin)):"-")+(x.dur?" ("+x.dur+" d)":""):"";
+   var ac=(x.as||x.af)?(x.as?fmt(x.as):"-")+" to "+(x.af?fmt(x.af):"-"):"";
+   rows+='<tr class="'+(I.dot||"n")+'"><td>'+esc(g.pre+(ii+1)+" "+nm)+'</td><td>'+esc(labs(x).join(", "))+'</td><td>'+esc(pl)+'</td><td>'+esc(ac)+'</td><td>'+esc([I.tag,x.rm].filter(Boolean).join(". "))+'</td></tr>'});
+  s+='<h2>'+esc(g.label)+' <span class="s">'+q.done+'/'+q.n+' done</span></h2><div class="pb"><i style="width:'+Math.round(100*q.done/q.n)+'%"></i></div>'
+  +(rows?'<div class="w"><table><tr><th>Item</th><th>Status</th><th>Plan</th><th>Actual</th><th>Note and remarks</th></tr>'+rows+'</table></div>':'<div class="s">No update yet.</div>')});
+ return s+'</main></body></html>'}
+var pUrl=null;
+function stMsg(t){$("st").textContent=t}
+function download(f){var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function shareFile(f,fallbackMsg){
+ var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+ if(can){return navigator.share({files:[f],title:f.name}).then(function(){stMsg("Choose WhatsApp and the group in the share window.")},function(e){if(e&&e.name==="AbortError")return;download(f);stMsg(fallbackMsg)})}
+ download(f);stMsg(fallbackMsg);return Promise.resolve()}
+(function(){var t=$("tip");
+ if(PLAT==="ios"){t.innerHTML="";var b=document.createElement("b");b.textContent="iPhone tip: ";t.appendChild(b);t.appendChild(document.createTextNode("open this page in Safari, then tap the Share button and choose Add to Home Screen. It then opens like an app and your entries stay saved. Please use the same phone and browser every day."))}
+ else{t.innerHTML="";var b2=document.createElement("b");b2.textContent="Android tip: ";t.appendChild(b2);t.appendChild(document.createTextNode("open this page in Chrome, then tap the menu (three dots) and choose Add to Home screen. Your entries stay saved on this phone, so please use the same phone and browser every day."))}})();
+var FBI=PLAT==="ios"?"The share window did not open. Press and hold the picture below, tap Share or Save Image, then choose WhatsApp.":"The share window did not open, so the image was saved in your downloads. You can also press and hold the picture below, tap Share or Download image, then choose WhatsApp.";
+var FBR=PLAT==="ios"?"The share window did not open. The report file was downloaded. Open it from the Files app, or ask for the progress image instead, which is easier to share from an iPhone.":"The share window did not open, so the report file was saved in your downloads. Attach it in WhatsApp as a document.";
+$("si").onclick=function(){
+ stMsg("Preparing image...");
+ var cv=drawImage();
+ cv.toBlob(function(b){
+  if(!b){stMsg("Could not make the image on this phone.");return}
+  var f=new File([b],"progress-"+TI+".png",{type:"image/png"});
+  var im=$("pimg");if(pUrl)URL.revokeObjectURL(pUrl);pUrl=URL.createObjectURL(b);im.src=pUrl;im.hidden=false;
+  shareFile(f,FBI)},"image/png")};
+$("sr").onclick=function(){
+ var f=new File([reportHTML()],"progress-report-"+TI+".html",{type:"text/html"});
+ shareFile(f,FBR)};
+
+function drawPj(){
+ var d=$("pjc");d.textContent="";d.appendChild(el("div","l","Project details (shown on the progress image and report)"));
+ d.appendChild(el("p","m","Check these once. They are saved on this phone."));
+ [["name","Project name","text"],["pkg","Package","text"],["stretch","Road stretch","text"],["client","Client / Employer","text"],["contractor","Contractor","text"],["start","Commencement date","date"],["end","Completion date (baseline)","date"],["rno","Report no. (optional)","text"]].forEach(function(f){
+  var w=el("div");w.style.marginBottom="8px";w.appendChild(el("p","m",f[1]));
+  var i=el("input");i.type=f[2];i.value=PJ()[f[0]]||"";i.setAttribute("aria-label",f[1]);
+  i.oninput=i.onchange=function(){S.pj[f[0]]=i.value;save();refreshAllBox()};
+  w.appendChild(i);d.appendChild(w)})}
+
+drawPj();
+build();
+</script>
+</main>
+</body>
+</html>
