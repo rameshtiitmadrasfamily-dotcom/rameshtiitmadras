@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programme Update (P6)</title>
+<meta name="theme-color" content="#0f2a47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="P6 Update">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#eef3f9;color:#16263a;font-size:16px;line-height:1.4;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.hidden{display:none!important}
+.hero{background:linear-gradient(135deg,#0f2a47 0%,#14507a 62%,#0f8b8d 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px}
+.hero .hello{font-size:14px;opacity:.9;letter-spacing:.2px}
+.hero h1{margin:2px 0 4px;font-size:22px;line-height:1.15}
+.hero .sub{font-size:13px;opacity:.88}
+.hero .saved{float:right;font-size:12px;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:99px;margin-top:2px}
+.prog{margin-top:14px}
+.prog .bar{height:10px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee0a4,#ffe08a);border-radius:99px;transition:width .35s}
+.prog .txt{font-size:14px;margin-top:6px}
+main{padding:12px;max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(15,42,71,.10);margin-bottom:12px}
+.pad{padding:14px}
+.tip h3,.setup h3{margin:0 0 6px;font-size:16px}
+.tip p{margin:4px 0;font-size:14.5px;color:#3a4d63}
+.tip ol{margin:6px 0 8px 18px;padding:0;font-size:14.5px;color:#3a4d63}
+.tip .ok{font-weight:600;color:#0b6b4a}
+.btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;background:#e6eef8;color:#0f2a47;min-height:46px;cursor:pointer}
+.btn.pri{background:#0f2a47;color:#fff}
+.btn.grn{background:#16a34a;color:#fff}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+label{display:block;font-size:13px;font-weight:600;color:#3a4d63;margin:0 0 4px}
+input[type=date],input[type=text],input[type=search],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #cfd9e6;border-radius:12px;background:#fff;color:#16263a;min-height:46px;-webkit-appearance:none;appearance:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#14507a;box-shadow:0 0 0 3px rgba(20,80,122,.15)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{appearance:none;border:2px solid transparent;border-radius:14px;padding:10px 6px;text-align:center;background:#fff;box-shadow:0 1px 3px rgba(15,42,71,.10);cursor:pointer;color:#16263a}
+.tile b{display:block;font-size:24px;line-height:1.1}
+.tile span{font-size:12px;font-weight:600}
+.tile.t-done{background:#e6f6ec;color:#116a35}
+.tile.t-prog{background:#e7f0ff;color:#1b4fc0}
+.tile.t-delay{background:#fff3dc;color:#9a5a00}
+.tile.t-wait{background:#f0e9ff;color:#5b2bb5}
+.tile.t-help{background:#ffe8ed;color:#b3123a}
+.tile.t-notupd{background:#eef2f7;color:#475569}
+.tile.on{border-color:#0f2a47}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chip{appearance:none;border:1.5px solid #cfd9e6;background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;color:#3a4d63;min-height:40px;cursor:pointer}
+.chip.on{background:#0f2a47;color:#fff;border-color:#0f2a47}
+.search{margin-bottom:12px}
+.sec{margin:16px 2px 8px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.sec h2{margin:0;font-size:16px;flex:1}
+.sec .cnt{font-size:12.5px;color:#475569;background:#e2eaf4;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.sec .chev{font-size:14px;color:#64748b}
+.secbar{height:4px;background:#dbe5f1;border-radius:9px;margin:0 2px 8px;overflow:hidden}
+.secbar i{display:block;height:100%;background:#16a34a}
+.act{border-left:6px solid var(--sc,#cbd5e1);overflow:hidden}
+.head{appearance:none;border:0;background:none;width:100%;text-align:left;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;display:block}
+.meta{font-size:12px;color:#64748b;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px}
+.tag.emp{background:#e0f2fe;color:#075985}
+.tag.tight{background:#fef3c7;color:#92400e}
+.nm{font-weight:650;font-size:16px;margin:3px 0 2px}
+.plan{font-size:13px;color:#475569}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:12.5px;font-weight:650;border-radius:99px;padding:3px 10px;background:#eef2f7;color:#475569}
+.pill.none{background:#eef2f7;color:#64748b}
+.pill.notst{background:#e8edf3;color:#475569}
+.pill.prog{background:#e7f0ff;color:#1b4fc0}
+.pill.done{background:#e6f6ec;color:#116a35}
+.pill.delay{background:#fff3dc;color:#9a5a00}
+.pill.wait{background:#f0e9ff;color:#5b2bb5}
+.pill.ok{background:#e6f6ec;color:#116a35}
+.pill.warn{background:#fff3dc;color:#9a5a00}
+.pill.info{background:#e0f2fe;color:#075985}
+.pill.help{background:#ffe8ed;color:#b3123a}
+.body{padding:2px 14px 14px;border-top:1px dashed #dbe5f1}
+.body h4{margin:12px 0 6px;font-size:13px;color:#3a4d63;text-transform:uppercase;letter-spacing:.4px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{appearance:none;border:2px solid #cfd9e6;background:#fff;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;color:#26384d;min-height:46px;cursor:pointer}
+.opt.on{color:#fff;border-color:transparent}
+.opt.s-notst.on{background:#64748b}.opt.s-prog.on{background:#2563eb}.opt.s-done.on{background:#16a34a}.opt.s-delay.on{background:#d97706}.opt.s-wait.on{background:#7c3aed}
+.opt.sm{padding:7px 12px;min-height:40px;font-size:14px}
+.opt.r.on{background:#14507a}
+.opt.p.on{background:#0f8b8d}
+.df{margin-top:10px}
+.mini{display:flex;gap:8px;margin-top:6px}
+.mb{appearance:none;border:0;background:#e6eef8;color:#0f2a47;border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:650;min-height:38px;cursor:pointer}
+.sw{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:12px;background:#fff5f7;border:1.5px solid #ffd3dc;cursor:pointer;font-weight:650;color:#9f1239;user-select:none}
+.sw.on{background:#e11d48;color:#fff;border-color:#e11d48}
+.note{font-size:13px;color:#475569;background:#f1f6fb;border-radius:10px;padding:8px 10px;margin-top:10px}
+.clr{appearance:none;border:0;background:none;color:#64748b;font-size:13px;text-decoration:underline;margin-top:10px;padding:6px 0;cursor:pointer}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid #d5e0ee;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bottom .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.bottom .btn{flex:1}
+.overlay{position:fixed;inset:0;background:rgba(10,25,45,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#f6f9fd;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 2px;font-size:19px}
+.sheet .x{float:right;appearance:none;border:0;background:#e2eaf4;border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.sheet .blk{background:#fff;border-radius:14px;padding:12px;margin-top:12px;box-shadow:0 1px 3px rgba(15,42,71,.08)}
+.sheet .blk h4{margin:0 0 4px;font-size:15px}
+.sheet .blk p{margin:0 0 8px;font-size:13.5px;color:#475569}
+.sheet textarea{min-height:190px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.35}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns .btn{flex:1 1 150px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f2a47;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+.foot{font-size:13px;color:#64748b;text-align:center;margin:18px 8px}
+.more .btn{margin-top:8px;width:100%}
+.empty{text-align:center;color:#64748b;padding:26px 10px}
+.pj{font-size:13.5px;color:#3a4d63}
+.wbp{font-size:11.5px;color:#6b7c93;margin:1px 0 0}
+.sub2{font-size:12px;font-weight:700;color:#14507a;background:#e3eef8;border-radius:8px;padding:5px 10px;margin:10px 2px 6px}
+.pj b{color:#16263a}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="saved" id="saved">Saved on this phone</span>
+  <div class="hello">Kuzuzangpo la 🙏</div>
+  <h1>Programme Update (P6)</h1>
+  <div class="sub" id="pjline"></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><div class="txt" id="ptxt"></div></div>
+</header>
+<main>
+  <section class="card pad tip" id="tip">
+    <h3>Hello team 🙂 Thank you for your support</h3>
+    <p>This page has every activity of our P6 programme, so nothing is missed. You do not need to do all of them. The page first shows only the <b>next few weeks</b> (you can choose 4, 8 or 12). It is easy:</p>
+    <ol>
+      <li>Tap an activity.</li>
+      <li>Choose what is happening.</li>
+      <li>Add a date only if you know it.</li>
+    </ol>
+    <p>Later activities are kept safe under <b>All activities</b>, grouped by section. Open them when their time comes.</p>
+    <p class="ok">It is perfectly fine to leave anything blank. There are no wrong answers, and nothing is sent until you press Share.</p>
+    <div class="btns"><button class="btn sm" id="tipHide" type="button">Got it, hide this</button></div>
+  </section>
+  <section class="card pad setup">
+    <div class="row">
+      <div><label for="rdate">Update date</label><input type="date" id="rdate"></div>
+      <div><label for="rby">Your name</label><input type="text" id="rby" placeholder="Type your name" autocomplete="name"></div>
+    </div>
+    <div style="margin-top:12px"><label>How far ahead to show?</label><div class="chips" id="wins" style="margin:0"></div></div>
+  </section>
+  <div class="tiles" id="tiles"></div>
+  <div class="chips" id="chips"></div>
+  <div class="search"><input type="search" id="q" placeholder="Search an activity or its ID"></div>
+  <div id="list"></div>
+  <section class="card pad more">
+    <h3 style="margin:0 0 4px;font-size:16px">Good to know</h3>
+    <p class="pj" style="margin:0 0 6px">Your entries are saved automatically on this phone. Each phone keeps its own entries, so please use Share to send your update to the group or to HO.</p>
+    <p class="pj" id="platTip" style="margin:0 0 6px"></p>
+    <button class="btn" id="showTip" type="button">Show the welcome note again</button>
+    <button class="btn" id="clearAll" type="button">Clear all entries on this phone</button>
+  </section>
+  <div class="foot" id="foot"></div>
+</main>
+<div class="bottom"><div class="in"><button class="btn pri" id="shareBtn" type="button">📤 Share update</button></div></div>
+<div id="toast"></div>
+
+<script>
+//PURE
+var PJ={name:"Thimphu Primary Road Project",pkg:"Package I",stretch:"Babesa Living Sculpture to CSI Junction",client:"Department of Human Settlement, MoIT",contractor:"Rigsar Construction (RCPL)"};
+var SEC=[{"id": "s1", "t": "Contractual Obligations"}, {"id": "s2", "t": "Preliminaries"}, {"id": "s3", "t": "Site Investigation"}, {"id": "s4", "t": "Quality & EHS"}, {"id": "s5", "t": "Design & Drawings"}, {"id": "s6", "t": "Procurement"}, {"id": "s7", "t": "Purchase Orders"}, {"id": "s8", "t": "Manufacturing & Fabrication"}, {"id": "s9", "t": "Delivery"}, {"id": "s10", "t": "Construction"}, {"id": "s11", "t": "Electrical Works"}, {"id": "s12", "t": "Project Close out"}, {"id": "s13", "t": "Handing over"}];
+var WB=["Employer's Obligation", "Contractor's Obligation", "Temproary Site Establishment", "Establishment of Plants", "Permits &Approvals", "", "Quality › Mix Design", "Quality › Trials", "Quality › Submittals", "Environmental, Health & Safety", "Design &Approval", "Shopdrawing › Master plan › Submission", "Shopdrawing › Master plan › Review", "Shopdrawing › Master plan › Revision", "Shopdrawing › Master plan › Approval", "Shopdrawing › Master plan › Release for Construction", "Shopdrawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Submission", "Shopdrawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Review", "Shopdrawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Revision", "Shopdrawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Approval", "Shopdrawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Release for Construction", "Shopdrawing › Shop Drawings › Road -Pavement › Submission", "Shopdrawing › Shop Drawings › Road -Pavement › Review", "Shopdrawing › Shop Drawings › Road -Pavement › Revision", "Shopdrawing › Shop Drawings › Road -Pavement › Approval", "Shopdrawing › Shop Drawings › Road -Pavement › Release for Construction", "Shopdrawing › Shop Drawings › Road - Median, Lighting & CCTV › Submission", "Shopdrawing › Shop Drawings › Road - Median, Lighting & CCTV › Review", "Shopdrawing › Shop Drawings › Road - Median, Lighting & CCTV › Revision", "Shopdrawing › Shop Drawings › Road - Median, Lighting & CCTV › Approval", "Shopdrawing › Shop Drawings › Road - Median, Lighting & CCTV › Release for Construction", "Shopdrawing › Shop Drawings › Walkway › Submission", "Shopdrawing › Shop Drawings › Walkway › Review", "Shopdrawing › Shop Drawings › Walkway › Revision", "Shopdrawing › Shop Drawings › Walkway › Approval", "Shopdrawing › Shop Drawings › Walkway › Release for Construction", "Shopdrawing › Fabrication Drawings › Submission", "Shopdrawing › Fabrication Drawings › Review", "Shopdrawing › Fabrication Drawings › Revision", "Shopdrawing › Fabrication Drawings › Approval", "Shopdrawing › Fabrication Drawings › Release for Construction", "Technical Submittal", "Material Approval", "Manufacturing", "Fabrication", "Supply from Stock and Transport", "Civil Works › Road Works", "Civil Works › Road Works › From CH- 0+000 to CH- 0+875", "Civil Works › Road Works › From CH- 0+876 to CH- 1+750", "Civil Works › Road Works › From CH- 1+751 to CH- 2+630", "Civil Works › Road Works › From CH- 2+631 to CH- 3+500", "Civil Works › Road Works › From CH- 3+501 to CH- 4+380", "Civil Works › Road Works › From CH- 4+381 to CH- 5+260", "Civil Works › Storm water drain › From CH- 0+000 to CH- 0+875", "Civil Works › Storm water drain › From CH- 0+876 to CH- 1+750", "Civil Works › Storm water drain › From CH- 1+751 to CH- 2+630", "Civil Works › Storm water drain › From CH- 2+631 to CH- 3+500", "Civil Works › Storm water drain › From CH- 3+501 to CH- 4+380", "Civil Works › Storm water drain › From CH- 4+381 to CH- 5+260", "Civil Works › Utility Duct Works › From CH- 0+000 to CH- 0+875", "Civil Works › Utility Duct Works › From CH- 0+876 to CH- 1+750", "Civil Works › Utility Duct Works › From CH- 1+751 to CH- 2+630", "Civil Works › Utility Duct Works › From CH- 2+631 to CH- 3+500", "Civil Works › Utility Duct Works › From CH- 3+501 to CH- 4+380", "Civil Works › Utility Duct Works › From CH- 4+381 to CH- 5+260", "Civil Works › Walkway › From CH- 0+000 to CH- 0+875", "Civil Works › Walkway › From CH- 0+876 to CH- 1+750", "Civil Works › Walkway › From CH- 1+751 to CH- 2+630", "Civil Works › Walkway › From CH- 2+631 to CH- 3+500", "Civil Works › Walkway › From CH- 3+501 to CH- 4+380", "Civil Works › Walkway › From CH- 4+381 to CH- 5+260", "Civil Works › Cross Drainage › From CH- 0+000 to CH- 0+875", "Civil Works › Cross Drainage › From CH- 0+876 to CH- 1+750", "Civil Works › Cross Drainage › From CH- 1+751 to CH- 2+630", "Civil Works › Cross Drainage › From CH- 2+631 to CH- 3+500", "Civil Works › Cross Drainage › From CH- 3+501 to CH- 4+380", "Civil Works › Cross Drainage › From CH- 4+381 to CH- 5+260", "Civil Works › Bus shelter › Type -1", "Civil Works › Bus shelter › Type -2", "Civil Works › Road Marking and signages › From CH- 0+000 to CH- 0+875", "Civil Works › Road Marking and signages › From CH- 0+876 to CH- 1+750", "Civil Works › Road Marking and signages › From CH- 1+751 to CH- 2+630", "Civil Works › Road Marking and signages › From CH- 2+631 to CH- 3+500", "Civil Works › Road Marking and signages › From CH- 3+501 to CH- 4+380", "Civil Works › Road Marking and signages › From CH- 4+381 to CH- 5+260", "Civil Works › Water supply › From CH- 0+000 to CH- 0+875", "Civil Works › Water supply › From CH- 0+876 to CH- 1+750", "Civil Works › Water supply › From CH- 1+751 to CH- 2+630", "Civil Works › Water supply › From CH- 2+631 to CH- 3+500", "Civil Works › Water supply › From CH- 3+501 to CH- 4+380", "Civil Works › Water supply › From CH- 4+381 to CH- 5+260", "Electrical & IP Works › From CH- 0+000 to CH- 0+875", "Electrical & IP Works › From CH- 0+876 to CH- 1+750", "Electrical & IP Works › From CH- 1+751 to CH- 2+630", "Electrical & IP Works › From CH- 2+631 to CH- 3+500", "Electrical & IP Works › From CH- 3+501 to CH- 4+380", "Electrical & IP Works › From CH- 4+381 to CH- 5+260", "Electrical & IP Works › From CH- 4+381 to CH- 5+260 › Central Surveillance Equipment", "Electrical & IP Works › EV Charging station › EV Charging system", "Electrical & IP Works › EV Charging station › Civil Foundation", "Electrical & IP Works › EV Charging station › testing and comissioning", "OHS › OHS Implementation", "As Built drawing › Master plan › Submission", "As Built drawing › Master plan › Review", "As Built drawing › Master plan › Revision", "As Built drawing › Master plan › Approval", "As Built drawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Submission", "As Built drawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Review", "As Built drawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Revision", "As Built drawing › Shop Drawings › Culvert, Storm water Drain, Chambers & Ducts › Approval", "As Built drawing › Shop Drawings › Road -Pavement › Submission", "As Built drawing › Shop Drawings › Road -Pavement › Review", "As Built drawing › Shop Drawings › Road -Pavement › Revision", "As Built drawing › Shop Drawings › Road -Pavement › Approval", "As Built drawing › Shop Drawings › Road - Median, Lighting & CCTV › Submission", "As Built drawing › Shop Drawings › Road - Median, Lighting & CCTV › Review", "As Built drawing › Shop Drawings › Road - Median, Lighting & CCTV › Revision", "As Built drawing › Shop Drawings › Road - Median, Lighting & CCTV › Approval", "As Built drawing › Shop Drawings › Walkway › Submission", "As Built drawing › Shop Drawings › Walkway › Review", "As Built drawing › Shop Drawings › Walkway › Revision", "As Built drawing › Shop Drawings › Walkway › Approval", "As Built drawing › Fabrication Drawings › Submission", "As Built drawing › Fabrication Drawings › Review", "As Built drawing › Fabrication Drawings › Revision", "As Built drawing › Fabrication Drawings › Approval"];
+// [section, work package, id, name, start, finish, duration, float, flags(1=Employer,2=ongoing)]
+var RAW=[
+[0,0,"A1000","Issuance of LOA","2026-10-02","2026-10-02",0,1,1],
+[0,0,"A1020","Signing of Contract Agreement","2026-10-02","2026-10-16",12,1,1],
+[0,0,"A1040","Handing over of the site","2026-10-17","2026-10-17",1,1,1],
+[0,0,"A1100","Issuance of Good for Construction drawing","2026-10-30","2026-12-15",39,10,1],
+[0,1,"A1010","Submission of Performance security","2026-10-02","2026-10-13",9,2,0],
+[0,1,"A1030","Signing of Contract Agreement","2026-10-14","2026-10-16",3,2,0],
+[0,1,"A1050","Site Possession","2026-10-19","2026-10-28",8,1,0],
+[0,1,"A1060","Commencement of Works","2026-10-29","2026-10-29",1,1,0],
+[0,1,"A23600","Mobilisation of the site management team, key personnel and the design office (design engineer and four draftsmen)","2026-10-30","2026-12-15",39,1,0],
+[0,1,"A1070","Temporary living accomodation and office for Employer","2026-12-16","2026-12-31",13,84,0],
+[0,1,"A1080","Issuance of PPE & First Aid Kit for Employer","2026-12-16","2026-12-22",5,92,0],
+[0,1,"A1090","Submission of Work force Insurance","2026-12-16","2026-12-22",5,92,0],
+[1,2,"A23610","Identification, lease and permits of the labour camp, store, laboratory and plant sites","2026-10-30","2026-12-15",39,5,0],
+[1,2,"A1140","Construction of Labour camp","2026-12-16","2027-03-15",71,26,0],
+[1,2,"A1150","Land development for Batching plant & Precsat yard","2026-12-16","2027-01-05",16,40,0],
+[1,2,"A1170","Construction of Store","2026-12-16","2027-01-05",16,57,0],
+[1,2,"A1180","Land development for sand washing plant","2026-12-16","2026-12-29",11,75,0],
+[1,2,"A1310","Construction of Site laboratory","2026-12-16","2027-01-11",20,18,0],
+[1,2,"A1160","Land Development for Bitumen plant","2027-03-16","2027-04-03",17,75,0],
+[1,3,"A1210","Installation of Crusher","2026-12-22","2027-01-30",33,1,0],
+[1,3,"A1200","Installation of Concrete Batching plant","2027-02-01","2027-02-19",16,19,0],
+[1,3,"A1240","Installation of sand washing plant","2027-02-20","2027-03-19",22,33,0],
+[1,3,"A1190","Installation of Bitumen plant","2027-07-19","2027-08-14",23,8,0],
+[1,3,"A23400","Paving season mobilisation: hot-mix plant, wet mix plant and pavement crews (Rigsar staging decision, 5 December 2026)","2027-07-19","2027-07-19",0,8,0],
+[1,3,"A1191","Commissioning and calibration of the hot-mix plant","2027-08-16","2027-08-23",7,8,0],
+[1,4,"A1230","Permit for operation of Batching plant","2026-12-22","2027-02-13",44,60,0],
+[1,4,"A1220","Permit for Operation of Bitumen plant","2027-04-05","2027-05-27",44,75,0],
+[2,5,"A1250","Issuance of Survey data and bench mark by Employer","2026-10-30","2026-10-30",1,43,1],
+[2,5,"A1260","Joint verification of centerline survey","2026-10-31","2026-11-05",5,43,0],
+[2,5,"A1270","Establishment of Bench mark","2026-10-31","2026-11-05",5,108,0],
+[3,6,"A1280","M30 - Concrete","2027-03-02","2027-03-15",12,1,0],
+[3,6,"A1290","M25 - concrete","2027-03-02","2027-03-15",12,1,0],
+[3,6,"A1300","M-20 -Concrete","2027-03-02","2027-03-15",12,1,0],
+[3,6,"A1130","Asphalt - Job Mix","2027-06-25","2027-07-10",14,46,0],
+[3,7,"A1120","Concrete Trials","2027-03-16","2027-03-20",5,1,0],
+[3,7,"A23620","Concrete trial results (28-day cubes) evaluated and approved, trials at least six weeks before placement (Clause 1204.4)","2027-03-22","2027-04-27",31,1,0],
+[3,7,"A21320","Site trial sections of the subgrade and granular sub-base (Clauses 307.1, 803.1 and 904)","2027-07-19","2027-07-23",4,19,0],
+[3,7,"A21340","Trial results of the subgrade and granularsub-base evaluated and approved (trial at least 21 daysbefore the layer, Cl.","2027-07-24","2027-08-14",18,22,0],
+[3,7,"A21330","Site trial section of the wet mix macadam (Clauses 307.1 and 1004)","2027-08-16","2027-08-17",2,16,0],
+[3,7,"A21350","Trial results of the wet mix macadam evaluated and approved (trial at least 21 days before the layer, Clause 307)","2027-08-18","2027-09-07",18,19,0],
+[3,7,"A1192","Plant trial mixes and job mix formula verification at the hot-mix plant (Engineer's approval)","2027-08-24","2027-09-08",14,8,0],
+[3,7,"A1110","Pavement Trials","2027-09-09","2027-09-10",2,8,0],
+[3,7,"A21360","Trial results of the dense bituminous macadam and bituminous concrete evaluated and approved (trial at least 21 days be.","2027-09-11","2027-10-02",18,8,0],
+[3,8,"A23640","QualityAssurance Plan and inspection procedure statements for permanent work items (Special Conditions Clause 7.1.2)","2026-12-16","2026-12-30",12,12,0],
+[3,8,"A23650","QualityAssurance Plan and inspection procedure statements reviewed and approved by the Project Manager","2026-12-31","2027-01-15",12,12,0],
+[3,8,"A1320","Method Statement for Site clearance","2027-01-16","2027-01-29",12,61,0],
+[3,8,"A1330","Method Statement for Embankment construction","2027-05-31","2027-06-12",12,41,0],
+[3,8,"A1340","Method statement for subbase course construction","2027-06-14","2027-06-26",12,41,0],
+[3,8,"A1350","Method Statement for Dense Bitumenous Macadam construction","2027-07-12","2027-07-24",12,46,0],
+[3,8,"A1360","Method Statement for Bitumenous concrete construction","2027-07-26","2027-08-09",12,62,0],
+[3,9,"A1380","Submission of OHS plan for Crusher, BP, HMP & Camp site","2026-12-16","2026-12-21",4,1,0],
+[3,9,"A1370","Submission of Traffic Management plan","2027-01-16","2027-02-16",26,35,0],
+[3,9,"A23630","Traffic Management Plan agreed with the Project Engineer, Thimphu Thromde, Construction and Transport Authority, Police","2027-02-17","2027-03-04",12,35,0],
+[4,10,"A1580","Submission of Streetlight design","2027-01-16","2027-02-02",15,12,0],
+[4,10,"A1510","Submission of Design for CCTV network design and architecture","2027-02-03","2027-02-20",15,12,0],
+[4,10,"A1590","review of Street light design","2027-02-03","2027-02-17",12,33,0],
+[4,10,"A1600","Resubmission of Street light Design","2027-02-18","2027-02-26",6,33,0],
+[4,10,"A1500","Submission of Design for EV charging station","2027-02-24","2027-03-12",15,97,0],
+[4,10,"A1530","Review of Design for CCTV netwrok design and architecture","2027-02-24","2027-03-09",12,12,0],
+[4,10,"A1610","Approval of Street light design","2027-02-27","2027-03-05",6,33,0],
+[4,10,"A21060","Release for construction (21 days minimum): Design, street light design","2027-03-06","2027-03-26",18,156,0],
+[4,10,"A1550","Resubmission of CCTV network design and architecture","2027-03-10","2027-03-16",6,12,0],
+[4,10,"A1520","Review of Design for EV Charging station","2027-03-13","2027-03-26",12,97,0],
+[4,10,"A1630","Review of CCTV network design and architecture","2027-03-17","2027-03-23",6,12,0],
+[4,10,"A1570","Approval of CCTV network design and architecture","2027-03-24","2027-03-30",6,12,0],
+[4,10,"A1540","Resubmission of EV charging station","2027-03-27","2027-04-02",6,97,0],
+[4,10,"A21310","Release for construction (21 days minimum): Design, surveillance network design and architecture","2027-03-31","2027-04-21",18,189,0],
+[4,10,"A1620","Review of EV charging station","2027-04-03","2027-04-09",6,97,0],
+[4,10,"A1560","Approval of EV charging station","2027-04-10","2027-04-17",6,97,0],
+[4,10,"A21300","Release for construction (21 days minimum): Design, electric-vehicle charging station","2027-04-19","2027-05-08",18,187,0],
+[4,11,"A1650","Horizontal alignment and setting-out data","2026-12-16","2027-01-12",21,12,0],
+[4,11,"A1690","Storm-water drainage master plan","2026-12-16","2027-01-05",16,10,0],
+[4,11,"A23860","Bus Bay typical section","2026-12-16","2026-12-28",10,14,0],
+[4,11,"A1730","Utility duct master plan","2027-01-06","2027-01-18",10,10,0],
+[4,11,"A1720","Water supply Network Plan","2027-01-13","2027-01-23",10,12,0],
+[4,11,"A1660","L-section and setting out","2027-02-25","2027-04-07",36,44,0],
+[4,11,"A1680","Junction and road crossing plan","2027-04-02","2027-04-13",10,10,0],
+[4,11,"A1670","Typical cross-sections","2027-04-06","2027-04-17",10,36,0],
+[4,11,"A1710","Site facilities and temporary works layout","2027-04-19","2027-04-29",10,40,0],
+[4,11,"A23920","Paver & Kerb laying pattern","2027-04-23","2027-05-04",10,35,0],
+[4,11,"A23890","Road Marking & Road Signage layout - master plan","2027-04-30","2027-05-11",10,40,0],
+[4,11,"A1640","Drawing index, numbering system, legend and general notes","2027-07-03","2027-07-14",10,110,0],
+[4,12,"A23870","Bus Bay typical section","2026-12-29","2027-01-13",12,23,0],
+[4,12,"A1790","Storm-water drainage master plan","2027-01-06","2027-01-20",12,39,0],
+[4,12,"A1750","Horizontal alignment and setting-out data","2027-01-13","2027-01-26",12,34,0],
+[4,12,"A1810","Utility duct master plan","2027-01-19","2027-02-01",12,29,0],
+[4,12,"A1820","Water supply Network Plan","2027-01-25","2027-02-06",12,24,0],
+[4,12,"A1770","L-section and setting out","2027-04-08","2027-04-22",12,44,0],
+[4,12,"A1760","Junction and road crossing plan","2027-04-14","2027-04-28",12,10,0],
+[4,12,"A1800","Typical cross-sections","2027-04-19","2027-05-01",12,36,0],
+[4,12,"A1780","Site facilities and temporary works layout","2027-04-30","2027-05-13",12,51,0],
+[4,12,"A23930","Paver & Kerb laying pattern","2027-05-05","2027-05-18",12,35,0],
+[4,12,"A23900","Road Marking & Road Signage layout - master plan","2027-05-12","2027-05-26",12,68,0],
+[4,12,"A1740","Drawing index, numbering system, legend and general notes","2027-07-15","2027-07-28",12,151,0],
+[4,13,"A23880","Bus Bay typical section","2027-01-14","2027-01-20",6,23,0],
+[4,13,"A1880","Storm-water drainage master plan","2027-01-21","2027-01-27",6,39,0],
+[4,13,"A1840","Horizontal alignment and setting-out data","2027-01-27","2027-02-02",6,34,0],
+[4,13,"A1900","Utility duct master plan","2027-02-02","2027-02-09",6,29,0],
+[4,13,"A1910","Water supply Network Plan","2027-02-09","2027-02-15",6,24,0],
+[4,13,"A1860","L-section and setting out","2027-04-23","2027-04-29",6,44,0],
+[4,13,"A1850","Junction and road crossing plan","2027-04-29","2027-05-05",6,10,0],
+[4,13,"A1890","Typical cross-sections","2027-05-03","2027-05-08",6,36,0],
+[4,13,"A1870","Site facilities and temporary works layout","2027-05-14","2027-05-21",6,51,0],
+[4,13,"A23940","Paver & Kerb laying pattern","2027-05-19","2027-05-26",6,35,0],
+[4,13,"A23910","Road Marking & Road Signage layout - master plan","2027-05-27","2027-06-02",6,68,0],
+[4,13,"A1830","Drawing index, numbering system, legend and general notes","2027-07-29","2027-08-04",6,151,0],
+[4,14,"A2010","Bus Bay typical section","2027-01-21","2027-01-27",6,23,0],
+[4,14,"A1970","Storm-water drainage master plan","2027-01-28","2027-02-03",6,39,0],
+[4,14,"A1930","Horizontal alignment and setting-out data","2027-02-03","2027-02-10",6,34,0],
+[4,14,"A1990","Utility duct master plan","2027-02-10","2027-02-16",6,29,0],
+[4,14,"A2000","Water supply Network Plan","2027-02-16","2027-02-24",6,24,0],
+[4,14,"A1950","L-section and setting out","2027-04-30","2027-05-06",6,44,0],
+[4,14,"A1940","Junction and road crossing plan","2027-05-06","2027-05-12",6,10,0],
+[4,14,"A1980","Typical cross-sections","2027-05-10","2027-05-15",6,36,0],
+[4,14,"A1960","Site facilities and temporary works layout","2027-05-22","2027-05-28",6,51,0],
+[4,14,"A2030","Paver & Kerb laying pattern","2027-05-27","2027-06-02",6,35,0],
+[4,14,"A2020","Road Marking & Road Signage layout - master plan","2027-06-03","2027-06-09",6,68,0],
+[4,14,"A1920","Drawing index, numbering system, legend and general notes","2027-08-05","2027-08-12",6,151,0],
+[4,15,"A21280","Release for construction (21 days minimum): Master plan, Bus Bay typical section","2027-01-28","2027-02-18",18,57,0],
+[4,15,"A20900","Release for construction (21 days minimum): Master plan, Storm-water drainage master plan","2027-02-04","2027-02-27",18,39,0],
+[4,15,"A20880","Release for construction (21 days minimum): Master plan, Horizontal alignment and setting-out data","2027-02-11","2027-03-05",18,34,0],
+[4,15,"A20910","Release for construction (21 days minimum): Master plan, Utility duct master plan","2027-02-17","2027-03-11",18,29,0],
+[4,15,"A20920","Release for construction (21 days minimum): Master plan, Watersupply Network Plan","2027-02-25","2027-03-17",18,24,0],
+[4,15,"A21020","Release for construction (21 days minimum): Master plan, L-section and setting out","2027-05-07","2027-05-28",18,78,0],
+[4,15,"A20930","Release for construction (21 days minimum): Master plan, Junction and road crossing plan","2027-05-13","2027-06-03",18,10,0],
+[4,15,"A21030","Release for construction (21 days minimum): Master plan, Typical cross-sections","2027-05-17","2027-06-07",18,70,0],
+[4,15,"A21000","Release for construction (21 days minimum): Master plan, Paver & Kerb laying pattern","2027-06-03","2027-06-23",18,35,0],
+[4,15,"A21050","Release for construction (21 days minimum): Master plan, Road Marking & Road Signage layout - master plan","2027-06-10","2027-06-30",18,110,0],
+[4,16,"A2060","From CH- 2+631 to 3+500","2026-12-16","2027-01-23",31,12,0],
+[4,16,"A2040","From CH- 0+877 to 1+750","2026-12-29","2027-02-04",31,14,0],
+[4,16,"A4170","Storm water chamber -type -2","2027-01-19","2027-01-26",7,10,0],
+[4,16,"A2090","From CH- 0+000 to 0+876","2027-01-25","2027-03-04",31,12,0],
+[4,16,"A4160","Storm water chamber - type -1","2027-01-25","2027-02-01",7,12,0],
+[4,16,"A2070","From CH- 3+501 to 4+380","2027-01-27","2027-04-01",53,10,0],
+[4,16,"A4180","Storm WaterChamber type -3","2027-02-02","2027-02-10",7,12,0],
+[4,16,"A4200","Typical Kerb & Grating drawing","2027-02-11","2027-02-24",10,27,0],
+[4,16,"A4190","Water supply chamber","2027-02-18","2027-02-27",7,24,0],
+[4,16,"A2050","From CH- 1+751 to 2+630","2027-03-01","2027-04-05",31,32,0],
+[4,16,"A2080","From CH- 4+381 to 5+260","2027-03-17","2027-04-22",31,35,0],
+[4,17,"A2120","From CH- 2+631 to 3+500","2027-01-25","2027-02-06",12,43,0],
+[4,17,"A4220","Storm water chamber -type -2","2027-01-27","2027-02-10",12,24,0],
+[4,17,"A4210","Storm water chamber - type -1","2027-02-02","2027-02-16",12,19,0],
+[4,17,"A2100","From CH- 0+877 to 1+750","2027-02-05","2027-02-19",12,14,0],
+[4,17,"A4230","Storm WaterChamber type -3","2027-02-11","2027-02-26",12,12,0],
+[4,17,"A4250","Typical Kerb & Grating drawing","2027-02-25","2027-03-10",12,27,0],
+[4,17,"A4240","Water supply chamber","2027-03-01","2027-03-13",12,24,0],
+[4,17,"A2150","From CH- 0+000 to 0+876","2027-03-05","2027-03-18",12,31,0],
+[4,17,"A2130","From CH- 3+501 to 4+380","2027-04-02","2027-04-15",12,25,0],
+[4,17,"A2110","From CH- 1+751 to 2+630","2027-04-06","2027-04-20",12,32,0],
+[4,17,"A2140","From CH- 4+381 to 5+260","2027-04-23","2027-05-06",12,44,0],
+[4,18,"A2180","From CH- 2+631 to 3+500","2027-02-09","2027-02-15",6,43,0],
+[4,18,"A4270","Storm water chamber -type -2","2027-02-11","2027-02-17",6,24,0],
+[4,18,"A4260","Storm water chamber - type -1","2027-02-17","2027-02-25",6,19,0],
+[4,18,"A2160","From CH- 0+877 to 1+750","2027-02-20","2027-03-01",6,14,0],
+[4,18,"A4280","Storm WaterChamber type -3","2027-02-27","2027-03-05",6,12,0],
+[4,18,"A4300","Typical Kerb & Grating drawing","2027-03-11","2027-03-17",6,27,0],
+[4,18,"A4290","Water supply chamber","2027-03-15","2027-03-20",6,24,0],
+[4,18,"A2210","From CH- 0+000 to 0+876","2027-03-19","2027-03-25",6,31,0],
+[4,18,"A2190","From CH- 3+501 to 4+380","2027-04-17","2027-04-23",6,25,0],
+[4,18,"A2170","From CH- 1+751 to 2+630","2027-04-21","2027-04-27",6,32,0],
+[4,18,"A2200","From CH- 4+381 to 5+260","2027-05-07","2027-05-13",6,44,0],
+[4,19,"A2240","From CH- 2+631 to 3+500","2027-02-16","2027-02-24",6,43,0],
+[4,19,"A4320","Storm water chamber -type -2","2027-02-18","2027-02-26",6,24,0],
+[4,19,"A4310","Storm water chamber - type -1","2027-02-26","2027-03-04",6,19,0],
+[4,19,"A2220","From CH- 0+877 to 1+750","2027-03-02","2027-03-08",6,14,0],
+[4,19,"A4330","Storm WaterChamber type -3","2027-03-06","2027-03-12",6,12,0],
+[4,19,"A4350","Typical Kerb & Grating drawing","2027-03-18","2027-03-24",6,27,0],
+[4,19,"A4340","Water supply chamber","2027-03-22","2027-03-27",6,24,0],
+[4,19,"A2270","From CH- 0+000 to 0+876","2027-03-26","2027-04-01",6,31,0],
+[4,19,"A2250","From CH- 3+501 to 4+380","2027-04-24","2027-04-30",6,25,0],
+[4,19,"A2230","From CH- 1+751 to 2+630","2027-04-28","2027-05-04",6,32,0],
+[4,19,"A2260","From CH- 4+381 to 5+260","2027-05-14","2027-05-21",6,44,0],
+[4,20,"A21150","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, From CH 2+631 to 3+500","2027-02-25","2027-03-17",18,43,0],
+[4,20,"A20950","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, Storm water chamber -type -2","2027-02-27","2027-03-19",18,24,0],
+[4,20,"A20940","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, Storm water chamber - type.","2027-03-05","2027-03-25",18,19,0],
+[4,20,"A21070","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, From CH 0+877 to 1+750","2027-03-09","2027-03-29",18,14,0],
+[4,20,"A20960","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, Storm Water Chamber type -3","2027-03-13","2027-04-02",18,12,0],
+[4,20,"A20980","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, Typical Kerb & Grating draw.","2027-03-25","2027-04-14",18,79,0],
+[4,20,"A20970","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, Water supplychamber","2027-03-29","2027-04-19",18,33,0],
+[4,20,"A20890","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, From CH 0+000 to 0+876","2027-04-02","2027-04-23",18,31,0],
+[4,20,"A21190","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, From CH 3+501 to 4+380","2027-05-01","2027-05-22",18,25,0],
+[4,20,"A21110","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, From CH 1+751 to 2+630","2027-05-05","2027-05-26",18,32,0],
+[4,20,"A21230","Release for construction (21 days minimum): Culvert, drain, chamber and duct shop drawings, From CH 4+381 to 5+260","2027-05-22","2027-06-11",18,44,0],
+[4,21,"A2280","From CH- 0+877 to 1+750","2027-05-17","2027-05-28",10,36,0],
+[4,21,"A2300","From CH- 2+631 to 3+500","2027-05-17","2027-05-28",10,50,0],
+[4,21,"A2310","From CH- 3+501 to 4+380","2027-05-17","2027-05-28",10,75,0],
+[4,21,"A2330","From CH- 0+000 to 0+876","2027-05-17","2027-05-28",10,62,0],
+[4,21,"A2290","From CH- 1+751 to 2+630","2027-05-29","2027-06-09",10,81,0],
+[4,21,"A2320","From CH- 4+381 to 5+260","2027-06-22","2027-07-02",10,78,0],
+[4,22,"A2340","From CH- 0+877 to 1+750","2027-05-29","2027-06-11",12,36,0],
+[4,22,"A2360","From CH- 2+631 to 3+500","2027-05-29","2027-06-11",12,50,0],
+[4,22,"A2370","From CH- 3+501 to 4+380","2027-05-29","2027-06-11",12,75,0],
+[4,22,"A2390","From CH- 0+000 to 0+876","2027-05-29","2027-06-11",12,62,0],
+[4,22,"A2350","From CH- 1+751 to 2+630","2027-06-10","2027-06-23",12,81,0],
+[4,22,"A2380","From CH- 4+381 to 5+260","2027-07-03","2027-07-16",12,78,0],
+[4,23,"A2400","From CH- 0+877 to 1+750","2027-06-12","2027-06-18",6,36,0],
+[4,23,"A2420","From CH- 2+631 to 3+500","2027-06-12","2027-06-18",6,50,0],
+[4,23,"A2430","From CH- 3+501 to 4+380","2027-06-12","2027-06-18",6,75,0],
+[4,23,"A2450","From CH- 0+000 to 0+876","2027-06-12","2027-06-18",6,62,0],
+[4,23,"A2410","From CH- 1+751 to 2+630","2027-06-24","2027-06-30",6,81,0],
+[4,23,"A2440","From CH- 4+381 to 5+260","2027-07-17","2027-07-23",6,78,0],
+[4,24,"A2460","From CH- 0+877 to 1+750","2027-06-19","2027-06-25",6,36,0],
+[4,24,"A2480","From CH- 2+631 to 3+500","2027-06-19","2027-06-25",6,50,0],
+[4,24,"A2490","From CH- 3+501 to 4+380","2027-06-19","2027-06-25",6,75,0],
+[4,24,"A2510","From CH- 0+000 to 0+876","2027-06-19","2027-06-25",6,62,0],
+[4,24,"A2470","From CH- 1+751 to 2+630","2027-07-01","2027-07-07",6,81,0],
+[4,24,"A2500","From CH- 4+381 to 5+260","2027-07-24","2027-07-30",6,78,0],
+[4,25,"A21010","Release for construction (21 days minimum): Road pavement shop drawings, From CH 0+000 to 0+876","2027-06-26","2027-07-16",18,62,0],
+[4,25,"A21090","Release for construction (21 days minimum): Road pavement shop drawings, From CH 0+877 to 1+750","2027-06-26","2027-07-16",18,36,0],
+[4,25,"A21170","Release for construction (21 days minimum): Road pavement shop drawings, From CH 2+631 to 3+500","2027-06-26","2027-07-16",18,50,0],
+[4,25,"A21210","Release for construction (21 days minimum): Road pavement shop drawings, From CH 3+501 to 4+380","2027-06-26","2027-07-16",18,75,0],
+[4,25,"A21130","Release for construction (21 days minimum): Road pavement shop drawings, From CH 1+751 to 2+630","2027-07-08","2027-07-28",18,81,0],
+[4,25,"A21250","Release for construction (21 days minimum): Road pavement shop drawings, From CH 4+381 to 5+260","2027-07-31","2027-08-21",18,78,0],
+[4,26,"A2520","From CH- 0+877 to 1+750","2027-05-29","2027-06-09",10,52,0],
+[4,26,"A2540","From CH- 2+631 to 3+500","2027-05-29","2027-06-09",10,66,0],
+[4,26,"A2530","From CH- 1+751 to 2+630","2027-06-10","2027-06-21",10,95,0],
+[4,26,"A2550","From CH- 3+501 to 4+380","2027-06-10","2027-06-21",10,82,0],
+[4,26,"A2570","From CH- 0+000 to 0+876","2027-06-10","2027-06-21",10,70,0],
+[4,26,"A2560","From CH- 4+381 to 5+260","2027-06-22","2027-07-02",10,97,0],
+[4,27,"A2580","From CH- 0+877 to 1+750","2027-06-10","2027-06-23",12,52,0],
+[4,27,"A2600","From CH- 2+631 to 3+500","2027-06-10","2027-06-23",12,66,0],
+[4,27,"A2590","From CH- 1+751 to 2+630","2027-06-22","2027-07-05",12,95,0],
+[4,27,"A2610","From CH- 3+501 to 4+380","2027-06-22","2027-07-05",12,82,0],
+[4,27,"A2630","From CH- 0+000 to 0+876","2027-06-22","2027-07-05",12,70,0],
+[4,27,"A2620","From CH- 4+381 to 5+260","2027-07-03","2027-07-16",12,97,0],
+[4,28,"A2640","From CH- 0+877 to 1+750","2027-06-24","2027-06-30",6,52,0],
+[4,28,"A2660","From CH- 2+631 to 3+500","2027-06-24","2027-06-30",6,66,0],
+[4,28,"A2650","From CH- 1+751 to 2+630","2027-07-06","2027-07-12",6,95,0],
+[4,28,"A2670","From CH- 3+501 to 4+380","2027-07-06","2027-07-12",6,82,0],
+[4,28,"A2690","From CH- 0+000 to 0+876","2027-07-06","2027-07-12",6,70,0],
+[4,28,"A2680","From CH- 4+381 to 5+260","2027-07-17","2027-07-23",6,97,0],
+[4,29,"A2700","From CH- 0+877 to 1+750","2027-07-01","2027-07-07",6,52,0],
+[4,29,"A2720","From CH- 2+631 to 3+500","2027-07-01","2027-07-07",6,66,0],
+[4,29,"A2710","From CH- 1+751 to 2+630","2027-07-13","2027-07-19",6,95,0],
+[4,29,"A2730","From CH- 3+501 to 4+380","2027-07-13","2027-07-19",6,82,0],
+[4,29,"A2750","From CH- 0+000 to 0+876","2027-07-13","2027-07-19",6,70,0],
+[4,29,"A2740","From CH- 4+381 to 5+260","2027-07-24","2027-07-30",6,97,0],
+[4,30,"A21100","Release for construction (21 days minimum): Median, lighting and surveillance shop drawings, From CH 0+877 to 1+750","2027-07-08","2027-07-28",18,52,0],
+[4,30,"A21180","Release for construction (21 days minimum): Median, lighting and surveillance shop drawings, From CH 2+631 to 3+500","2027-07-08","2027-07-28",18,66,0],
+[4,30,"A21040","Release for construction (21 days minimum): Median, lighting and surveillance shop drawings, From CH 0+000 to 0+876","2027-07-20","2027-08-10",18,70,0],
+[4,30,"A21140","Release for construction (21 days minimum): Median, lighting and surveillance shop drawings, From CH 1+751 to 2+630","2027-07-20","2027-08-10",18,95,0],
+[4,30,"A21220","Release for construction (21 days minimum): Median, lighting and surveillance shop drawings, From CH 3+501 to 4+380","2027-07-20","2027-08-10",18,82,0],
+[4,30,"A21260","Release for construction (21 days minimum): Median, lighting and surveillance shop drawings, From CH 4+381 to 5+260","2027-07-31","2027-08-21",18,97,0],
+[4,31,"A2760","From CH- 0+877 to 1+750","2027-04-08","2027-04-20",10,47,0],
+[4,31,"A2780","From CH- 2+631 to 3+500","2027-04-14","2027-04-26",10,62,0],
+[4,31,"A2810","From CH- 0+000 to 0+876","2027-04-27","2027-05-07",10,71,0],
+[4,31,"A2790","From CH- 3+501 to 4+380","2027-05-29","2027-06-09",10,62,0],
+[4,31,"A2770","From CH- 1+751 to 2+630","2027-06-10","2027-06-21",10,71,0],
+[4,31,"A2800","From CH- 4+381 to 5+260","2027-06-22","2027-07-02",10,80,0],
+[4,32,"A2820","From CH- 0+877 to 1+750","2027-04-21","2027-05-04",12,47,0],
+[4,32,"A2840","From CH- 2+631 to 3+500","2027-04-27","2027-05-10",12,62,0],
+[4,32,"A2870","From CH- 0+000 to 0+876","2027-05-08","2027-05-22",12,71,0],
+[4,32,"A2850","From CH- 3+501 to 4+380","2027-06-10","2027-06-23",12,62,0],
+[4,32,"A2830","From CH- 1+751 to 2+630","2027-06-22","2027-07-05",12,71,0],
+[4,32,"A2860","From CH- 4+381 to 5+260","2027-07-03","2027-07-16",12,80,0],
+[4,33,"A2880","From CH- 0+877 to 1+750","2027-05-05","2027-05-11",6,47,0],
+[4,33,"A2900","From CH- 2+631 to 3+500","2027-05-11","2027-05-17",6,62,0],
+[4,33,"A2930","From CH- 0+000 to 0+876","2027-05-24","2027-05-29",6,71,0],
+[4,33,"A2910","From CH- 3+501 to 4+380","2027-06-24","2027-06-30",6,62,0],
+[4,33,"A2890","From CH- 1+751 to 2+630","2027-07-06","2027-07-12",6,71,0],
+[4,33,"A2920","From CH- 4+381 to 5+260","2027-07-17","2027-07-23",6,80,0],
+[4,34,"A2940","From CH- 0+877 to 1+750","2027-05-12","2027-05-18",6,47,0],
+[4,34,"A2960","From CH- 2+631 to 3+500","2027-05-18","2027-05-25",6,62,0],
+[4,34,"A2990","From CH- 0+000 to 0+876","2027-05-31","2027-06-05",6,71,0],
+[4,34,"A2970","From CH- 3+501 to 4+380","2027-07-01","2027-07-07",6,62,0],
+[4,34,"A2950","From CH- 1+751 to 2+630","2027-07-13","2027-07-19",6,71,0],
+[4,34,"A2980","From CH- 4+381 to 5+260","2027-07-24","2027-07-30",6,80,0],
+[4,35,"A21080","Release for construction (21 days minimum): Walkwayshop drawings, From CH 0+877 to 1+750","2027-05-19","2027-06-09",18,47,0],
+[4,35,"A21160","Release for construction (21 days minimum): Walkwayshop drawings, From CH 2+631 to 3+500","2027-05-26","2027-06-15",18,62,0],
+[4,35,"A20990","Release for construction (21 days minimum): Walkwayshop drawings, From CH 0+000 to 0+876","2027-06-07","2027-06-26",18,71,0],
+[4,35,"A21200","Release for construction (21 days minimum): Walkwayshop drawings, From CH 3+501 to 4+380","2027-07-08","2027-07-28",18,62,0],
+[4,35,"A21120","Release for construction (21 days minimum): Walkwayshop drawings, From CH 1+751 to 2+630","2027-07-20","2027-08-10",18,71,0],
+[4,35,"A21240","Release for construction (21 days minimum): Walkwayshop drawings, From CH 4+381 to 5+260","2027-07-31","2027-08-21",18,80,0],
+[4,36,"A3000","Bus Shelter type -1","2027-02-05","2027-02-17",10,16,0],
+[4,36,"A3010","Bus Shelter Type -2","2027-03-05","2027-03-16",10,12,0],
+[4,36,"A3020","Street light pole","2027-04-21","2027-05-01",10,52,0],
+[4,37,"A3030","Bus Shelter type -1","2027-02-18","2027-03-05",12,16,0],
+[4,37,"A3040","Bus Shelter Type -2","2027-03-17","2027-03-30",12,12,0],
+[4,37,"A3050","Street light pole","2027-05-03","2027-05-15",12,52,0],
+[4,38,"A3060","Bus Shelter type -1","2027-03-06","2027-03-12",6,16,0],
+[4,38,"A3070","Bus Shelter Type -2","2027-03-31","2027-04-06",6,12,0],
+[4,38,"A3080","Street light pole","2027-05-17","2027-05-24",6,52,0],
+[4,39,"A3090","Bus Shelter type -1","2027-03-13","2027-03-19",6,16,0],
+[4,39,"A3100","Bus Shelter Type -2","2027-04-07","2027-04-13",6,12,0],
+[4,39,"A3110","Street light pole","2027-05-25","2027-05-31",6,52,0],
+[4,40,"A21270","Release for construction (21 days minimum): Fabrication drawings, Bus Shelter type -1","2027-03-20","2027-04-09",18,16,0],
+[4,40,"A21290","Release for construction (21 days minimum): Fabrication drawings, Bus Shelter Type -2","2027-04-14","2027-05-05",18,21,0],
+[5,41,"A1400","Reinforcement steel","2026-12-16","2026-12-28",10,42,0],
+[5,41,"A21490","Steel moulds for precast units","2026-12-16","2026-12-28",10,38,0],
+[5,41,"A21580","Personal protective equipment and site safety items","2026-12-16","2026-12-28",10,363,0],
+[5,41,"A1390","Admixtures","2027-01-12","2027-01-22",10,18,0],
+[5,41,"A21370","Cement","2027-01-12","2027-01-22",10,18,0],
+[5,41,"A21400","Sand (fine and coarse)","2027-01-12","2027-01-22",10,18,0],
+[5,41,"A21430","Boulders for stone soling","2027-01-12","2027-01-22",10,31,0],
+[5,41,"A3250","HDPE pipe PN 10","2027-01-16","2027-01-27",10,45,0],
+[5,41,"A1450","Manhole Cover with Frame (0.4 X 0.4)","2027-01-23","2027-02-03",10,44,0],
+[5,41,"A1410","Structural steel -E250","2027-01-28","2027-02-09",10,45,0],
+[5,41,"A21460","Crushed aggregates and stone chips (site crusher)","2027-02-01","2027-02-12",10,1,0],
+[5,41,"A3260","HDPE Pipe PN 12.5 -110mm dia","2027-02-04","2027-02-16",10,44,0],
+[5,41,"A3310","Steel gratings","2027-02-10","2027-02-20",10,45,0],
+[5,41,"A21520","General construction consumables (formwork, props, welding, paint, polishing)","2027-02-17","2027-03-02",10,44,0],
+[5,41,"A1430","Structural Stee (Build up Section)","2027-02-24","2027-03-06",10,49,0],
+[5,41,"A3270","GI pipe & Fitting","2027-03-03","2027-03-13",10,44,0],
+[5,41,"A3300","Solar Street light","2027-03-06","2027-03-17",10,41,0],
+[5,41,"A1440","Red lead Primer","2027-03-08","2027-03-18",10,49,0],
+[5,41,"A1700","Kerb stone -100mm thick","2027-03-15","2027-03-25",10,60,0],
+[5,41,"A1460","Bitumen Emulsion","2027-04-03","2027-04-14",10,70,0],
+[5,41,"A3240","ACP panelAccessories","2027-04-03","2027-04-14",10,56,0],
+[5,41,"A3370","DWC Pipe","2027-04-03","2027-04-14",10,27,0],
+[5,41,"A3390","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10)","2027-04-15","2027-04-27",10,27,0],
+[5,41,"A3400","Multisensor Cameras (20MP Illustra Pro)","2027-04-28","2027-05-08",10,27,0],
+[5,41,"A21610","Surveillance control room equipment (fibre management, structured cabling, racks, video management)","2027-05-10","2027-05-21",10,27,0],
+[5,41,"A3340","feeder pillar for street light","2027-05-22","2027-06-02",10,27,0],
+[5,41,"A1470","Paving Bitumen","2027-05-31","2027-06-10",10,33,0],
+[5,41,"A1490","60mm thick paver block -yellow - T acktile tile","2027-05-31","2027-06-10",10,19,0],
+[5,41,"A3350","1.1KV armoured power cables","2027-06-03","2027-06-14",10,27,0],
+[5,41,"A1480","60mm thick paver block - Grey","2027-06-11","2027-06-22",10,21,0],
+[5,41,"A3230","Kota Stone - 40mm tk","2027-06-11","2027-06-22",10,34,0],
+[5,41,"A3380","GEE slab earthing","2027-06-15","2027-06-25",10,27,0],
+[5,41,"A1420","Anchor bolt -Grade 4.6 for light pole","2027-06-26","2027-07-07",10,27,0],
+[5,41,"A3360","48 core OFC cable","2027-07-08","2027-07-19",10,27,0],
+[5,41,"A3290","Retro reflective sign boards","2027-07-19","2027-07-29",10,13,0],
+[5,41,"A21550","Bus shelter furniture (stainless steel railing, seaters, waste bins)","2027-07-19","2027-07-29",10,23,0],
+[5,41,"A3410","XLPE Armoured Aluminium Cables (4C x 240 sq.mm )","2027-07-20","2027-07-30",10,29,0],
+[5,41,"A3320","GRC outdoor Benches","2027-07-30","2027-08-11",10,23,0],
+[5,41,"A3330","GRC planter","2027-07-30","2027-08-11",10,28,0],
+[5,41,"A3420","XLPE Armoured Aluminium Cables ( 4C x 185 sq.mm)","2027-07-31","2027-08-12",10,29,0],
+[5,41,"A3280","Thermoplastic paint & Glass beads","2027-08-12","2027-08-23",10,31,0],
+[5,41,"A3430","Cable trays","2027-08-13","2027-08-24",10,29,0],
+[5,42,"A3450","Reinforcement steel","2026-12-29","2027-01-13",12,42,0],
+[5,42,"A21500","Steel moulds for precast units","2026-12-29","2027-01-13",12,38,0],
+[5,42,"A21590","Personal protective equipment and site safety items","2026-12-29","2027-01-13",12,363,0],
+[5,42,"A3440","Admixtures","2027-01-23","2027-02-05",12,18,0],
+[5,42,"A21380","Cement","2027-01-23","2027-02-05",12,18,0],
+[5,42,"A21410","Sand (fine and coarse)","2027-01-23","2027-02-05",12,18,0],
+[5,42,"A21440","Boulders for stone soling","2027-01-23","2027-02-05",12,31,0],
+[5,42,"A3580","HDPE pipe PN 10","2027-01-28","2027-02-11",12,45,0],
+[5,42,"A3500","Manhole Cover with Frame (0.4 X 0.4)","2027-02-04","2027-02-18",12,54,0],
+[5,42,"A3460","Structural steel -E250","2027-02-10","2027-02-25",12,52,0],
+[5,42,"A21470","Crushed aggregates and stone chips (site crusher)","2027-02-13","2027-03-01",12,1,0],
+[5,42,"A3590","HDPE Pipe PN 12.5 -110mm dia","2027-02-17","2027-03-04",12,49,0],
+[5,42,"A3640","Steel gratings","2027-02-24","2027-03-09",12,45,0],
+[5,42,"A21530","General construction consumables (formwork, props, welding, paint, polishing)","2027-03-03","2027-03-16",12,51,0],
+[5,42,"A3480","Structural Stee (Build up Section)","2027-03-08","2027-03-20",12,51,0],
+[5,42,"A3600","GI pipe & Fitting","2027-03-15","2027-03-27",12,44,0],
+[5,42,"A3630","Solar Street light","2027-03-18","2027-03-31",12,61,0],
+[5,42,"A3490","Red lead Primer","2027-03-19","2027-04-01",12,49,0],
+[5,42,"A3550","Kerb stone -100mm thick","2027-03-26","2027-04-08",12,60,0],
+[5,42,"A3510","Bitumen Emulsion","2027-04-15","2027-04-29",12,82,0],
+[5,42,"A3570","ACP panelAccessories","2027-04-15","2027-04-29",12,78,0],
+[5,42,"A3700","DWC Pipe","2027-04-15","2027-04-29",12,45,0],
+[5,42,"A3720","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10)","2027-04-28","2027-05-11",12,58,0],
+[5,42,"A3730","Multisensor Cameras (20MP Illustra Pro)","2027-05-10","2027-05-24",12,50,0],
+[5,42,"A21620","Surveillance control room equipment (fibre management, structured cabling, racks, video management)","2027-05-22","2027-06-04",12,41,0],
+[5,42,"A3670","feeder pillar for street light","2027-06-03","2027-06-16",12,32,0],
+[5,42,"A3520","Paving Bitumen","2027-06-11","2027-06-24",12,33,0],
+[5,42,"A3540","60mm thick paver block -yellow - T acktile tile","2027-06-11","2027-06-24",12,19,0],
+[5,42,"A3680","1.1KV armoured power cables","2027-06-15","2027-06-28",12,32,0],
+[5,42,"A3530","60mm thick paver block - Grey","2027-06-23","2027-07-06",12,21,0],
+[5,42,"A3560","Kota Stone - 40mm tk","2027-06-23","2027-07-06",12,34,0],
+[5,42,"A3710","GEE slab earthing","2027-06-26","2027-07-09",12,32,0],
+[5,42,"A3470","Anchor bolt -Grade 4.6 for light pole","2027-07-08","2027-07-21",12,28,0],
+[5,42,"A3690","48 core OFC cable","2027-07-20","2027-08-02",12,27,0],
+[5,42,"A3620","Retro reflective sign boards","2027-07-30","2027-08-13",12,13,0],
+[5,42,"A21560","Bus shelter furniture (stainless steel railing, seaters, waste bins)","2027-07-30","2027-08-13",12,32,0],
+[5,42,"A3740","XLPE Armoured Aluminium Cables (4C x 240 sq.mm )","2027-07-31","2027-08-14",12,39,0],
+[5,42,"A3650","GRC outdoor Benches","2027-08-12","2027-08-25",12,23,0],
+[5,42,"A3660","GRC planter","2027-08-12","2027-08-25",12,28,0],
+[5,42,"A3750","XLPE Armoured Aluminium Cables ( 4C x 185 sq.mm)","2027-08-13","2027-08-26",12,29,0],
+[5,42,"A3610","Thermoplastic paint & Glass beads","2027-08-24","2027-09-06",12,31,0],
+[5,42,"A3760","Cable trays","2027-08-25","2027-09-07",12,29,0],
+[6,5,"A23320","Personal protective equipment and safety items - purchase order (enquiry, quotation evaluation and award)","2027-01-14","2027-01-16",3,363,0],
+[6,5,"A22110","Reinforcement steel - purchase order (enquiry, quotation evaluation and award)","2027-01-16","2027-01-19",3,40,0],
+[6,5,"A23230","Steel moulds for precast units - purchase order (enquiry, quotation evaluation and award)","2027-02-05","2027-02-11",5,19,0],
+[6,5,"A23120","Cement - purchase order (enquiry, quotation evaluation and award)","2027-02-06","2027-02-10",3,39,0],
+[6,5,"A23150","Sand (fine and coarse) - purchase order (enquiry, quotation evaluation and award)","2027-02-06","2027-02-10",3,31,0],
+[6,5,"A23180","Boulders for stone soling - purchase order (enquiry, quotation evaluation and award)","2027-02-06","2027-02-10",3,31,0],
+[6,5,"A22480","HDPE pipe PN 10 - purchase order (enquiry, quotation evaluation and award)","2027-02-25","2027-03-02",5,36,0],
+[6,5,"A22510","HDPE Pipe PN 12.5 -110mm dia - purchase order (enquiry, quotation evaluation and award)","2027-03-05","2027-03-10",5,49,0],
+[6,5,"A23260","General construction consumables - purchase order (enquiry, quotation evaluation and award)","2027-03-17","2027-03-19",3,51,0],
+[6,5,"A22200","Structural Stee (Build up Section) - purchase order (enquiry, quotation evaluation and award)","2027-03-22","2027-03-26",5,51,0],
+[6,5,"A22670","Steel gratings - purchase order (enquiry, quotation evaluation and award)","2027-03-25","2027-03-30",5,32,0],
+[6,5,"A22260","Manhole Cover with Frame (0.4 X 0.4) - purchase order (enquiry, quotation evaluation and award)","2027-03-29","2027-04-02",5,24,0],
+[6,5,"A22230","Red lead Primer - purchase order (enquiry, quotation evaluation and award)","2027-04-03","2027-04-06",3,48,0],
+[6,5,"A22540","GI pipe & Fitting - purchase order (enquiry, quotation evaluation and award)","2027-04-03","2027-04-08",5,39,0],
+[6,5,"A22630","Solar Street light - purchase order (enquiry, quotation evaluation and award)","2027-04-03","2027-04-14",10,59,0],
+[6,5,"A22140","Structural steel -E250 - purchase order (enquiry, quotation evaluation and award)","2027-04-14","2027-04-20",5,12,0],
+[6,5,"A22850","DWC Pipe - purchase order (enquiry, quotation evaluation and award)","2027-04-30","2027-05-05",5,45,0],
+[6,5,"A22950","Multisensor Cameras (20MP Illustra Pro) - purchase order (enquiry, quotation evaluation and award)","2027-05-25","2027-06-04",10,50,0],
+[6,5,"A22290","Bitumen Emulsion - purchase order (enquiry, quotation evaluation and award)","2027-05-31","2027-06-10",10,57,0],
+[6,5,"A22450","ACP panelAccessories - purchase order (enquiry, quotation evaluation and award)","2027-05-31","2027-06-04",5,53,0],
+[6,5,"A22910","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10) - purchase order (enquiry, quotation evaluation and award)","2027-05-31","2027-06-10",10,43,0],
+[6,5,"A23080","Street light pole - purchase order (enquiry, quotation evaluation and award)","2027-05-31","2027-06-10",10,43,0],
+[6,5,"A23100","EV Charging station - purchase order (enquiry, quotation evaluation and award)","2027-05-31","2027-06-10",10,62,0],
+[6,5,"A23340","Surveillance control room equipment - purchase order (enquiry, quotation evaluation and award)","2027-06-05","2027-06-16",10,41,0],
+[6,5,"A22760","feeder pillar for street light - purchase order (enquiry, quotation evaluation and award)","2027-06-17","2027-06-22",5,32,0],
+[6,5,"A22320","Paving Bitumen - purchase order (enquiry, quotation evaluation and award)","2027-06-25","2027-07-06",10,33,0],
+[6,5,"A22370","60mm thick paver block -yellow - T acktile tile - purchase order(enquiry, quotation evaluation and award)","2027-06-25","2027-06-30",5,19,0],
+[6,5,"A22790","1.1KV armoured power cables - purchase order (enquiry, quotation evaluation and award)","2027-06-29","2027-07-03",5,32,0],
+[6,5,"A22420","Kota Stone - 40mm tk - purchase order (enquiry, quotation evaluation and award)","2027-07-07","2027-07-12",5,34,0],
+[6,5,"A22880","GEE slab earthing - purchase order (enquiry, quotation evaluation and award)","2027-07-10","2027-07-15",5,32,0],
+[6,5,"A22080","Admixtures - purchase order (enquiry, quotation evaluation and award)","2027-07-19","2027-07-21",3,42,0],
+[6,5,"A22170","Anchor bolt -Grade 4.6 for light pole - purchase order (enquiry, quotation evaluation and award)","2027-07-22","2027-07-24",3,28,0],
+[6,5,"A22820","48 core OFC cable - purchase order (enquiry, quotation evaluation and award)","2027-08-03","2027-08-09",5,27,0],
+[6,5,"A22600","Retro reflective sign boards - purchase order (enquiry, quotation evaluation and award)","2027-08-14","2027-08-19",5,13,0],
+[6,5,"A23290","Bus shelter furniture - purchase order (enquiry, quotation evaluation and award)","2027-08-14","2027-08-17",3,32,0],
+[6,5,"A22990","XLPE Armoured Aluminium Cables (4C x 240 sq.mm ) - purchase order (enquiry, quotation evaluation and award)","2027-08-16","2027-08-20",5,39,0],
+[6,5,"A22700","GRC outdoor Benches - purchase order (enquiry, quotation evaluation and award)","2027-08-26","2027-08-31",5,23,0],
+[6,5,"A22730","GRC planter - purchase order (enquiry, quotation evaluation and award)","2027-08-26","2027-08-31",5,28,0],
+[6,5,"A23020","XLPE Armoured Aluminium Cables ( 4C x 185 sq.mm) - purchase order (enquiry, quotation evaluation and award)","2027-08-27","2027-09-01",5,29,0],
+[6,5,"A22570","Thermoplastic paint & Glass beads - purchase order (enquiry, quotation evaluation and award)","2027-09-07","2027-09-11",5,31,0],
+[6,5,"A23050","Cable trays - purchase order (enquiry, quotation evaluation and award)","2027-09-08","2027-09-13",5,29,0],
+[7,43,"A23240","Steel moulds for precast units - manufacture to order, transport and border clearance","2027-02-12","2027-03-31",39,19,0],
+[7,43,"A23210","Crushed aggregates and stone chips - crushing and stockpiling of the first lot at the Rigsar crusher","2027-03-02","2027-03-08",6,25,0],
+[7,43,"A22490","HDPE pipe PN 10 - manufacture to order, transport and border clearance","2027-03-03","2027-04-17",39,36,0],
+[7,43,"A22520","HDPE Pipe PN 12.5 -110mm dia - manufacture to order, transport and border clearance","2027-03-11","2027-04-26",39,49,0],
+[7,43,"A22680","Steel gratings - manufacture to order, transport and border clearance","2027-03-31","2027-05-15",39,32,0],
+[7,43,"A22270","Manhole Cover with Frame (0.4 X 0.4) - manufacture to order, transport and border clearance","2027-04-03","2027-05-19",39,24,0],
+[7,43,"A22640","Solar Street light - manufacture and factory acceptance testing","2027-04-15","2027-06-25",60,59,0],
+[7,43,"A22400","Kerb stone -100mm thick - casting and curing of the first lot in the Rigsar precast yard","2027-04-28","2027-05-11",12,45,0],
+[7,43,"A22860","DWC Pipe - manufacture to order, transport and border clearance","2027-05-06","2027-06-21",39,45,0],
+[7,43,"A22960","Multisensor Cameras (20MP Illustra Pro) - manufacture and factory acceptance testing","2027-06-05","2027-08-14",60,50,0],
+[7,43,"A3770","Street light pole","2027-06-11","2027-07-27",40,43,0],
+[7,43,"A3780","EV Charging station","2027-06-11","2027-09-20",86,62,0],
+[7,43,"A22920","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10) - manufacture and factory acceptance testing","2027-06-11","2027-08-20",60,43,0],
+[7,43,"A23350","Surveillance control room equipment - manufacture and factory acceptance testing","2027-06-17","2027-08-26",60,41,0],
+[7,43,"A22770","feeder pillar for street light - manufacture to order, transport and border clearance","2027-06-23","2027-08-07",39,32,0],
+[7,43,"A22650","Solar Street light - transport, customs clearance and delivery","2027-06-26","2027-07-13",15,59,0],
+[7,43,"A22380","60mm thick paver block -yellow - T acktile tile - manufacture to order, transport and border clearance","2027-07-01","2027-08-16",39,19,0],
+[7,43,"A22800","1.1KV armoured power cables - manufacture to order, transport and border clearance","2027-07-05","2027-08-19",39,32,0],
+[7,43,"A22350","60mm thick paver block - Grey - casting and curing of the first lot in the Rigsar precast yard","2027-07-07","2027-07-20",12,21,0],
+[7,43,"A22430","Kota Stone - 40mm tk - manufacture to order, transport and border clearance","2027-07-13","2027-08-27",39,34,0],
+[7,43,"A22830","48 core OFC cable - manufacture to order, transport and border clearance","2027-08-10","2027-09-24",39,27,0],
+[7,43,"A22970","Multisensor Cameras (20MP Illustra Pro) - transport, customs clearance and delivery","2027-08-16","2027-09-01",15,50,0],
+[7,43,"A22610","Retro reflective sign boards - manufacture to order, transport and border clearance","2027-08-20","2027-10-05",39,13,0],
+[7,43,"A22930","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10) - transport, customs clearance and delivery","2027-08-21","2027-09-07",15,43,0],
+[7,43,"A23000","XLPE Armoured Aluminium Cables (4C x 240 sq.mm ) - manufacture to order, transport and border clearance","2027-08-21","2027-10-07",39,39,0],
+[7,43,"A23360","Surveillance control room equipment - transport, customs clearance and delivery","2027-08-27","2027-09-13",15,41,0],
+[7,43,"A22710","GRC outdoor Benches - manufacture to order, transport and border clearance","2027-09-01","2027-10-21",39,23,0],
+[7,43,"A22740","GRC planter - manufacture to order, transport and border clearance","2027-09-01","2027-10-21",39,28,0],
+[7,43,"A23030","XLPE Armoured Aluminium Cables ( 4C x 185 sq.mm) - manufacture to order, transport and border clearance","2027-09-02","2027-10-22",39,29,0],
+[7,43,"A22580","Thermoplastic paint & Glass beads - manufacture to order, transport and border clearance","2027-09-13","2027-11-03",39,31,0],
+[7,44,"A3790","Fabrication of Bus Shelter - type -1","2027-06-05","2027-07-09",30,12,0],
+[7,44,"A3800","Fabrication of Bus shelter - type -2","2027-06-05","2027-07-09",30,16,0],
+[7,45,"A23330","Personal protective equipment and safety items - dispatch from stock and delivery within Bhutan","2027-01-18","2027-01-23",6,363,0],
+[7,45,"A22120","Reinforcement steel - dispatch from stock and delivery within Bhutan","2027-01-20","2027-01-26",6,40,0],
+[7,45,"A23130","Cement - dispatch from stock and delivery within Bhutan","2027-02-11","2027-02-17",6,39,0],
+[7,45,"A23160","Sand (fine and coarse) - dispatch from stock and delivery within Bhutan","2027-02-11","2027-02-17",6,31,0],
+[7,45,"A23190","Boulders for stone soling - dispatch from stock and delivery within Bhutan","2027-02-11","2027-02-17",6,31,0],
+[7,45,"A23270","General construction consumables - dispatch from stock and delivery within Bhutan","2027-03-20","2027-03-26",6,51,0],
+[7,45,"A22210","Structural Stee (Build up Section) - dispatch from dealer stock, road transport and border clearance","2027-03-27","2027-04-09",12,51,0],
+[7,45,"A22240","Red lead Primer - dispatch from stock and delivery within Bhutan","2027-04-07","2027-04-13",6,48,0],
+[7,45,"A22550","GI pipe & Fitting - dispatch from dealer stock, road transport and border clearance","2027-04-09","2027-04-23",12,39,0],
+[7,45,"A22150","Structural steel -E250 - dispatch from dealer stock, road transport and border clearance","2027-04-21","2027-05-04",12,12,0],
+[7,45,"A22460","ACP panelAccessories - dispatch from dealer stock, road transport and border clearance","2027-06-05","2027-06-18",12,53,0],
+[7,45,"A22300","Bitumen Emulsion - refinery allocation, dispatch and bulk tanker transport","2027-06-11","2027-07-01",18,57,0],
+[7,45,"A22330","Paving Bitumen - refinery allocation, dispatch and bulk tanker transport","2027-07-07","2027-07-27",18,33,0],
+[7,45,"A22890","GEE slab earthing - dispatch from dealer stock, road transport and border clearance","2027-07-16","2027-07-29",12,32,0],
+[7,45,"A22090","Admixtures - dispatch from stock and delivery within Bhutan","2027-07-22","2027-07-28",6,42,0],
+[7,45,"A22180","Anchor bolt -Grade 4.6 for light pole - dispatch from stock and delivery within Bhutan","2027-07-26","2027-07-31",6,28,0],
+[7,45,"A23300","Bus shelter furniture - dispatch from stock and delivery within Bhutan","2027-08-18","2027-08-24",6,32,0],
+[7,45,"A23060","Cable trays - dispatch from dealer stock, road transport and border clearance","2027-09-14","2027-09-28",12,29,0],
+[8,5,"A21600","Personal protective equipment and safety items - deliveries to site against consumption (Level of Effort, first consign.","2027-01-25","2028-04-17",363,0,2],
+[8,5,"A22060","Personal protective equipment and safety items - first consignment on site","2027-01-25","2027-01-25",0,363,0],
+[8,5,"A3820","Reinforcement steel - deliveries to site against consumption (first to last consignment)","2027-01-27","2027-04-29",76,182,0],
+[8,5,"A21650","Reinforcement steel - first consignment on site","2027-01-27","2027-01-27",0,40,0],
+[8,5,"A22130","Reinforcement steel - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-01-27","2027-03-01",26,40,0],
+[8,5,"A21390","Cement - deliveries to site against consumption (first to last consignment)","2027-02-18","2027-06-26",107,157,0],
+[8,5,"A21420","Sand (fine and coarse) - deliveries to site against consumption (first to last consignment)","2027-02-18","2027-07-24",131,133,0],
+[8,5,"A21450","Boulders for stone soling - deliveries to site against consumption (first to last consignment)","2027-02-18","2027-06-24",105,122,0],
+[8,5,"A21990","Cement - first consignment on site","2027-02-18","2027-02-18",0,39,0],
+[8,5,"A23140","Cement - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-02-18","2027-03-22",26,39,0],
+[8,5,"A22000","Sand (fine and coarse) - first consignment on site","2027-02-18","2027-02-18",0,31,0],
+[8,5,"A23170","Sand (fine and coarse) - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-02-18","2027-03-22",26,31,0],
+[8,5,"A22010","Boulders for stone soling - first consignment on site","2027-02-18","2027-02-18",0,31,0],
+[8,5,"A23200","Boulders for stone soling - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-02-18","2027-03-22",26,31,0],
+[8,5,"A21480","Crushed aggregates and stone chips - deliveries to site against consumption (first to last consignment)","2027-03-09","2027-06-24",91,159,0],
+[8,5,"A22020","Crushed aggregates and stone chips - first consignment on site","2027-03-09","2027-03-09",0,25,0],
+[8,5,"A23220","Crushed aggregates and stone chips - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-03-09","2027-04-07",26,25,0],
+[8,5,"A21540","General construction consumables - deliveries to site against consumption (Level of Effort, first consignment to the la.","2027-03-27","2028-01-19",243,1,2],
+[8,5,"A22040","General construction consumables - first consignment on site","2027-03-27","2027-03-27",0,51,0],
+[8,5,"A23280","General construction consumables - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-03-27","2027-04-27",26,51,0],
+[8,5,"A22030","Steel moulds for precast units - consignment on site (whole quantity, one consignment)","2027-04-01","2027-04-01",0,19,0],
+[8,5,"A23250","Steel moulds for precast units - receipt and dimensional check before first use (7 days)","2027-04-01","2027-04-07",6,19,0],
+[8,5,"A21680","Structural Stee (Build up Section) - consignment on site (whole quantity, one consignment)","2027-04-10","2027-04-10",0,51,0],
+[8,5,"A22220","Structural Stee (Build up Section) - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-04-10","2027-05-11",26,51,0],
+[8,5,"A21690","Red lead Primer - consignment on site (whole quantity, one consignment)","2027-04-14","2027-04-14",0,48,0],
+[8,5,"A22250","Red lead Primer - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-04-14","2027-05-14",26,48,0],
+[8,5,"A3950","HDPE pipe PN 10 - deliveries to site against consumption (first to last consignment)","2027-04-19","2027-08-18",103,43,0],
+[8,5,"A21780","HDPE pipe PN 10 - first consignment on site","2027-04-19","2027-04-19",0,36,0],
+[8,5,"A22500","HDPE pipe PN 10 - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-04-19","2027-05-18",26,36,0],
+[8,5,"A3970","GI pipe & Fitting - deliveries to site against consumption (first to last consignment)","2027-04-24","2027-08-10",91,39,0],
+[8,5,"A21800","GI pipe & Fitting - first consignment on site","2027-04-24","2027-04-24",0,39,0],
+[8,5,"A22560","GI pipe & Fitting - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-04-24","2027-05-25",26,40,0],
+[8,5,"A3960","HDPE Pipe PN 12.5 -110mm dia - deliveries to site against consumption (first to last consignment)","2027-04-27","2027-07-27",78,68,0],
+[8,5,"A21790","HDPE Pipe PN 12.5 -110mm dia - first consignment on site","2027-04-27","2027-04-27",0,49,0],
+[8,5,"A22530","HDPE Pipe PN 12.5 -110mm dia - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-04-27","2027-05-27",26,49,0],
+[8,5,"A23740","Reinforcement steel - last consignment: receipt and acceptance, 30 days before the last use","2027-04-30","2027-05-31",26,182,0],
+[8,5,"A21660","Structural steel -E250 - consignment on site (whole quantity, one consignment)","2027-05-05","2027-05-05",0,12,0],
+[8,5,"A22160","Structural steel -E250 - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-05-05","2027-06-04",26,12,0],
+[8,5,"A3920","Kerb stone -100mm thick - deliveries to site against consumption (first to last consignment)","2027-05-12","2027-09-06",99,75,0],
+[8,5,"A21750","Kerb stone -100mm thick - first consignment on site","2027-05-12","2027-05-12",0,45,0],
+[8,5,"A22410","Kerb stone -100mm thick - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-05-12","2027-06-11",26,45,0],
+[8,5,"A4010","Steel gratings - deliveries to site against consumption (first to last consignment)","2027-05-17","2027-09-07",96,36,0],
+[8,5,"A21840","Steel gratings - first consignment on site","2027-05-17","2027-05-17",0,32,0],
+[8,5,"A22690","Steel gratings - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-05-17","2027-06-16",26,32,0],
+[8,5,"A3870","Manhole Cover with Frame (0.4 X 0.4) - deliveries to site against consumption (first to last consignment)","2027-05-21","2027-09-02",89,32,0],
+[8,5,"A21700","Manhole Cover with Frame (0.4 X 0.4) - first consignment on site","2027-05-21","2027-05-21",0,24,0],
+[8,5,"A22280","Manhole Cover with Frame (0.4 X 0.4) - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-05-21","2027-06-19",26,24,0],
+[8,5,"A21770","ACP panelAccessories - consignment on site (whole quantity, one consignment)","2027-06-19","2027-06-19",0,53,0],
+[8,5,"A22470","ACP panelAccessories - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-06-19","2027-07-19",26,53,0],
+[8,5,"A4070","DWC Pipe - deliveries to site against consumption (first to last consignment)","2027-06-22","2027-09-21",78,45,0],
+[8,5,"A21900","DWC Pipe - first consignment on site","2027-06-22","2027-06-22",0,45,0],
+[8,5,"A22870","DWC Pipe - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-06-22","2027-07-21",26,58,0],
+[8,5,"A23720","Boulders for stone soling - last consignment: receipt and acceptance, 30 days before the last use","2027-06-25","2027-07-24",26,122,0],
+[8,5,"A23730","Crushed aggregates and stone chips - last consignment: receipt and acceptance, 30 days before the last use","2027-06-25","2027-07-24",26,159,0],
+[8,5,"A23700","Cement - last consignment: receipt and acceptance, 30 days before the last use","2027-06-28","2027-07-27",26,157,0],
+[8,5,"A3880","Bitumen Emulsion - deliveries to site against consumption (first to last consignment)","2027-07-02","2027-10-02",78,59,0],
+[8,5,"A21710","Bitumen Emulsion - first consignment on site","2027-07-02","2027-07-02",0,57,0],
+[8,5,"A22310","Bitumen Emulsion - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-02","2027-07-31",26,57,0],
+[8,5,"A21830","Solar Street light - consignment on site (whole quantity, one consignment)","2027-07-14","2027-07-14",0,59,0],
+[8,5,"A22660","Solar Street light - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-14","2027-08-13",26,59,0],
+[8,5,"A3900","60mm thick paver block - Grey - deliveries to site against consumption (first to last consignment)","2027-07-21","2027-10-29",81,21,0],
+[8,5,"A21730","60mm thick paver block - Grey - first consignment on site","2027-07-21","2027-07-21",0,21,0],
+[8,5,"A22360","60mm thick paver block - Grey - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-21","2027-08-20",26,43,0],
+[8,5,"A23710","Sand (fine and coarse) - last consignment: receipt and acceptance, 30 days before the last use","2027-07-26","2027-08-25",26,133,0],
+[8,5,"A3890","Paving Bitumen - deliveries to site against consumption (first to last consignment)","2027-07-28","2027-11-09",83,33,0],
+[8,5,"A21720","Paving Bitumen - first consignment on site","2027-07-28","2027-07-28",0,33,0],
+[8,5,"A22340","Paving Bitumen - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-28","2027-08-27",26,38,0],
+[8,5,"A21970","Street light pole - consignment on site (whole quantity, one consignment)","2027-07-28","2027-07-28",0,43,0],
+[8,5,"A23090","Street light pole - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-28","2027-08-27",26,43,0],
+[8,5,"A23810","HDPE Pipe PN 12.5 -110mm dia - last consignment: receipt and acceptance, 30 days before the last use","2027-07-28","2027-08-27",26,68,0],
+[8,5,"A21640","Admixtures - consignment on site (whole quantity, one consignment)","2027-07-29","2027-07-29",0,42,0],
+[8,5,"A22100","Admixtures - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-29","2027-08-28",26,42,0],
+[8,5,"A21910","GEE slab earthing - consignment on site (whole quantity, one consignment)","2027-07-30","2027-07-30",0,32,0],
+[8,5,"A22900","GEE slab earthing - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-07-30","2027-08-30",26,32,0],
+[8,5,"A21670","Anchor bolt -Grade 4.6 for light pole - consignment on site (whole quantity, one consignment)","2027-08-02","2027-08-02",0,28,0],
+[8,5,"A22190","Anchor bolt -Grade 4.6 for light pole - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-08-02","2027-09-01",26,28,0],
+[8,5,"A21870","feeder pillar for street light - consignment on site (whole quantity, one consignment)","2027-08-09","2027-08-09",0,32,0],
+[8,5,"A22780","feeder pillar for street light - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-08-09","2027-09-07",26,32,0],
+[8,5,"A23820","GI pipe & Fitting - last consignment: receipt and acceptance, 30 days before the last use","2027-08-11","2027-09-09",26,39,0],
+[8,5,"A3910","60mm thick paver block -yellow - T acktile tile - deliveries to site against consumption (first to last consignment)","2027-08-17","2027-11-24",78,19,0],
+[8,5,"A21740","60mm thick paver block -yellow - T acktile tile - first consignment on site","2027-08-17","2027-08-17",0,19,0],
+[8,5,"A22390","60mm thick paver block -yellow - T acktile tile - receipt inspection, testing and acceptance before first use (30 days m.","2027-08-17","2027-09-15",26,40,0],
+[8,5,"A23800","HDPE pipe PN 10 - last consignment: receipt and acceptance, 30 days before the last use","2027-08-19","2027-09-17",26,43,0],
+[8,5,"A21880","1.1KV armoured power cables - consignment on site (whole quantity, one consignment)","2027-08-20","2027-08-20",0,32,0],
+[8,5,"A22810","1.1KV armoured power cables - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-08-20","2027-09-18",26,32,0],
+[8,5,"A22050","Bus shelter furniture - consignment on site (whole quantity, one consignment)","2027-08-25","2027-08-25",0,32,0],
+[8,5,"A23310","Bus shelter furniture - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-08-25","2027-09-24",26,32,0],
+[8,5,"A21760","Kota Stone - 40mm tk - consignment on site (whole quantity, one consignment)","2027-08-28","2027-08-28",0,34,0],
+[8,5,"A22440","Kota Stone - 40mm tk - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-08-28","2027-09-28",26,34,0],
+[8,5,"A21930","Multisensor Cameras (20MP Illustra Pro) - consignment on site (whole quantity, one consignment)","2027-09-02","2027-09-02",0,50,0],
+[8,5,"A22980","Multisensor Cameras (20MP Illustra Pro) - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-09-02","2027-10-02",26,50,0],
+[8,5,"A23840","Manhole Cover with Frame (0.4 X 0.4) - last consignment: receipt and acceptance, 30 days before the last use","2027-09-03","2027-10-04",26,32,0],
+[8,5,"A23790","Kerb stone -100mm thick - last consignment: receipt and acceptance, 30 days before the last use","2027-09-07","2027-10-08",26,75,0],
+[8,5,"A21920","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10) - consignment on site (whole quantity, one consignment)","2027-09-08","2027-09-08",0,43,0],
+[8,5,"A22940","IP Bullet Cameras (2MP , 15x Zoom, IP67/IK10) - receipt inspection, testing and acceptance before first use (30 days min.","2027-09-08","2027-10-13",26,43,0],
+[8,5,"A23850","Steel gratings - last consignment: receipt and acceptance, 30 days before the last use","2027-09-08","2027-10-13",26,36,0],
+[8,5,"A22070","Surveillance control room equipment - consignment on site (whole quantity, one consignment)","2027-09-14","2027-09-14",0,41,0],
+[8,5,"A23370","Surveillance control room equipment - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-09-14","2027-10-19",26,41,0],
+[8,5,"A21980","EV Charging station - consignment on site (whole quantity, one consignment)","2027-09-21","2027-09-21",0,62,0],
+[8,5,"A23110","EV Charging station - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-09-21","2027-10-26",26,62,0],
+[8,5,"A23830","DWC Pipe - last consignment: receipt and acceptance, 30 days before the last use","2027-09-22","2027-10-27",26,45,0],
+[8,5,"A21890","48 core OFC cable - consignment on site (whole quantity, one consignment)","2027-09-25","2027-09-25",0,27,0],
+[8,5,"A22840","48 core OFC cable - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-09-25","2027-10-29",26,27,0],
+[8,5,"A21960","Cable trays - consignment on site (whole quantity, one consignment)","2027-09-29","2027-09-29",0,29,0],
+[8,5,"A23070","Cable trays - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-09-29","2027-11-03",26,29,0],
+[8,5,"A23750","Bitumen Emulsion - last consignment: receipt and acceptance, 30 days before the last use","2027-10-04","2027-11-08",26,59,0],
+[8,5,"A21820","Retro reflective sign boards - consignment on site (whole quantity, one consignment)","2027-10-07","2027-10-07",0,13,0],
+[8,5,"A22620","Retro reflective sign boards - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-10-07","2027-11-10",26,13,0],
+[8,5,"A21940","XLPE Armoured Aluminium Cables (4C x 240 sq.mm ) - consignment on site (whole quantity, one consignment)","2027-10-08","2027-10-08",0,39,0],
+[8,5,"A23010","XLPE Armoured Aluminium Cables (4C x 240 sq.mm ) - receipt inspection, testing and acceptance before first use (30 days.","2027-10-08","2027-11-12",26,39,0],
+[8,5,"A21850","GRC outdoor Benches - consignment on site (whole quantity, one consignment)","2027-10-22","2027-10-22",0,23,0],
+[8,5,"A22720","GRC outdoor Benches - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-10-22","2027-11-24",26,23,0],
+[8,5,"A21860","GRC planter - consignment on site (whole quantity, one consignment)","2027-10-22","2027-10-22",0,28,0],
+[8,5,"A22750","GRC planter - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-10-22","2027-11-24",26,28,0],
+[8,5,"A21950","XLPE Armoured Aluminium Cables ( 4C x 185 sq.mm) - consignment on site (whole quantity, one consignment)","2027-10-23","2027-10-23",0,29,0],
+[8,5,"A23040","XLPE Armoured Aluminium Cables ( 4C x 185 sq.mm) - receipt inspection, testing and acceptance before first use (30 days.","2027-10-23","2027-11-25",26,29,0],
+[8,5,"A23770","60mm thick paver block - Grey - last consignment: receipt and acceptance, 30 days before the last use","2027-10-30","2027-12-02",26,21,0],
+[8,5,"A21810","Thermoplastic paint & Glass beads - consignment on site (whole quantity, one consignment)","2027-11-04","2027-11-04",0,31,0],
+[8,5,"A22590","Thermoplastic paint & Glass beads - receipt inspection, testing and acceptance before first use (30 days minimum)","2027-11-04","2027-12-06",26,31,0],
+[8,5,"A23760","Paving Bitumen - last consignment: receipt and acceptance, 30 days before the last use","2027-11-10","2027-12-11",26,33,0],
+[8,5,"A23780","60mm thick paver block -yellow - T acktile tile - last consignment: receipt and acceptance, 30 days before the last use","2027-11-25","2027-12-25",26,19,0],
+[9,46,"A20790","Bituminous work permitted from the 11th month","2027-08-30","2027-08-30",0,0,0],
+[9,47,"A23410","Stripping of existing footpath, kerb and drain zone, both sides, for the services (Bill I item 1, 24.24 % of width)","2027-04-24","2027-04-29",4,26,0],
+[9,47,"A4360","Stripping of the existing carriageway pavement, both carriageways by closure (Bill I item 1, 70.71 % of the width)","2027-09-17","2027-09-28",7,8,0],
+[9,47,"A23510","Stripping of the existing median (Bill I item 1, 5.05 % of the width)","2027-09-29","2027-09-30",2,31,0],
+[9,47,"A4400","Scarifying of water bound surface","2027-10-08","2027-10-13",2,2,0],
+[9,47,"A4370","Subgrade Preparation","2027-10-14","2027-10-18",4,2,0],
+[9,47,"A4380","Granular Sub-base","2027-10-20","2027-10-23",4,2,0],
+[9,47,"A4390","Wet Mix Macadam","2027-11-03","2027-11-08",4,2,0],
+[9,47,"A4410","Prime coat","2027-11-13","2027-11-15",2,1,0],
+[9,47,"A4420","Dense Bituminous macadam","2027-11-19","2027-11-26",5,0,0],
+[9,47,"A4430","Tack Coat","2027-11-29","2027-11-29",1,0,0],
+[9,47,"A4440","Bituminous Concrete (Wearing course)","2027-11-30","2027-12-04",4,0,0],
+[9,48,"A23420","Stripping of existing footpath, kerb and drain zone, both sides, for the services (Bill I item 1, 24.24 % of width)","2027-03-30","2027-04-02",4,12,0],
+[9,48,"A4450","Stripping of the existing carriageway pavement, both carriageways by closure (Bill I item 1, 70.71 % of the width)","2027-08-30","2027-09-07",7,0,0],
+[9,48,"A4490","Scarifying of water bound surface","2027-09-08","2027-09-09",2,0,0],
+[9,48,"A23520","Stripping of the existing median (Bill I item 1, 5.05 % of the width)","2027-09-08","2027-09-09",2,19,0],
+[9,48,"A4460","Subgrade Preparation","2027-09-10","2027-09-15",4,0,0],
+[9,48,"A4470","Granular Sub-base","2027-09-16","2027-09-21",4,0,0],
+[9,48,"A4480","Wet Mix Macadam","2027-10-01","2027-10-07",4,0,0],
+[9,48,"A4500","Prime coat","2027-10-14","2027-10-15",2,0,0],
+[9,48,"A4510","Dense Bituminous macadam","2027-10-18","2027-10-25",5,0,0],
+[9,48,"A4520","Tack Coat","2027-10-26","2027-10-26",1,0,0],
+[9,48,"A4530","Bituminous Concrete (Wearing course)","2027-10-27","2027-11-02",4,0,0],
+[9,49,"A23430","Stripping of existing footpath, kerb and drain zone, both sides, for the services (Bill I item 1, 24.24 % of width)","2027-05-29","2027-06-02",4,34,0],
+[9,49,"A4540","Stripping of the existing carriageway pavement, both carriageways by closure (Bill I item 1, 70.71 % of the width)","2027-11-05","2027-11-15",7,3,0],
+[9,49,"A4580","Scarifying of water bound surface","2027-11-16","2027-11-17",2,3,0],
+[9,49,"A23530","Stripping of the existing median (Bill I item 1, 5.05 % of the width)","2027-11-16","2027-11-17",2,27,0],
+[9,49,"A4550","Subgrade Preparation","2027-11-18","2027-11-24",4,3,0],
+[9,49,"A4560","Granular Sub-base","2027-11-25","2027-11-30",4,3,0],
+[9,49,"A4570","Wet Mix Macadam","2027-12-08","2027-12-11",4,3,0],
+[9,49,"A4590","Prime coat","2027-12-18","2027-12-21",2,1,0],
+[9,49,"A4600","Dense Bituminous macadam","2027-12-25","2028-01-01",5,0,0],
+[9,49,"A4610","Tack Coat","2028-01-04","2028-01-04",1,0,0],
+[9,49,"A4620","Bituminous Concrete (Wearing course)","2028-01-05","2028-01-11",4,0,0],
+[9,50,"A23440","Stripping of existing footpath, kerb and drain zone, both sides, for the services (Bill I item 1, 24.24 % of width)","2027-04-03","2027-04-08",4,24,0],
+[9,50,"A4630","Stripping of the existing carriageway pavement, both carriageways by closure (Bill I item 1, 70.71 % of the width)","2027-09-08","2027-09-16",7,5,0],
+[9,50,"A23540","Stripping of the existing median (Bill I item 1, 5.05 % of the width)","2027-09-17","2027-09-20",2,25,0],
+[9,50,"A4670","Scarifying of water bound surface","2027-09-22","2027-09-24",2,2,0],
+[9,50,"A4640","Subgrade Preparation","2027-09-25","2027-09-30",4,2,0],
+[9,50,"A4650","Granular Sub-base","2027-10-01","2027-10-07",4,2,0],
+[9,50,"A4660","Wet Mix Macadam","2027-10-20","2027-10-23",4,2,0],
+[9,50,"A4680","Prime coat","2027-10-27","2027-10-29",2,1,0],
+[9,50,"A4690","Dense Bituminous macadam","2027-11-03","2027-11-10",5,0,0],
+[9,50,"A4700","Tack Coat","2027-11-12","2027-11-12",1,0,0],
+[9,50,"A4710","Bituminous Concrete (Wearing course)","2027-11-13","2027-11-18",4,0,0],
+[9,51,"A23460","Stripping of existing footpath, kerb and drain zone, both sides, for the services (Bill I item 1, 24.24 % of width)","2027-05-24","2027-05-28",4,21,0],
+[9,51,"A4720","Stripping of the existing carriageway pavement, both carriageways by closure (Bill I item 1, 70.71 % of the width)","2027-09-29","2027-10-08",7,12,0],
+[9,51,"A23560","Stripping of the existing median (Bill I item 1, 5.05 % of the width)","2027-10-13","2027-10-14",2,37,0],
+[9,51,"A4760","Scarifying of water bound surface","2027-10-25","2027-10-26",2,3,0],
+[9,51,"A4730","Subgrade Preparation","2027-10-28","2027-11-02",4,3,0],
+[9,51,"A4740","Granular Sub-base","2027-11-03","2027-11-08",4,3,0],
+[9,51,"A4750","Wet Mix Macadam","2027-11-18","2027-11-24",4,3,0],
+[9,51,"A4770","Prime coat","2027-11-30","2027-12-01",2,1,0],
+[9,51,"A4780","Dense Bituminous macadam","2027-12-07","2027-12-14",5,0,0],
+[9,51,"A4790","Tack Coat","2027-12-15","2027-12-15",1,0,0],
+[9,51,"A4800","Bituminous Concrete (Wearing course)","2027-12-18","2027-12-24",4,0,0],
+[9,52,"A23450","Stripping of existing footpath, kerb and drain zone, both sides, for the services (Bill I item 1, 24.24 % of width)","2027-06-12","2027-06-16",4,38,0],
+[9,52,"A4810","Stripping of the existing carriageway pavement, both carriageways by closure (Bill I item 1, 70.71 % of the width)","2027-11-18","2027-11-29",7,8,0],
+[9,52,"A23550","Stripping of the existing median (Bill I item 1, 5.05 % of the width)","2027-11-30","2027-12-01",2,31,0],
+[9,52,"A4850","Scarifying of water bound surface","2027-12-01","2027-12-02",2,7,0],
+[9,52,"A4820","Subgrade Preparation","2027-12-03","2027-12-07",4,7,0],
+[9,52,"A4830","Granular Sub-base","2027-12-08","2027-12-11",4,7,0],
+[9,52,"A4840","Wet Mix Macadam","2027-12-23","2027-12-27",4,6,0],
+[9,52,"A4860","Prime coat","2028-01-05","2028-01-07",2,1,0],
+[9,52,"A4870","Dense Bituminous macadam","2028-01-12","2028-01-19",5,0,0],
+[9,52,"A4880","Tack Coat","2028-01-21","2028-01-21",1,0,0],
+[9,52,"A4890","Bituminous Concrete (Wearing course)","2028-01-22","2028-01-28",4,0,0],
+[9,53,"A4950","Reinforcement for precast drain units","2027-05-03","2027-05-11",7,20,0],
+[9,53,"A4980","Demolition of existing hume pipe crossings","2027-05-14","2027-05-15",2,16,0],
+[9,53,"A4900","Excavation for Storm water drain","2027-05-17","2027-05-21",3,16,0],
+[9,53,"A4930","Formwork for precast drain units","2027-05-22","2027-06-02",9,16,0],
+[9,53,"A4910","Stone soling","2027-05-24","2027-06-01",7,15,0],
+[9,53,"A4920","Plain cement concrete 1:3:6","2027-06-02","2027-06-08",5,15,0],
+[9,53,"A4940","Precast reinforced concrete drain units","2027-06-28","2027-07-10",11,2,0],
+[9,53,"A4960","Manhole covers with frames (450 X 450mm)","2027-07-12","2027-07-16",4,37,0],
+[9,53,"A4970","Steel gratings","2027-07-17","2027-07-27",8,37,0],
+[9,54,"A5040","Reinforcement for precast drain units","2027-04-03","2027-04-13",7,10,0],
+[9,54,"A5070","Demolition of existing hume pipe crossings","2027-04-03","2027-04-06",2,12,0],
+[9,54,"A4990","Excavation for Storm water drain","2027-04-07","2027-04-09",3,12,0],
+[9,54,"A5000","Stone soling","2027-04-10","2027-04-21",7,12,0],
+[9,54,"A5020","Formwork for precast drain units","2027-04-14","2027-04-26",9,12,0],
+[9,54,"A5010","Plain cement concrete 1:3:6","2027-04-28","2027-05-03",5,8,0],
+[9,54,"A5030","Precast reinforced concrete drain units","2027-05-14","2027-05-29",11,1,0],
+[9,54,"A5050","Manhole covers with frames (450 X 450mm)","2027-06-21","2027-06-24",4,21,0],
+[9,54,"A5060","Steel gratings","2027-06-25","2027-07-06",8,21,0],
+[9,55,"A5130","Reinforcement for precast drain units","2027-06-01","2027-06-09",7,24,0],
+[9,55,"A5160","Demolition of existing hume pipe crossings","2027-06-23","2027-06-24",2,20,0],
+[9,55,"A5110","Formwork for precast drain units","2027-06-24","2027-07-06",9,16,0],
+[9,55,"A5080","Excavation for Storm water drain","2027-06-25","2027-06-29",3,20,0],
+[9,55,"A5090","Stone soling","2027-06-30","2027-07-08",7,20,0],
+[9,55,"A5100","Plain cement concrete 1:3:6","2027-07-09","2027-07-15",5,20,0],
+[9,55,"A5120","Precast reinforced concrete drain units","2027-08-10","2027-08-24",11,3,0],
+[9,55,"A5140","Manhole covers with frames (450 X 450mm)","2027-08-25","2027-08-30",4,38,0],
+[9,55,"A5150","Steel gratings","2027-08-31","2027-09-09",8,38,0],
+[9,56,"A5220","Reinforcement for precast drain units","2027-04-03","2027-04-13",7,26,0],
+[9,56,"A5200","Formwork for precast drain units","2027-04-14","2027-04-26",9,28,0],
+[9,56,"A5250","Demolition of existing hume pipe crossings","2027-04-24","2027-04-26",2,14,0],
+[9,56,"A5170","Excavation for Storm water drain","2027-04-28","2027-04-30",3,14,0],
+[9,56,"A5180","Stone soling","2027-05-01","2027-05-10",7,14,0],
+[9,56,"A5190","Plain cement concrete 1:3:6","2027-05-11","2027-05-17",5,14,0],
+[9,56,"A5210","Precast reinforced concrete drain units","2027-05-18","2027-06-02",11,14,0],
+[9,56,"A5230","Manhole covers with frames (450 X 450mm)","2027-06-21","2027-06-24",4,37,0],
+[9,56,"A5240","Steel gratings","2027-06-25","2027-07-06",8,37,0],
+[9,57,"A5310","Reinforcement for precast drain units","2027-05-24","2027-06-01",7,23,0],
+[9,57,"A5290","Formwork for precast drain units","2027-06-02","2027-06-14",9,25,0],
+[9,57,"A5340","Demolition of existing hume pipe crossings","2027-06-03","2027-06-05",2,17,0],
+[9,57,"A5260","Excavation for Storm water drain","2027-06-07","2027-06-09",3,17,0],
+[9,57,"A5270","Stone soling","2027-06-10","2027-06-18",7,17,0],
+[9,57,"A5280","Plain cement concrete 1:3:6","2027-06-21","2027-06-25",5,17,0],
+[9,57,"A5300","Precast reinforced concrete drain units","2027-07-01","2027-07-15",11,14,0],
+[9,57,"A5320","Manhole covers with frames (450 X 450mm)","2027-07-16","2027-07-21",4,50,0],
+[9,57,"A5330","Steel gratings","2027-07-22","2027-07-31",8,50,0],
+[9,58,"A5400","Reinforcement for precast drain units","2027-06-21","2027-06-29",7,34,0],
+[9,58,"A5430","Demolition of existing hume pipe crossings","2027-07-12","2027-07-14",2,20,0],
+[9,58,"A5350","Excavation for Storm water drain","2027-07-15","2027-07-17",3,20,0],
+[9,58,"A5360","Stone soling","2027-07-19","2027-07-27",7,20,0],
+[9,58,"A5380","Formwork for precast drain units","2027-07-27","2027-08-09",9,16,0],
+[9,58,"A5370","Plain cement concrete 1:3:6","2027-07-29","2027-08-03",5,20,0],
+[9,58,"A5390","Precast reinforced concrete drain units","2027-08-14","2027-08-28",11,14,0],
+[9,58,"A5410","Manhole covers with frames (450 X 450mm)","2027-08-30","2027-09-02",4,49,0],
+[9,58,"A5420","Steel gratings","2027-09-03","2027-09-14",8,49,0],
+[9,59,"A5490","Reinforcement for precast duct units","2027-05-13","2027-05-28",11,20,0],
+[9,59,"A5440","Excavation for utility duct","2027-05-22","2027-05-31",7,17,0],
+[9,59,"A5480","Formwork for precast duct units","2027-06-03","2027-06-18",12,16,0],
+[9,59,"A5450","Stone soling","2027-06-09","2027-06-17",7,16,0],
+[9,59,"A5460","Plain Cement concrete 1:3:6 bed","2027-06-18","2027-06-22",3,16,0],
+[9,59,"A5470","Precast reinforced concrete duct units","2027-07-12","2027-08-02",16,2,0],
+[9,59,"A5500","Galvanised iron pipe 32mm","2027-08-03","2027-08-17",10,15,0],
+[9,59,"A5530","Structural steel erection (Buildup- section)","2027-08-03","2027-08-28",18,15,0],
+[9,59,"A5510","High density polyethylene pipe 110mm","2027-08-18","2027-08-23",4,15,0],
+[9,59,"A5520","High density polyethylene pipe 160mm","2027-08-24","2027-08-28",4,15,0],
+[9,60,"A5540","Excavation for utility duct","2027-04-10","2027-04-21",7,14,0],
+[9,60,"A5590","Reinforcement for precast duct units","2027-04-14","2027-04-29",11,10,0],
+[9,60,"A5580","Formwork for precast duct units","2027-04-30","2027-05-15",12,10,0],
+[9,60,"A5550","Stone soling","2027-05-04","2027-05-13",7,9,0],
+[9,60,"A5560","Plain Cement concrete 1:3:6 bed","2027-05-14","2027-05-17",3,9,0],
+[9,60,"A5570","Precast reinforced concrete duct units","2027-05-31","2027-06-21",16,1,0],
+[9,60,"A5600","Galvanised iron pipe 32mm","2027-06-22","2027-07-02",9,15,0],
+[9,60,"A5630","Structural steel erection (Buildup- section)","2027-06-22","2027-07-14",17,15,0],
+[9,60,"A5610","High density polyethylene pipe 110mm","2027-07-03","2027-07-08",4,15,0],
+[9,60,"A5620","High density polyethylene pipe 160mm","2027-07-09","2027-07-14",4,15,0],
+[9,61,"A5690","Reinforcement for precast duct units","2027-06-10","2027-06-24",11,24,0],
+[9,61,"A5640","Excavation for utility duct","2027-06-30","2027-07-08",7,20,0],
+[9,61,"A5680","Formwork for precast duct units","2027-07-07","2027-07-22",12,16,0],
+[9,61,"A5650","Stone soling","2027-07-16","2027-07-24",7,21,0],
+[9,61,"A5660","Plain Cement concrete 1:3:6 bed","2027-07-26","2027-07-29",3,21,0],
+[9,61,"A5670","Precast reinforced concrete duct units","2027-08-25","2027-09-15",16,3,0],
+[9,61,"A5700","Galvanised iron pipe 32mm","2027-09-16","2027-10-01",11,15,0],
+[9,61,"A5730","Structural steel erection (Buildup- section)","2027-09-16","2027-10-16",19,15,0],
+[9,61,"A5710","High density polyethylene pipe 110mm","2027-10-02","2027-10-08",4,15,0],
+[9,61,"A5720","High density polyethylene pipe 160mm","2027-10-13","2027-10-16",4,15,0],
+[9,62,"A5790","Reinforcement for precast duct units","2027-04-14","2027-04-29",11,26,0],
+[9,62,"A5780","Formwork for precast duct units","2027-04-30","2027-05-15",12,26,0],
+[9,62,"A5740","Excavation for utility duct","2027-05-01","2027-05-10",7,16,0],
+[9,62,"A5750","Stone soling","2027-05-18","2027-05-28",7,15,0],
+[9,62,"A5760","Plain Cement concrete 1:3:6 bed","2027-05-29","2027-06-01",3,15,0],
+[9,62,"A5770","Precast reinforced concrete duct units","2027-06-03","2027-06-24",16,14,0],
+[9,62,"A5800","Galvanised iron pipe 32mm","2027-06-25","2027-07-09",11,26,0],
+[9,62,"A5830","Structural steel erection (Buildup- section)","2027-06-25","2027-07-21",19,26,0],
+[9,62,"A5810","High density polyethylene pipe 110mm","2027-07-10","2027-07-15",4,26,0],
+[9,62,"A5820","High density polyethylene pipe 160mm","2027-07-16","2027-07-21",4,26,0],
+[9,63,"A5890","Reinforcement for precast duct units","2027-06-02","2027-06-16",11,23,0],
+[9,63,"A5840","Excavation for utility duct","2027-06-10","2027-06-18",7,20,0],
+[9,63,"A5880","Formwork for precast duct units","2027-06-21","2027-07-06",12,21,0],
+[9,63,"A5850","Stone soling","2027-06-28","2027-07-06",7,18,0],
+[9,63,"A5860","Plain Cement concrete 1:3:6 bed","2027-07-07","2027-07-09",3,18,0],
+[9,63,"A5870","Precast reinforced concrete duct units","2027-07-16","2027-08-07",16,14,0],
+[9,63,"A5900","Galvanised iron pipe 32mm","2027-08-09","2027-08-24",12,26,0],
+[9,63,"A5930","Structural steel erection (Buildup- section)","2027-08-09","2027-09-03",20,26,0],
+[9,63,"A5910","High density polyethylene pipe 110mm","2027-08-25","2027-08-30",4,26,0],
+[9,63,"A5920","High density polyethylene pipe 160mm","2027-08-31","2027-09-03",4,26,0],
+[9,64,"A5990","Reinforcement for precast duct units","2027-06-30","2027-07-14",11,34,0],
+[9,64,"A5940","Excavation for utility duct","2027-07-19","2027-07-27",7,26,0],
+[9,64,"A5950","Stone soling","2027-08-04","2027-08-14",7,21,0],
+[9,64,"A5980","Formwork for precast duct units","2027-08-10","2027-08-25",12,16,0],
+[9,64,"A5960","Plain Cement concrete 1:3:6 bed","2027-08-16","2027-08-18",3,21,0],
+[9,64,"A5970","Precast reinforced concrete duct units","2027-08-30","2027-09-20",16,14,0],
+[9,64,"A6000","Galvanised iron pipe 32mm","2027-09-21","2027-10-07",11,26,0],
+[9,64,"A6030","Structural steel erection (Buildup- section)","2027-09-21","2027-10-21",19,26,0],
+[9,64,"A6010","High density polyethylene pipe 110mm","2027-10-08","2027-10-15",4,26,0],
+[9,64,"A6020","High density polyethylene pipe 160mm","2027-10-16","2027-10-21",4,26,0],
+[9,65,"A6060","Kerb Stone","2027-09-17","2027-10-14",16,1,0],
+[9,65,"A6040","Paver Blocks","2027-10-22","2027-11-15",16,18,0],
+[9,65,"A6050","Tacktile paver blocks","2027-11-16","2027-11-29",9,18,0],
+[9,65,"A6090","Median Reinforcement","2027-11-18","2027-11-22",2,1,0],
+[9,65,"A6080","Median Formwork","2027-11-23","2027-11-30",6,1,0],
+[9,65,"A6070","Median Reinforced Concrete (M-30)","2027-12-01","2027-12-06",5,1,0],
+[9,66,"A6120","Kerb Stone","2027-08-03","2027-08-25",16,1,0],
+[9,66,"A6100","Paver Blocks","2027-09-06","2027-09-28",16,26,0],
+[9,66,"A6110","Tacktile paver blocks","2027-09-29","2027-10-07",6,26,0],
+[9,66,"A6150","Median Reinforcement","2027-10-08","2027-10-13",2,1,0],
+[9,66,"A6140","Median Formwork","2027-10-14","2027-10-21",6,1,0],
+[9,66,"A6130","Median Reinforced Concrete (M-30)","2027-10-22","2027-10-28",5,1,0],
+[9,67,"A6180","Kerb Stone","2027-11-08","2027-12-01",16,1,0],
+[9,67,"A6160","Paver Blocks","2027-12-07","2027-12-27",16,12,0],
+[9,67,"A6210","Median Reinforcement","2027-12-24","2027-12-25",2,1,0],
+[9,67,"A6200","Median Formwork","2027-12-27","2028-01-01",6,1,0],
+[9,67,"A6170","Tacktile paver blocks","2027-12-28","2028-01-05",7,12,0],
+[9,67,"A6190","Median Reinforced Concrete (M-30)","2028-01-04","2028-01-08",5,1,0],
+[9,68,"A6240","Kerb Stone","2027-08-26","2027-09-16",16,1,0],
+[9,68,"A6220","Paver Blocks","2027-09-24","2027-10-20",16,20,0],
+[9,68,"A6230","Tacktile paver blocks","2027-10-21","2027-10-28",6,20,0],
+[9,68,"A6270","Median Reinforcement","2027-10-29","2027-10-30",2,1,0],
+[9,68,"A6260","Median Formwork","2027-11-02","2027-11-09",6,1,0],
+[9,68,"A6250","Median Reinforced Concrete (M-30)","2027-11-10","2027-11-17",5,1,0],
+[9,69,"A6300","Kerb Stone","2027-10-15","2027-11-06",16,1,0],
+[9,69,"A6280","Paver Blocks","2027-11-15","2027-12-06",16,10,0],
+[9,69,"A6290","Tacktile paver blocks","2027-12-07","2027-12-14",7,10,0],
+[9,69,"A6330","Median Reinforcement","2027-12-07","2027-12-08",2,1,0],
+[9,69,"A6320","Median Formwork","2027-12-09","2027-12-15",6,1,0],
+[9,69,"A6310","Median Reinforced Concrete (M-30)","2027-12-18","2027-12-23",5,1,0],
+[9,70,"A6360","Kerb Stone","2027-12-02","2027-12-22",16,1,0],
+[9,70,"A6340","Paver Blocks","2027-12-28","2028-01-17",16,1,0],
+[9,70,"A6390","Median Reinforcement","2028-01-11","2028-01-12",2,1,0],
+[9,70,"A6380","Median Formwork","2028-01-13","2028-01-19",6,1,0],
+[9,70,"A6350","Tacktile paver blocks","2028-01-18","2028-01-26",7,1,0],
+[9,70,"A6370","Median Reinforced Concrete (M-30)","2028-01-20","2028-01-26",5,1,0],
+[9,71,"A6400","Excavation for cross drainage","2027-07-08","2027-07-09",2,8,0],
+[9,71,"A6410","Stone Soling","2027-07-10","2027-07-12",2,8,0],
+[9,71,"A6420","Plain cement concrete 1:2:4","2027-07-14","2027-07-15",2,8,0],
+[9,71,"A6440","Reinforcement","2027-07-16","2027-07-21",4,8,0],
+[9,71,"A6430","Formwork","2027-07-22","2027-07-26",4,8,0],
+[9,71,"A6450","RCC (1:1:2)","2027-07-27","2027-07-31",4,8,0],
+[9,72,"A6460","Excavation for cross drainage","2027-06-05","2027-06-07",2,8,0],
+[9,72,"A6470","Stone Soling","2027-06-08","2027-06-09",2,8,0],
+[9,72,"A6480","Plain cement concrete 1:2:4","2027-06-10","2027-06-12",2,8,0],
+[9,72,"A6500","Reinforcement","2027-06-14","2027-06-15",2,8,0],
+[9,72,"A6490","Formwork","2027-06-16","2027-06-17",2,8,0],
+[9,72,"A6510","RCC (1:1:2)","2027-06-18","2027-06-21",2,8,0],
+[9,73,"A6520","Excavation for cross drainage","2027-09-06","2027-09-09",4,8,0],
+[9,73,"A6530","Stone Soling","2027-09-10","2027-09-15",4,8,0],
+[9,73,"A6540","Plain cement concrete 1:2:4","2027-09-16","2027-09-21",4,8,0],
+[9,73,"A6560","Reinforcement","2027-09-22","2027-09-28",4,8,0],
+[9,73,"A6550","Formwork","2027-09-29","2027-10-02",4,8,0],
+[9,73,"A6570","RCC (1:1:2)","2027-10-04","2027-10-13",4,8,0],
+[9,74,"A6580","Excavation for cross drainage","2027-06-22","2027-06-23",2,8,0],
+[9,74,"A6590","Stone Soling","2027-06-24","2027-06-25",2,8,0],
+[9,74,"A6600","Plain cement concrete 1:2:4","2027-06-28","2027-06-29",2,8,0],
+[9,74,"A6620","Reinforcement","2027-06-30","2027-07-01",2,8,0],
+[9,74,"A6610","Formwork","2027-07-02","2027-07-03",2,8,0],
+[9,74,"A6630","RCC (1:1:2)","2027-07-06","2027-07-07",2,8,0],
+[9,75,"A6640","Excavation for cross drainage","2027-08-02","2027-08-07",4,8,0],
+[9,75,"A6650","Stone Soling","2027-08-09","2027-08-12",4,8,0],
+[9,75,"A6660","Plain cement concrete 1:2:4","2027-08-14","2027-08-18",4,8,0],
+[9,75,"A6680","Reinforcement","2027-08-19","2027-08-24",4,8,0],
+[9,75,"A6670","Formwork","2027-08-25","2027-08-30",4,8,0],
+[9,75,"A6690","RCC (1:1:2)","2027-08-31","2027-09-03",4,8,0],
+[9,76,"A6700","Excavation for cross drainage","2027-10-14","2027-10-18",4,8,0],
+[9,76,"A6710","Stone Soling","2027-10-20","2027-10-23",4,8,0],
+[9,76,"A6720","Plain cement concrete 1:2:4","2027-10-25","2027-10-29",4,8,0],
+[9,76,"A6740","Reinforcement","2027-10-30","2027-11-05",4,8,0],
+[9,76,"A6730","Formwork","2027-11-06","2027-11-10",4,8,0],
+[9,76,"A6750","RCC (1:1:2)","2027-11-13","2027-11-17",4,8,0],
+[9,77,"A6760","Clearing and grubbing","2027-04-10","2027-04-13",2,13,0],
+[9,77,"A6770","Excavation for foundation","2027-04-14","2027-05-17",24,13,0],
+[9,77,"A6880","Stone soling","2027-05-18","2027-06-02",11,13,0],
+[9,77,"A6790","PCC - 1:3:6","2027-06-03","2027-06-10",6,13,0],
+[9,77,"A6830","Reinforcement fixing","2027-06-12","2027-06-14",2,13,0],
+[9,77,"A6840","Formwork making & fixing - Fdn & Plinth","2027-06-15","2027-06-17",3,13,0],
+[9,77,"A6810","RCC - 1:1.5:3 - Foundation & Plinth","2027-06-18","2027-06-21",2,13,0],
+[9,77,"A6850","Formwork making & fixing -Suspended Floors","2027-06-22","2027-06-29",6,108,0],
+[9,77,"A6860","RRM","2027-06-22","2027-10-15",80,13,0],
+[9,77,"A6820","RCC - 1:1.5:3 - suspended floor","2027-06-30","2027-07-03",4,108,0],
+[9,77,"A6800","PCC - 1:2:4","2027-07-06","2027-07-09",4,108,0],
+[9,77,"A6890","Steel trusses and frame fixing","2027-07-10","2027-09-07",42,10,0],
+[9,77,"A6900","Aluminium Composite panel roof and walls","2027-09-08","2027-11-26",52,10,0],
+[9,77,"A6870","Filter Material behind walls","2027-10-16","2027-11-10",18,13,0],
+[9,77,"A6780","Backfilling of foundation trenches","2027-11-13","2027-11-29",11,13,0],
+[9,77,"A6910","Stainless steel railing","2027-11-29","2027-12-02",4,10,0],
+[9,77,"A6920","Cement plaster","2027-12-03","2027-12-04",2,10,0],
+[9,77,"A6930","Kota Stone flooring","2027-12-06","2027-12-30",20,10,0],
+[9,77,"A6940","Kerb stone edging","2027-12-31","2028-01-05",4,10,0],
+[9,77,"A6950","Waste Bin","2028-01-06","2028-01-07",2,10,0],
+[9,77,"A6960","Stainless steel seater","2028-01-08","2028-01-11",2,10,0],
+[9,77,"A6970","Glass-fibre reinforcement concrete benches","2028-01-12","2028-01-15",4,10,0],
+[9,77,"A6980","Glass fibre reinforcement concrete planter boxes","2028-01-17","2028-02-04",15,10,0],
+[9,78,"A6990","Clearing and grubbing","2027-05-06","2027-05-07",2,18,0],
+[9,78,"A7000","Excavation for foundation","2027-05-08","2027-06-02",18,18,0],
+[9,78,"A7110","Stone soling","2027-06-03","2027-06-15",9,18,0],
+[9,78,"A7020","PCC - 1:3:6","2027-06-16","2027-06-22",5,18,0],
+[9,78,"A7060","Reinforcement fixing","2027-06-23","2027-06-25",3,18,0],
+[9,78,"A7070","Formwork making & fixing - Fdn & Plinth","2027-06-28","2027-06-30",3,18,0],
+[9,78,"A7040","RCC - 1:1.5:3 - Foundation & Plinth","2027-07-01","2027-07-02",2,18,0],
+[9,78,"A7080","Formwork making & fixing -Suspended Floors","2027-07-03","2027-07-14",8,70,0],
+[9,78,"A7090","RRM","2027-07-03","2027-08-25",38,20,0],
+[9,78,"A7120","Steel trusses and frame fixing","2027-07-10","2027-09-01",38,13,0],
+[9,78,"A7050","RCC - 1:1.5:3 - suspended floor","2027-07-15","2027-07-22",6,70,0],
+[9,78,"A7030","PCC - 1:2:4","2027-07-23","2027-07-27",4,70,0],
+[9,78,"A7100","Filter Material behind walls","2027-08-26","2027-09-14",14,20,0],
+[9,78,"A7130","Aluminium Composite panel roof and walls","2027-09-02","2027-10-18",30,13,0],
+[9,78,"A7010","Backfilling of foundation trenches","2027-09-15","2027-10-08",16,20,0],
+[9,78,"A7140","Stainless steel railing","2027-10-20","2027-10-21",2,13,0],
+[9,78,"A7150","Cement plaster","2027-10-22","2027-10-23",2,13,0],
+[9,78,"A7160","Kota Stone flooring","2027-10-25","2027-11-17",16,13,0],
+[9,78,"A7170","Kerb stone edging","2027-11-18","2027-11-29",7,13,0],
+[9,78,"A7180","Waste Bin","2027-11-30","2027-12-01",2,13,0],
+[9,78,"A7190","Stainless steel seater","2027-12-02","2027-12-04",3,13,0],
+[9,78,"A7200","Glass-fibre reinforcement concrete benches","2027-12-06","2027-12-10",5,13,0],
+[9,78,"A7210","Glass fibre reinforcement concrete planter boxes","2027-12-11","2028-01-04",18,13,0],
+[9,79,"A7250","Excavation for sign foundation","2027-12-01","2027-12-02",2,10,0],
+[9,79,"A7260","Plain cement concrete for sign foundations","2027-12-03","2027-12-04",2,10,0],
+[9,79,"A7230","Mandatory and regulatory sign board","2027-12-06","2027-12-07",2,10,0],
+[9,79,"A7240","Cautionary and warning sign boards","2027-12-08","2027-12-11",4,10,0],
+[9,79,"A7220","Thermoplastic road making","2027-12-22","2027-12-28",4,21,0],
+[9,80,"A7300","Excavation for sign foundation","2027-09-29","2027-10-02",4,30,0],
+[9,80,"A7310","Plain cement concrete for sign foundations","2027-10-04","2027-10-13",4,30,0],
+[9,80,"A7280","Mandatory and regulatory sign board","2027-11-13","2027-11-15",2,10,0],
+[9,80,"A7290","Cautionary and warning sign boards","2027-11-16","2027-11-17",2,10,0],
+[9,80,"A7270","Thermoplastic road making","2027-12-07","2027-12-11",4,21,0],
+[9,81,"A7350","Excavation for sign foundation","2028-01-04","2028-01-07",4,10,0],
+[9,81,"A7360","Plain cement concrete for sign foundations","2028-01-08","2028-01-13",4,10,0],
+[9,81,"A7330","Mandatory and regulatory sign board","2028-01-14","2028-01-18",4,10,0],
+[9,81,"A7340","Cautionary and warning sign boards","2028-01-19","2028-01-22",4,10,0],
+[9,81,"A7320","Thermoplastic road making","2028-01-22","2028-01-25",2,11,0],
+[9,82,"A7400","Excavation for sign foundation","2027-11-18","2027-11-22",2,10,0],
+[9,82,"A7410","Plain cement concrete for sign foundations","2027-11-23","2027-11-24",2,10,0],
+[9,82,"A7380","Mandatory and regulatory sign board","2027-11-25","2027-11-26",2,10,0],
+[9,82,"A7390","Cautionary and warning sign boards","2027-11-29","2027-11-30",2,10,0],
+[9,82,"A7370","Thermoplastic road making","2027-12-14","2027-12-21",4,21,0],
+[9,83,"A7450","Excavation for sign foundation","2027-12-13","2027-12-18",4,10,0],
+[9,83,"A7460","Plain cement concrete for sign foundations","2027-12-20","2027-12-23",4,10,0],
+[9,83,"A7430","Mandatory and regulatory sign board","2027-12-24","2027-12-28",4,10,0],
+[9,83,"A7440","Cautionary and warning sign boards","2027-12-29","2028-01-01",4,10,0],
+[9,83,"A7420","Thermoplastic road making","2028-01-05","2028-01-11",4,17,0],
+[9,84,"A7500","Excavation for sign foundation","2028-01-25","2028-01-26",2,10,0],
+[9,84,"A7510","Plain cement concrete for sign foundations","2028-01-28","2028-01-29",2,10,0],
+[9,84,"A7480","Mandatory and regulatory sign board","2028-01-31","2028-02-01",2,10,0],
+[9,84,"A7490","Cautionary and warning sign boards","2028-02-02","2028-02-04",3,10,0],
+[9,84,"A7470","Thermoplastic road making","2028-02-09","2028-02-11",2,3,0],
+[9,85,"A7560","Reinforced for precast duct units and chambers","2027-05-29","2027-05-31",2,24,0],
+[9,85,"A7520","Excavation for water main duct","2027-06-01","2027-06-02",2,17,0],
+[9,85,"A7540","Formwork for precast duct and chambers","2027-06-21","2027-06-23",3,16,0],
+[9,85,"A7530","Stone soiling","2027-06-23","2027-06-25",3,22,0],
+[9,85,"A7550","Precast reinforced concrete duct units and chambers","2027-08-03","2027-08-09",4,2,0],
+[9,85,"A7610","Sand Bedding","2027-08-10","2027-08-11",2,2,0],
+[9,85,"A7590","HDPE water main, PN 10","2027-08-12","2027-09-01",15,2,0],
+[9,85,"A7600","HDPE water main, PN 12.5","2027-09-02","2027-09-03",2,2,0],
+[9,85,"A7570","Chamber covers with frames (450 X 450mm)","2027-09-06","2027-09-13",6,2,0],
+[9,85,"A20800","Water main pressure testing and disinfection","2027-09-06","2027-10-21",30,18,0],
+[9,85,"A7580","Steel gratings","2027-09-14","2027-09-15",2,2,0],
+[9,86,"A7620","Excavation for water main duct","2027-04-22","2027-04-23",2,14,0],
+[9,86,"A7660","Reinforced for precast duct units and chambers","2027-04-30","2027-05-01",2,20,0],
+[9,86,"A7640","Formwork for precast duct and chambers","2027-05-17","2027-05-21",3,16,0],
+[9,86,"A7630","Stone soiling","2027-05-18","2027-05-22",3,15,0],
+[9,86,"A7650","Precast reinforced concrete duct units and chambers","2027-06-22","2027-06-25",4,1,0],
+[9,86,"A7710","Sand Bedding","2027-06-28","2027-06-29",2,1,0],
+[9,86,"A7690","HDPE water main, PN 10","2027-06-30","2027-07-19",15,1,0],
+[9,86,"A7700","HDPE water main, PN 12.5","2027-07-21","2027-07-22",2,1,0],
+[9,86,"A7670","Chamber covers with frames (450 X 450mm)","2027-07-23","2027-07-30",6,1,0],
+[9,86,"A20810","Water main pressure testing and disinfection","2027-07-23","2027-09-02",30,27,0],
+[9,86,"A7680","Steel gratings","2027-07-31","2027-08-02",2,1,0],
+[9,87,"A7760","Reinforced for precast duct units and chambers","2027-06-25","2027-06-28",2,34,0],
+[9,87,"A7720","Excavation for water main duct","2027-07-09","2027-07-10",2,20,0],
+[9,87,"A7740","Formwork for precast duct and chambers","2027-07-23","2027-07-26",3,16,0],
+[9,87,"A7730","Stone soiling","2027-07-30","2027-08-03",4,33,0],
+[9,87,"A7750","Precast reinforced concrete duct units and chambers","2027-09-16","2027-09-21",4,3,0],
+[9,87,"A7810","Sand Bedding","2027-09-22","2027-09-24",2,3,0],
+[9,87,"A7790","HDPE water main, PN 10","2027-09-25","2027-10-20",15,3,0],
+[9,87,"A7800","HDPE water main, PN 12.5","2027-10-21","2027-10-22",2,3,0],
+[9,87,"A7770","Chamber covers with frames (450 X 450mm)","2027-10-23","2027-10-30",6,3,0],
+[9,87,"A20820","Water main pressure testing and disinfection","2027-10-23","2027-12-02",27,15,0],
+[9,87,"A7780","Steel gratings","2027-11-02","2027-11-03",2,3,0],
+[9,88,"A7860","Reinforced for precast duct units and chambers","2027-04-30","2027-05-01",2,37,0],
+[9,88,"A7820","Excavation for water main duct","2027-05-11","2027-05-13",2,16,0],
+[9,88,"A7840","Formwork for precast duct and chambers","2027-05-17","2027-05-21",3,33,0],
+[9,88,"A7830","Stone soiling","2027-06-02","2027-06-05",3,20,0],
+[9,88,"A7850","Precast reinforced concrete duct units and chambers","2027-06-25","2027-06-30",4,14,0],
+[9,88,"A7910","Sand Bedding","2027-07-01","2027-07-02",2,14,0],
+[9,88,"A7890","HDPE water main, PN 10","2027-07-03","2027-07-23",15,14,0],
+[9,88,"A7900","HDPE water main, PN 12.5","2027-07-24","2027-07-26",2,14,0],
+[9,88,"A7870","Chamber covers with frames (450 X 450mm)","2027-07-27","2027-08-03",6,14,0],
+[9,88,"A20830","Water main pressure testing and disinfection","2027-07-27","2027-09-07",30,31,0],
+[9,88,"A7880","Steel gratings","2027-08-04","2027-08-07",2,14,0],
+[9,89,"A7960","Reinforced for precast duct units and chambers","2027-06-17","2027-06-18",2,34,0],
+[9,89,"A7920","Excavation for water main duct","2027-06-21","2027-06-22",2,20,0],
+[9,89,"A7940","Formwork for precast duct and chambers","2027-07-07","2027-07-09",3,28,0],
+[9,89,"A7930","Stone soiling","2027-07-10","2027-07-15",4,22,0],
+[9,89,"A7950","Precast reinforced concrete duct units and chambers","2027-08-09","2027-08-12",4,14,0],
+[9,89,"A8010","Sand Bedding","2027-08-14","2027-08-16",2,15,0],
+[9,89,"A7990","HDPE water main, PN 10","2027-08-17","2027-09-06",15,15,0],
+[9,89,"A8000","HDPE water main, PN 12.5","2027-09-07","2027-09-08",2,15,0],
+[9,89,"A7970","Chamber covers with frames (450 X 450mm)","2027-09-09","2027-09-16",6,15,0],
+[9,89,"A20840","Water main pressure testing and disinfection","2027-09-09","2027-10-20",26,26,0],
+[9,89,"A7980","Steel gratings","2027-09-17","2027-09-20",2,15,0],
+[9,90,"A8060","Reinforced for precast duct units and chambers","2027-07-15","2027-07-16",2,48,0],
+[9,90,"A8020","Excavation for water main duct","2027-07-29","2027-07-30",2,46,0],
+[9,90,"A8030","Stone soiling","2027-08-19","2027-08-24",4,33,0],
+[9,90,"A8040","Formwork for precast duct and chambers","2027-08-26","2027-08-30",3,29,0],
+[9,90,"A8050","Precast reinforced concrete duct units and chambers","2027-09-21","2027-09-25",4,14,0],
+[9,90,"A8110","Sand Bedding","2027-09-28","2027-09-29",2,14,0],
+[9,90,"A8090","HDPE water main, PN 10","2027-09-30","2027-10-23",15,14,0],
+[9,90,"A8100","HDPE water main, PN 12.5","2027-10-25","2027-10-26",2,14,0],
+[9,90,"A8070","Chamber covers with frames (450 X 450mm)","2027-10-28","2027-11-05",6,14,0],
+[9,90,"A20850","Water main pressure testing and disinfection","2027-10-28","2027-11-24",18,26,0],
+[9,90,"A8080","Steel gratings","2027-11-06","2027-11-08",2,14,0],
+[10,91,"A8160","DWC cable pipes","2027-10-15","2027-10-16",2,16,0],
+[10,91,"A8200","Lighting pole foundations","2027-10-18","2027-10-20",2,16,0],
+[10,91,"A8170","chemical earthing for feeder pillar","2027-10-21","2027-10-22",2,16,0],
+[10,91,"A8180","wire and spike earthing for lighing poles","2027-10-23","2027-10-25",2,16,0],
+[10,91,"A8190","slab earthing for kiosk area","2027-10-26","2027-10-28",2,16,0],
+[10,91,"A8140","Main feeder pillars and control geaar","2027-10-29","2027-10-30",2,16,0],
+[10,91,"A8130","Lighting poles","2027-11-02","2027-11-05",3,16,0],
+[10,91,"A8120","Solar street lights","2027-11-06","2027-11-10",4,16,0],
+[10,91,"A8150","Power cables and compression glands","2027-11-13","2027-11-15",2,16,0],
+[10,91,"A8210","48-core optical fibre cable","2027-11-18","2027-11-22",2,23,0],
+[10,91,"A8220","Bullet cameras","2027-11-23","2027-11-24",2,23,0],
+[10,91,"A8230","Multisensor Cameras","2027-11-25","2027-11-26",2,23,0],
+[10,92,"A8280","DWC cable pipes","2027-08-26","2027-08-31",4,24,0],
+[10,92,"A8320","Lighting pole foundations","2027-09-02","2027-09-03",2,23,0],
+[10,92,"A8290","chemical earthing for feeder pillar","2027-09-06","2027-09-07",2,23,0],
+[10,92,"A8300","wire and spike earthing for lighing poles","2027-09-08","2027-09-09",2,23,0],
+[10,92,"A8310","slab earthing for kiosk area","2027-09-10","2027-09-13",2,23,0],
+[10,92,"A8260","Main feeder pillars and control geaar","2027-09-14","2027-09-15",2,23,0],
+[10,92,"A8250","Lighting poles","2027-09-16","2027-09-20",3,23,0],
+[10,92,"A8240","Solar street lights","2027-09-21","2027-09-25",4,23,0],
+[10,92,"A8270","Power cables and compression glands","2027-09-28","2027-09-29",2,23,0],
+[10,92,"A8330","48-core optical fibre cable","2027-10-30","2027-11-02",2,23,0],
+[10,92,"A8340","Bullet cameras","2027-11-03","2027-11-05",2,23,0],
+[10,92,"A8350","Multisensor Cameras","2027-11-06","2027-11-08",2,23,0],
+[10,93,"A8400","DWC cable pipes","2027-12-02","2027-12-03",2,6,0],
+[10,93,"A8440","Lighting pole foundations","2027-12-04","2027-12-06",2,6,0],
+[10,93,"A8450","48-core optical fibre cable","2027-12-06","2027-12-07",2,23,0],
+[10,93,"A8410","chemical earthing for feeder pillar","2027-12-07","2027-12-08",2,6,0],
+[10,93,"A8420","wire and spike earthing for lighing poles","2027-12-09","2027-12-10",2,6,0],
+[10,93,"A8430","slab earthing for kiosk area","2027-12-11","2027-12-13",2,6,0],
+[10,93,"A8380","Main feeder pillars and control geaar","2027-12-14","2027-12-15",2,6,0],
+[10,93,"A8370","Lighting poles","2027-12-18","2027-12-21",3,6,0],
+[10,93,"A8360","Solar street lights","2027-12-22","2027-12-25",4,6,0],
+[10,93,"A8460","Bullet cameras","2027-12-22","2027-12-23",2,13,0],
+[10,93,"A8470","Multisensor Cameras","2027-12-24","2027-12-25",2,13,0],
+[10,93,"A8390","Power cables and compression glands","2027-12-27","2027-12-28",2,6,0],
+[10,94,"A8520","DWC cable pipes","2027-09-17","2027-09-20",2,20,0],
+[10,94,"A8560","Lighting pole foundations","2027-09-21","2027-09-22",2,20,0],
+[10,94,"A8530","chemical earthing for feeder pillar","2027-09-24","2027-09-25",2,21,0],
+[10,94,"A8540","wire and spike earthing for lighing poles","2027-09-28","2027-09-29",2,21,0],
+[10,94,"A8550","slab earthing for kiosk area","2027-09-30","2027-10-01",2,21,0],
+[10,94,"A8500","Main feeder pillars and control geaar","2027-10-02","2027-10-04",2,21,0],
+[10,94,"A8490","Lighting poles","2027-10-07","2027-10-13",3,21,0],
+[10,94,"A8480","Solar street lights","2027-10-14","2027-10-18",4,21,0],
+[10,94,"A8510","Power cables and compression glands","2027-10-20","2027-10-21",2,21,0],
+[10,94,"A8570","48-core optical fibre cable","2027-11-09","2027-11-10",2,23,0],
+[10,94,"A8580","Bullet cameras","2027-11-13","2027-11-15",2,23,0],
+[10,94,"A8590","Multisensor Cameras","2027-11-16","2027-11-17",2,23,0],
+[10,95,"A8640","DWC cable pipes","2027-11-08","2027-11-09",2,10,0],
+[10,95,"A8680","Lighting pole foundations","2027-11-10","2027-11-13",2,10,0],
+[10,95,"A8650","chemical earthing for feeder pillar","2027-11-15","2027-11-16",2,11,0],
+[10,95,"A8660","wire and spike earthing for lighing poles","2027-11-17","2027-11-18",2,11,0],
+[10,95,"A8670","slab earthing for kiosk area","2027-11-22","2027-11-23",2,11,0],
+[10,95,"A8620","Main feeder pillars and control geaar","2027-11-24","2027-11-25",2,11,0],
+[10,95,"A8610","Lighting poles","2027-11-26","2027-11-30",3,11,0],
+[10,95,"A8690","48-core optical fibre cable","2027-11-29","2027-11-30",2,23,0],
+[10,95,"A8600","Solar street lights","2027-12-01","2027-12-04",4,11,0],
+[10,95,"A8700","Bullet cameras","2027-12-01","2027-12-02",2,23,0],
+[10,95,"A8710","Multisensor Cameras","2027-12-03","2027-12-04",2,23,0],
+[10,95,"A8630","Power cables and compression glands","2027-12-06","2027-12-07",2,11,0],
+[10,96,"A8760","DWC cable pipes","2027-12-23","2027-12-24",2,1,0],
+[10,96,"A8800","Lighting pole foundations","2027-12-25","2027-12-27",2,1,0],
+[10,96,"A8810","48-core optical fibre cable","2027-12-27","2027-12-28",2,13,0],
+[10,96,"A8770","chemical earthing for feeder pillar","2027-12-28","2027-12-29",2,1,0],
+[10,96,"A8780","wire and spike earthing for lighing poles","2027-12-30","2027-12-31",2,1,0],
+[10,96,"A8790","slab earthing for kiosk area","2028-01-01","2028-01-04",2,1,0],
+[10,96,"A8740","Main feeder pillars and control geaar","2028-01-05","2028-01-06",2,1,0],
+[10,96,"A8730","Lighting poles","2028-01-07","2028-01-11",3,1,0],
+[10,96,"A8720","Solar street lights","2028-01-12","2028-01-15",4,1,0],
+[10,96,"A8820","Bullet cameras","2028-01-12","2028-01-13",2,3,0],
+[10,96,"A8830","Multisensor Cameras","2028-01-14","2028-01-15",2,3,0],
+[10,96,"A8750","Power cables and compression glands","2028-01-17","2028-01-18",2,1,0],
+[10,97,"A8860","Equipment racks","2027-11-05","2027-11-06",2,25,0],
+[10,97,"A8850","CAT 6A structured cabling","2027-11-08","2027-11-09",2,25,0],
+[10,97,"A8840","Fibre Management System","2027-11-10","2027-11-13",2,25,0],
+[10,97,"A8870","Network Video recorder and video management system","2027-11-15","2027-12-18",25,25,0],
+[10,97,"A20860","Street lighting and surveillance system testing and commissioning","2028-01-19","2028-02-16",22,1,0],
+[10,98,"A8880","DC ultrafast charges supply","2027-12-22","2027-12-23",2,27,0],
+[10,98,"A8890","DC ultrafast charges installation","2027-12-24","2028-01-07",12,27,0],
+[10,99,"A8900","Charger pedestal foundations","2027-09-21","2027-09-25",4,65,0],
+[10,100,"A8910","AC input supply cablinng","2027-11-26","2027-12-07",9,27,0],
+[10,100,"A8920","Earthing system","2027-12-08","2027-12-09",2,27,0],
+[10,100,"A8930","Lightning and surge protection","2027-12-10","2027-12-11",2,27,0],
+[10,100,"A8940","AC distribution panel and switchgear","2027-12-13","2027-12-18",4,27,0],
+[10,100,"A8950","Networking and control system","2027-12-20","2027-12-21",2,27,0],
+[10,100,"A8960","Installation, testing, configuration and comissioning","2028-01-08","2028-01-13",4,27,0],
+[10,101,"A8970","Occupational health and safety measures","2026-10-30","2028-04-17",378,0,2],
+[10,101,"A8980","Temporary living accommodation in use (Level of Effort, from the camp completion to the removal of temporary structures)","2027-03-16","2028-03-09",291,7,2],
+[11,102,"A9040","Storm-water drainage master plan","2027-09-15","2027-09-21",6,64,0],
+[11,102,"A9070","Utility duct master plan","2027-10-22","2027-10-28",6,37,0],
+[11,102,"A9060","Water supply Network Plan","2027-12-14","2027-12-21",6,19,0],
+[11,102,"A9000","Horizontal alignment and setting-out data","2028-01-29","2028-02-04",6,11,0],
+[11,102,"A9010","L-section and setting out","2028-02-04","2028-02-10",6,6,0],
+[11,102,"A9020","Typical cross-sections","2028-02-04","2028-02-10",6,6,0],
+[11,102,"A9030","Junction and road crossing plan","2028-02-05","2028-02-11",6,11,0],
+[11,102,"A8990","Drawing index, numbering system, legend and general notes","2028-02-17","2028-02-28",6,1,0],
+[11,102,"A9050","Site facilities and temporary works layout","2028-02-17","2028-02-28",6,1,0],
+[11,103,"A9130","Storm-water drainage master plan","2027-09-22","2027-09-29",6,123,0],
+[11,103,"A9160","Utility duct master plan","2027-10-29","2027-11-05",6,96,0],
+[11,103,"A9150","Water supply Network Plan","2027-12-22","2027-12-28",6,54,0],
+[11,103,"A9090","Horizontal alignment and setting-out data","2028-02-05","2028-02-11",6,17,0],
+[11,103,"A9100","L-section and setting out","2028-02-11","2028-02-17",6,12,0],
+[11,103,"A9110","Typical cross-sections","2028-02-11","2028-02-17",6,12,0],
+[11,103,"A9120","Junction and road crossing plan","2028-02-12","2028-02-18",6,11,0],
+[11,103,"A9080","Drawing index, numbering system, legend and general notes","2028-02-29","2028-03-06",6,1,0],
+[11,103,"A9140","Site facilities and temporary works layout","2028-02-29","2028-03-06",6,1,0],
+[11,104,"A9220","Storm-water drainage master plan","2027-09-30","2027-10-02",3,123,0],
+[11,104,"A9250","Utility duct master plan","2027-11-06","2027-11-09",3,96,0],
+[11,104,"A9240","Water supply Network Plan","2027-12-29","2027-12-31",3,54,0],
+[11,104,"A9180","Horizontal alignment and setting-out data","2028-02-12","2028-02-15",3,17,0],
+[11,104,"A9190","L-section and setting out","2028-02-18","2028-02-24",3,12,0],
+[11,104,"A9200","Typical cross-sections","2028-02-18","2028-02-24",3,12,0],
+[11,104,"A9210","Junction and road crossing plan","2028-02-19","2028-02-25",3,11,0],
+[11,104,"A9170","Drawing index, numbering system, legend and general notes","2028-03-07","2028-03-09",3,1,0],
+[11,104,"A9230","Site facilities and temporary works layout","2028-03-07","2028-03-09",3,1,0],
+[11,105,"A9310","Storm-water drainage master plan","2027-10-04","2027-10-14",6,123,0],
+[11,105,"A9340","Utility duct master plan","2027-11-10","2027-11-17",6,96,0],
+[11,105,"A9330","Water supply Network Plan","2028-01-01","2028-01-08",6,54,0],
+[11,105,"A9370","Paver & Kerb laying pattern","2028-01-28","2028-02-24",21,18,0],
+[11,105,"A9350","Bus Bay typical section","2028-02-05","2028-03-04",21,11,0],
+[11,105,"A9360","Road Marking & Road Signage layout - master plan","2028-02-12","2028-03-11",21,5,0],
+[11,105,"A9270","Horizontal alignment and setting-out data","2028-02-16","2028-02-25",6,17,0],
+[11,105,"A9280","L-section and setting out","2028-02-25","2028-03-03",6,12,0],
+[11,105,"A9290","Typical cross-sections","2028-02-25","2028-03-03",6,12,0],
+[11,105,"A9300","Junction and road crossing plan","2028-02-28","2028-03-04",6,11,0],
+[11,105,"A9260","Drawing index, numbering system, legend and general notes","2028-03-10","2028-03-16",6,1,0],
+[11,105,"A9320","Site facilities and temporary works layout","2028-03-10","2028-03-16",6,1,0],
+[11,106,"A9380","From CH- 0+877 to 1+750","2027-08-03","2027-08-10",6,94,0],
+[11,106,"A9400","From CH- 2+631 to 3+500","2027-08-09","2027-08-14",6,96,0],
+[11,106,"A10500","Typical Kerb & Grating drawing","2027-09-15","2027-09-21",6,58,0],
+[11,106,"A9430","From CH- 0+000 to 0+876","2027-09-16","2027-09-22",6,63,0],
+[11,106,"A9410","From CH- 3+501 to 4+380","2027-09-24","2027-09-30",6,63,0],
+[11,106,"A9390","From CH- 1+751 to 2+630","2027-11-04","2027-11-10",6,39,0],
+[11,106,"A10460","Storm water chamber - type -1","2027-11-09","2027-11-16",6,41,0],
+[11,106,"A10470","Storm water chamber -type -2","2027-11-10","2027-11-17",6,34,0],
+[11,106,"A10480","Storm WaterChamber type -3","2027-11-17","2027-11-24",6,41,0],
+[11,106,"A9420","From CH- 4+381 to 5+260","2027-11-18","2027-11-25",6,34,0],
+[11,106,"A10490","Water supply chamber","2027-11-26","2027-12-02",6,34,0],
+[11,107,"A9440","From CH- 0+877 to 1+750","2027-08-11","2027-08-17",6,142,0],
+[11,107,"A9460","From CH- 2+631 to 3+500","2027-08-16","2027-08-21",6,138,0],
+[11,107,"A10550","Typical Kerb & Grating drawing","2027-09-22","2027-09-29",6,123,0],
+[11,107,"A9490","From CH- 0+000 to 0+876","2027-09-24","2027-09-30",6,105,0],
+[11,107,"A9470","From CH- 3+501 to 4+380","2027-10-01","2027-10-08",6,99,0],
+[11,107,"A9450","From CH- 1+751 to 2+630","2027-11-12","2027-11-18",6,69,0],
+[11,107,"A10510","Storm water chamber - type -1","2027-11-17","2027-11-24",6,82,0],
+[11,107,"A10520","Storm water chamber -type -2","2027-11-18","2027-11-25",6,81,0],
+[11,107,"A10530","Storm WaterChamber type -3","2027-11-25","2027-12-01",6,76,0],
+[11,107,"A9480","From CH- 4+381 to 5+260","2027-11-26","2027-12-02",6,58,0],
+[11,107,"A10540","Water supply chamber","2027-12-03","2027-12-09",6,69,0],
+[11,108,"A9500","From CH- 0+877 to 1+750","2027-08-18","2027-08-20",3,142,0],
+[11,108,"A9520","From CH- 2+631 to 3+500","2027-08-23","2027-08-25",3,138,0],
+[11,108,"A10600","Typical Kerb & Grating drawing","2027-09-30","2027-10-02",3,123,0],
+[11,108,"A9550","From CH- 0+000 to 0+876","2027-10-01","2027-10-04",3,105,0],
+[11,108,"A9530","From CH- 3+501 to 4+380","2027-10-13","2027-10-15",3,99,0],
+[11,108,"A9510","From CH- 1+751 to 2+630","2027-11-19","2027-11-23",3,69,0],
+[11,108,"A10560","Storm water chamber - type -1","2027-11-25","2027-11-27",3,82,0],
+[11,108,"A10570","Storm water chamber -type -2","2027-11-26","2027-11-29",3,81,0],
+[11,108,"A10580","Storm WaterChamber type -3","2027-12-02","2027-12-04",3,76,0],
+[11,108,"A9540","From CH- 4+381 to 5+260","2027-12-03","2027-12-06",3,58,0],
+[11,108,"A10590","Water supply chamber","2027-12-10","2027-12-13",3,69,0],
+[11,109,"A9560","From CH- 0+877 to 1+750","2027-08-21","2027-08-27",6,142,0],
+[11,109,"A9580","From CH- 2+631 to 3+500","2027-08-26","2027-09-01",6,138,0],
+[11,109,"A10650","Typical Kerb & Grating drawing","2027-10-04","2027-10-14",6,123,0],
+[11,109,"A9610","From CH- 0+000 to 0+876","2027-10-05","2027-10-15",6,105,0],
+[11,109,"A9590","From CH- 3+501 to 4+380","2027-10-16","2027-10-22",6,99,0],
+[11,109,"A9570","From CH- 1+751 to 2+630","2027-11-24","2027-11-30",6,69,0],
+[11,109,"A10610","Storm water chamber - type -1","2027-11-29","2027-12-04",6,82,0],
+[11,109,"A10620","Storm water chamber -type -2","2027-11-30","2027-12-06",6,81,0],
+[11,109,"A10630","Storm WaterChamber type -3","2027-12-06","2027-12-11",6,76,0],
+[11,109,"A9600","From CH- 4+381 to 5+260","2027-12-07","2027-12-13",6,58,0],
+[11,109,"A10640","Water supply chamber","2027-12-14","2027-12-21",6,69,0],
+[11,110,"A9620","From CH- 0+877 to 1+750","2027-11-03","2027-11-09",6,34,0],
+[11,110,"A9640","From CH- 2+631 to 3+500","2027-11-19","2027-11-26",6,33,0],
+[11,110,"A9670","From CH- 0+000 to 0+876","2027-12-06","2027-12-11",6,26,0],
+[11,110,"A9650","From CH- 3+501 to 4+380","2027-12-25","2027-12-31",6,16,0],
+[11,110,"A9630","From CH- 1+751 to 2+630","2028-01-12","2028-01-18",6,14,0],
+[11,110,"A9660","From CH- 4+381 to 5+260","2028-01-29","2028-02-04",6,0,0],
+[11,111,"A9680","From CH- 0+877 to 1+750","2027-11-10","2027-11-17",6,70,0],
+[11,111,"A9700","From CH- 2+631 to 3+500","2027-11-27","2027-12-03",6,57,0],
+[11,111,"A9730","From CH- 0+000 to 0+876","2027-12-13","2027-12-20",6,44,0],
+[11,111,"A9710","From CH- 3+501 to 4+380","2028-01-01","2028-01-08",6,28,0],
+[11,111,"A9690","From CH- 1+751 to 2+630","2028-01-19","2028-01-25",6,14,0],
+[11,111,"A9720","From CH- 4+381 to 5+260","2028-02-05","2028-02-11",6,0,0],
+[11,112,"A9740","From CH- 0+877 to 1+750","2027-11-18","2027-11-22",3,70,0],
+[11,112,"A9760","From CH- 2+631 to 3+500","2027-12-04","2027-12-07",3,57,0],
+[11,112,"A9790","From CH- 0+000 to 0+876","2027-12-21","2027-12-23",3,44,0],
+[11,112,"A9770","From CH- 3+501 to 4+380","2028-01-10","2028-01-12",3,28,0],
+[11,112,"A9750","From CH- 1+751 to 2+630","2028-01-26","2028-01-29",3,14,0],
+[11,112,"A9780","From CH- 4+381 to 5+260","2028-02-12","2028-02-15",3,0,0],
+[11,113,"A9800","From CH- 0+877 to 1+750","2027-11-23","2027-11-29",6,70,0],
+[11,113,"A9820","From CH- 2+631 to 3+500","2027-12-08","2027-12-14",6,57,0],
+[11,113,"A9850","From CH- 0+000 to 0+876","2027-12-24","2027-12-30",6,44,0],
+[11,113,"A9830","From CH- 3+501 to 4+380","2028-01-13","2028-01-19",6,28,0],
+[11,113,"A9810","From CH- 1+751 to 2+630","2028-01-31","2028-02-05",6,14,0],
+[11,113,"A9840","From CH- 4+381 to 5+260","2028-02-16","2028-02-25",6,0,0],
+[11,114,"A9860","From CH- 0+877 to 1+750","2027-10-29","2027-11-05",6,43,0],
+[11,114,"A9880","From CH- 2+631 to 3+500","2027-12-07","2027-12-13",6,19,0],
+[11,114,"A9910","From CH- 0+000 to 0+876","2027-12-07","2027-12-13",6,31,0],
+[11,114,"A9890","From CH- 3+501 to 4+380","2027-12-24","2027-12-30",6,17,0],
+[11,114,"A9870","From CH- 1+751 to 2+630","2028-01-10","2028-01-15",6,10,0],
+[11,114,"A9900","From CH- 4+381 to 5+260","2028-01-28","2028-02-03",6,1,0],
+[11,115,"A9920","From CH- 0+877 to 1+750","2027-11-06","2027-11-13",6,73,0],
+[11,115,"A9940","From CH- 2+631 to 3+500","2027-12-14","2027-12-21",6,43,0],
+[11,115,"A9970","From CH- 0+000 to 0+876","2027-12-14","2027-12-21",6,43,0],
+[11,115,"A9950","From CH- 3+501 to 4+380","2027-12-31","2028-01-07",6,29,0],
+[11,115,"A9930","From CH- 1+751 to 2+630","2028-01-17","2028-01-22",6,16,0],
+[11,115,"A9960","From CH- 4+381 to 5+260","2028-02-04","2028-02-10",6,1,0],
+[11,116,"A9980","From CH- 0+877 to 1+750","2027-11-15","2027-11-17",3,73,0],
+[11,116,"A10000","From CH- 2+631 to 3+500","2027-12-22","2027-12-24",3,43,0],
+[11,116,"A10030","From CH- 0+000 to 0+876","2027-12-22","2027-12-24",3,43,0],
+[11,116,"A10010","From CH- 3+501 to 4+380","2028-01-08","2028-01-11",3,29,0],
+[11,116,"A9990","From CH- 1+751 to 2+630","2028-01-24","2028-01-26",3,16,0],
+[11,116,"A10020","From CH- 4+381 to 5+260","2028-02-11","2028-02-14",3,1,0],
+[11,117,"A10040","From CH- 0+877 to 1+750","2027-11-18","2027-11-25",6,73,0],
+[11,117,"A10060","From CH- 2+631 to 3+500","2027-12-25","2027-12-31",6,43,0],
+[11,117,"A10090","From CH- 0+000 to 0+876","2027-12-25","2027-12-31",6,43,0],
+[11,117,"A10070","From CH- 3+501 to 4+380","2028-01-12","2028-01-18",6,29,0],
+[11,117,"A10050","From CH- 1+751 to 2+630","2028-01-28","2028-02-03",6,16,0],
+[11,117,"A10080","From CH- 4+381 to 5+260","2028-02-15","2028-02-24",6,1,0],
+[11,118,"A10100","From CH- 0+877 to 1+750","2027-10-08","2027-10-18",6,52,0],
+[11,118,"A10120","From CH- 2+631 to 3+500","2027-10-29","2027-11-05",6,37,0],
+[11,118,"A10150","From CH- 0+000 to 0+876","2027-11-30","2027-12-06",6,19,0],
+[11,118,"A10130","From CH- 3+501 to 4+380","2027-12-15","2027-12-22",6,24,0],
+[11,118,"A10110","From CH- 1+751 to 2+630","2028-01-06","2028-01-12",6,13,0],
+[11,118,"A10140","From CH- 4+381 to 5+260","2028-01-28","2028-02-03",6,1,0],
+[11,119,"A10160","From CH- 0+877 to 1+750","2027-10-19","2027-10-25",6,88,0],
+[11,119,"A10180","From CH- 2+631 to 3+500","2027-11-06","2027-11-13",6,73,0],
+[11,119,"A10210","From CH- 0+000 to 0+876","2027-12-07","2027-12-13",6,49,0],
+[11,119,"A10190","From CH- 3+501 to 4+380","2027-12-23","2027-12-29",6,36,0],
+[11,119,"A10170","From CH- 1+751 to 2+630","2028-01-13","2028-01-19",6,19,0],
+[11,119,"A10200","From CH- 4+381 to 5+260","2028-02-04","2028-02-10",6,1,0],
+[11,120,"A10220","From CH- 0+877 to 1+750","2027-10-26","2027-10-28",3,88,0],
+[11,120,"A10240","From CH- 2+631 to 3+500","2027-11-15","2027-11-17",3,73,0],
+[11,120,"A10270","From CH- 0+000 to 0+876","2027-12-14","2027-12-16",3,49,0],
+[11,120,"A10250","From CH- 3+501 to 4+380","2027-12-30","2028-01-01",3,36,0],
+[11,120,"A10230","From CH- 1+751 to 2+630","2028-01-20","2028-01-22",3,19,0],
+[11,120,"A10260","From CH- 4+381 to 5+260","2028-02-11","2028-02-14",3,1,0],
+[11,121,"A10280","From CH- 0+877 to 1+750","2027-10-29","2027-11-05",6,88,0],
+[11,121,"A10300","From CH- 2+631 to 3+500","2027-11-18","2027-11-25",6,73,0],
+[11,121,"A10330","From CH- 0+000 to 0+876","2027-12-18","2027-12-24",6,49,0],
+[11,121,"A10310","From CH- 3+501 to 4+380","2028-01-04","2028-01-10",6,36,0],
+[11,121,"A10290","From CH- 1+751 to 2+630","2028-01-24","2028-01-31",6,19,0],
+[11,121,"A10320","From CH- 4+381 to 5+260","2028-02-15","2028-02-24",6,1,0],
+[11,122,"A10350","Bus Shelter Type -2","2028-01-05","2028-01-11",6,14,0],
+[11,122,"A10360","Street light pole","2028-01-12","2028-01-18",6,8,0],
+[11,122,"A10340","Bus Shelter type -1","2028-02-05","2028-02-11",6,11,0],
+[11,123,"A10380","Bus Shelter Type -2","2028-01-12","2028-01-18",6,37,0],
+[11,123,"A10390","Street light pole","2028-01-19","2028-01-25",6,31,0],
+[11,123,"A10370","Bus Shelter type -1","2028-02-12","2028-02-18",6,11,0],
+[11,124,"A10410","Bus Shelter Type -2","2028-01-19","2028-01-21",3,37,0],
+[11,124,"A10420","Street light pole","2028-01-26","2028-01-29",3,31,0],
+[11,124,"A10400","Bus Shelter type -1","2028-02-19","2028-02-25",3,11,0],
+[11,125,"A10440","Bus Shelter Type -2","2028-01-22","2028-01-29",6,37,0],
+[11,125,"A10450","Street light pole","2028-01-31","2028-02-05",6,31,0],
+[11,125,"A10430","Bus Shelter type -1","2028-02-28","2028-03-04",6,11,0],
+[12,5,"A10690","Handing over of section -2","2027-12-13","2028-01-01",17,59,0],
+[12,5,"A10680","Handing over of section -1","2028-01-01","2028-01-21",17,43,0],
+[12,5,"A10710","Handing over of section -4","2028-01-01","2028-01-21",17,43,0],
+[12,5,"A10720","Handing over of section -5","2028-01-20","2028-02-09",17,28,0],
+[12,5,"A10700","Handing over of section -3","2028-02-07","2028-03-01",17,14,0],
+[12,5,"A20870","All works complete, ready for the completion inspection","2028-02-16","2028-02-16",0,1,0],
+[12,5,"A10660","Removal of debris","2028-02-17","2028-03-09",15,7,0],
+[12,5,"A10670","Removal of T emporary structures","2028-02-17","2028-03-09",15,7,0],
+[12,5,"A10730","Handing over of Section -6","2028-02-28","2028-03-17",17,0,0],
+[12,5,"A10735","Schedule contingency: Contractor-risk buffer to the Intended Completion Date (AACE International 70R-12; Schedule_Risk_.","2028-03-18","2028-04-17",25,0,0],
+[12,5,"A10740","Completion of the works: handing-taking (contract completion, Intended Completion Date 28 April 2028)","2028-04-17","2028-04-17",0,0,0]];
+var ACT=RAW.map(function(r,i){return {n:i+1,sec:'s'+(r[0]+1),wb:WB[r[1]],id:r[2],name:r[3],who:(r[8]&1)?'Employer':'RCPL',s:r[4],f:r[5],d:r[6],fl:r[7],ongoing:!!(r[8]&2)}});
+var STL={notst:'Not started',prog:'In progress',done:'Completed',delay:'Delayed',wait:'Waiting'};
+var STICON={notst:'⏳',prog:'🔧',done:'✅',delay:'⚠️',wait:'⏸️'};
+var STC={notst:'#64748b',prog:'#2563eb',done:'#16a34a',delay:'#d97706',wait:'#7c3aed'};
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function pad(n){return n<10?'0'+n:''+n}
+function pd(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function fmt(s){var d=pd(s);return d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function dd(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function addD(s,n){var d=pd(s);d.setUTCDate(d.getUTCDate()+n);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
+function wkN(){return (S.win||84)/7}
+function winEnd(){return addD(S.date,S.win||84)}
+function inWin(a){return a.s<=winEnd()}
+function todayIso(){var n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())}
+var S={date:todayIso(),by:'',tip:true,items:{}};
+function IT(id){return S.items[id]||{}}
+function isUpd(r){return !!(r.st||r.rm||r.help||r.as||r.af||r.ef||r.pct||(r.rs&&r.rs.length))}
+function pl(n){return n+' day'+(n===1?'':'s')}
+function varInfo(a,r){
+  if(r.st==='done'&&r.af){var d=dd(a.f,r.af);if(d<0)return {t:pl(-d)+' ahead of plan',c:'ok'};if(d===0)return {t:'Finished on plan',c:'ok'};return {t:pl(d)+' after plan',c:'warn'}}
+  if((r.st==='prog'||r.st==='delay'||r.st==='wait')&&r.ef){var e=dd(a.f,r.ef);if(e>0)return {t:'Expected '+pl(e)+' after plan',c:'warn'};return {t:'Expected on plan',c:'ok'}}
+  return null}
+function hintInfo(a,r){
+  if(r.st==='done'||a.ongoing)return null;
+  var t=S.date;
+  if(!r.st&&a.f<t)return {t:'Planned finish has passed, please update',c:'info'};
+  if(r.st==='notst'&&a.s<t)return {t:'Planned start has passed',c:'info'};
+  if(!r.st&&a.s>t){var n0=dd(t,a.s);if(n0<=7)return {t:'Starts in '+pl(n0),c:'info'}}
+  if(a.f>=t){var n=dd(t,a.f);if(n<=7)return {t:n===0?'Due today':'Due in '+pl(n),c:'info'}}
+  return null}
+function daysVs(a,r){
+  if(r.st==='done'&&r.af)return dd(a.f,r.af);
+  if((r.st==='prog'||r.st==='delay'||r.st==='wait')&&r.ef)return dd(a.f,r.ef);
+  return ''}
+function counts(){var c={done:0,prog:0,delay:0,wait:0,notst:0,upd:0,none:0,help:0,win:0,winUpd:0,winNone:0};
+  ACT.forEach(function(a){var r=IT(a.id),u=isUpd(r);if(r.st)c[r.st]++;if(u)c.upd++;else c.none++;if(r.help)c.help++;
+    if(inWin(a)){c.win++;if(u)c.winUpd++;else c.winNone++}});return c}
+function cut(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+'…':s}
+function line(a){
+  var r=IT(a.id),t=a.n+'. '+a.id+' '+a.name+' - '+(r.st?STL[r.st]:'Not updated');
+  if(r.pct&&r.st!=='done')t+=' '+r.pct+'%';
+  var det=[];
+  if(r.as)det.push('started '+fmt(r.as));
+  if(r.af)det.push('finished '+fmt(r.af));
+  if(r.ef&&r.st!=='done')det.push('expected finish '+fmt(r.ef));
+  var v=varInfo(a,r);if(v)det.push(v.t);
+  if(det.length)t+=' ('+det.join(', ')+')';
+  if(r.rs&&r.rs.length)t+=' | Reason: '+r.rs.join(', ');
+  if(r.help)t+=' | Needs HO support';
+  if(r.rm)t+=' | Remark: '+r.rm.replace(/\s*\n\s*/g,' ');
+  return t}
+function buildText(){
+  var c=counts(),L=[];
+  L.push('Kuzuzangpo la');
+  L.push('Programme Update (P6 look-ahead)');
+  L.push(PJ.name+', '+PJ.pkg);
+  L.push('Date: '+fmt(S.date)+(S.by?'   Updated by: '+S.by:''));
+  L.push('');
+  L.push('Next '+wkN()+' weeks (up to '+fmt(winEnd())+'): '+c.win+' activities, updated '+c.winUpd+', not yet updated '+c.winNone+'.');
+  L.push('All P6 activities: '+ACT.length+'. Updated '+c.upd+'.');
+  L.push('Completed '+c.done+', in progress '+c.prog+', delayed '+c.delay+', waiting '+c.wait+', not started '+c.notst+'. Need HO support: '+c.help+'.');
+  var hl=ACT.filter(function(a){return IT(a.id).help});
+  if(hl.length){L.push('');L.push('Need HO support:');hl.forEach(function(a){var r=IT(a.id);L.push(a.n+'. '+a.id+' '+a.name+(r.rm?' - '+r.rm.replace(/\s*\n\s*/g,' '):''))})}
+  SEC.forEach(function(s,si){
+    var items=ACT.filter(function(a){return a.sec===s.id&&isUpd(IT(a.id))});
+    if(!items.length)return;
+    L.push('');L.push('Section '+(si+1)+' - '+s.t);
+    items.forEach(function(a){L.push(line(a))})});
+  var nu=ACT.filter(function(a){return inWin(a)&&!isUpd(IT(a.id))});
+  if(nu.length){L.push('');L.push('Not yet updated, next '+wkN()+' weeks ('+nu.length+'): '+nu.map(function(a){return a.id}).join(', '))}
+  L.push('');L.push('Thank you, site team, for your update and support.');
+  L.push('Tashi delek and Kadrinche la');
+  return L.join('\n')}
+function buildShort(maxEnc){
+  var c=counts();
+  function make(withNames){
+    var L=['Kuzuzangpo la','Programme Update, '+fmt(S.date)+(S.by?' ('+S.by+')':''),
+    'Completed '+c.done+', in progress '+c.prog+', delayed '+c.delay+', waiting '+c.wait+', not started '+c.notst+'. Next '+wkN()+' weeks: '+c.winUpd+' of '+c.win+' updated.'];
+    function lst(title,arr){if(arr.length)L.push(title+': '+arr.map(function(a){return a.id+(withNames?' '+cut(a.name,38):'')}).join('; '))}
+    lst('Need HO support',ACT.filter(function(a){return IT(a.id).help}));
+    lst('Delayed',ACT.filter(function(a){return IT(a.id).st==='delay'}));
+    lst('Waiting',ACT.filter(function(a){return IT(a.id).st==='wait'}));
+    L.push('Full update will follow in the next message.');
+    L.push('Thank you, site team. Tashi delek and Kadrinche la');
+    return L.join('\n')}
+  var t=make(true);
+  if(encodeURIComponent(t).length>maxEnc)t=make(false);
+  return t}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function dtxt(s){return s?fmt(s):''}
+function buildHtml(){
+  var c=counts();
+  var css='body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#eef3f9;color:#16263a}.w{max-width:980px;margin:0 auto;padding:12px}.hd{background:linear-gradient(135deg,#0f2a47,#14507a 62%,#0f8b8d);color:#fff;padding:18px;border-radius:14px}.hd h1{margin:0 0 4px;font-size:22px}.hd div{font-size:13px;opacity:.92}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.t{border-radius:12px;padding:10px;text-align:center}.t b{display:block;font-size:24px}.t span{font-size:12px;font-weight:700}h2{font-size:16px;margin:18px 0 6px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}th{background:#0f2a47;color:#fff;text-align:left;padding:7px;font-size:12px}td{padding:7px;border-bottom:1px solid #e4ebf4;vertical-align:top}.p{display:inline-block;border-radius:99px;padding:2px 9px;font-weight:700;font-size:12px;white-space:nowrap}.done{background:#e6f6ec;color:#116a35}.prog{background:#e7f0ff;color:#1b4fc0}.delay{background:#fff3dc;color:#9a5a00}.wait{background:#f0e9ff;color:#5b2bb5}.notst,.none{background:#eef2f7;color:#475569}.help{color:#b3123a;font-weight:700}.ft{font-size:12px;color:#64748b;text-align:center;margin:16px 0}@media print{body{background:#fff}}';
+  var h='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programme Update</title><style>'+css+'</style></head><body><div class="w">';
+  h+='<div class="hd"><h1>Programme Update (P6)</h1><div>'+esc(PJ.name)+', '+esc(PJ.pkg)+' | '+esc(PJ.stretch)+'</div><div>Client: '+esc(PJ.client)+' | Contractor: '+esc(PJ.contractor)+'</div><div>Update date: <b>'+esc(fmt(S.date))+'</b>'+(S.by?' | Updated by: <b>'+esc(S.by)+'</b>':'')+'</div></div>';
+  h+='<div class="g"><div class="t done"><b>'+c.done+'</b><span>Completed</span></div><div class="t prog"><b>'+c.prog+'</b><span>In progress</span></div><div class="t delay"><b>'+c.delay+'</b><span>Delayed</span></div><div class="t wait"><b>'+c.wait+'</b><span>Waiting</span></div><div class="t" style="background:#ffe8ed;color:#b3123a"><b>'+c.help+'</b><span>Need HO support</span></div><div class="t none"><b>'+c.winNone+'</b><span>To update (next '+wkN()+' weeks)</span></div></div><div style="font-size:12px;color:#475569;margin-bottom:6px">Shows activities updated by the team and all activities starting before '+esc(fmt(winEnd()))+'. The Excel file has every P6 activity.</div>';
+  SEC.forEach(function(s,si){
+    var its=ACT.filter(function(a){return a.sec===s.id&&(isUpd(IT(a.id))||inWin(a))});
+    if(!its.length)return;
+    h+='<h2>'+(si+1)+'. '+esc(s.t)+'</h2><table><tr><th>#</th><th>Activity</th><th>Plan</th><th>Status</th><th>Actual / expected</th><th>Notes</th></tr>';
+    its.forEach(function(a){
+      var r=IT(a.id),act=[];
+      if(r.as)act.push('Started '+fmt(r.as));if(r.af)act.push('Finished '+fmt(r.af));if(r.ef&&r.st!=='done')act.push('Expected finish '+fmt(r.ef));
+      var v=varInfo(a,r);if(v)act.push(v.t);
+      var nt=[];if(r.rs&&r.rs.length)nt.push('Reason: '+r.rs.join(', '));if(r.help)nt.push('<span class="help">Needs HO support</span>');if(r.rm)nt.push(esc(r.rm));
+      h+='<tr><td>'+a.n+'</td><td><b>'+esc(a.id)+'</b> '+esc(a.name)+(a.wb?'<br><span style="color:#64748b;font-size:11px">'+esc(a.wb)+'</span>':'')+'</td><td>'+esc(fmt(a.s))+' to '+esc(fmt(a.f))+'</td><td><span class="p '+(r.st||'none')+'">'+esc(r.st?STL[r.st]+(r.pct&&r.st!=='done'?' '+r.pct+'%':''):'Not updated')+'</span></td><td>'+act.map(esc).join('<br>')+'</td><td>'+nt.map(function(x){return x.indexOf('<span')===0?x:esc(x)}).join('<br>')+'</td></tr>'});
+    h+='</table>'});
+  h+='<div class="ft">Thank you, site team, for your update and support.</div></div></body></html>';
+  return h}
+/* ---- Excel (.xlsx) without any library ---- */
+function xe(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'')}
+function colL(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function serial(s){var p=s.split('-');return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(1899,11,30))/86400000)}
+function T(v,s){return {t:'s',v:v,s:s||0}}
+function N(v,s){return {t:'n',v:v,s:s||0}}
+function D(v){return {t:'d',v:v,s:2}}
+function cx(ref,c){
+  if(!c||c.v===''||c.v==null)return (c&&c.s)?'<c r="'+ref+'" s="'+c.s+'"/>':'';
+  if(c.t==='n')return '<c r="'+ref+'"'+(c.s?' s="'+c.s+'"':'')+'><v>'+c.v+'</v></c>';
+  if(c.t==='d')return '<c r="'+ref+'" s="2"><v>'+serial(c.v)+'</v></c>';
+  return '<c r="'+ref+'"'+(c.s?' s="'+c.s+'"':'')+' t="inlineStr"><is><t xml:space="preserve">'+xe(c.v)+'</t></is></c>'}
+function sheetXml(rows,widths,freeze,filterRef){
+  var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  if(freeze)x+='<sheetViews><sheetView workbookViewId="0"><pane ySplit="'+freeze+'" topLeftCell="A'+(freeze+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+  x+='<cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join('')+'</cols><sheetData>';
+  rows.forEach(function(r,ri){x+='<row r="'+(ri+1)+'">'+r.map(function(c,ci){return cx(colL(ci)+(ri+1),c)}).join('')+'</row>'});
+  x+='</sheetData>';
+  if(filterRef)x+='<autoFilter ref="'+filterRef+'"/>';
+  return x+'</worksheet>'}
+var STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2A47"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE6F6EC"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7F0FF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF3DC"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF0E9FF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF2F7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="15" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="6" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+var STSTYLE={done:4,prog:5,delay:6,wait:7,notst:8};
+function xlsxFiles(onlyUpd){
+  var H=['S.No','Section','Work package (P6 WBS)','Activity ID','Activity','Responsibility','Planned start','Planned finish','Planned duration (working days)','Float (days)','Status','% done','Actual start','Actual finish','Expected finish','Days vs plan (+ after plan)','Reasons','Need HO support','Remarks','Updated by','Update date'];
+  var rows=[H.map(function(x){return T(x,1)})];
+  ACT.forEach(function(a){
+    if(onlyUpd&&!isUpd(IT(a.id)))return;
+    var r=IT(a.id),sc=SEC.filter(function(s){return s.id===a.sec})[0].t,dv=daysVs(a,r);
+    rows.push([N(a.n),T(sc,3),T(a.wb,3),T(a.id),T(a.name,3),T(a.who),D(a.s),D(a.f),N(a.d),N(a.fl),
+      r.st?T(STL[r.st],STSTYLE[r.st]):T('Not updated',8),
+      r.st==='done'?N(100):(r.pct?N(+r.pct):T('')),
+      r.as?D(r.as):T(''),r.af?D(r.af):T(''),(r.ef&&r.st!=='done')?D(r.ef):T(''),
+      dv===''?T(''):N(dv),T((r.rs||[]).join(', '),3),T(r.help?'Yes':''),T(r.rm||'',3),T(S.by||''),D(S.date)])});
+  var c=counts();
+  var sum=[[T('Programme Update (P6)',9)],[T(PJ.name+', '+PJ.pkg)],[T(PJ.stretch)],[T('Client: '+PJ.client)],[T('Contractor: '+PJ.contractor)],[T('Update date',9),D(S.date)],[T('Updated by',9),T(S.by||'')],[T('')],
+    [T('Status',1),T('Number of activities',1)],
+    [T('Completed',4),N(c.done)],[T('In progress',5),N(c.prog)],[T('Delayed',6),N(c.delay)],[T('Waiting',7),N(c.wait)],[T('Not started',8),N(c.notst)],[T('Not yet updated (all activities)'),N(c.none)],[T('Need HO support',9),N(c.help)],[T('Total activities',9),N(ACT.length)],[T('')],[T('Next '+wkN()+' weeks (to '+fmt(winEnd())+')',9),N(c.win)],[T('Of these, updated'),N(c.winUpd)],[T('Of these, not yet updated'),N(c.winNone)]];
+  var enc=new TextEncoder();
+  function f(name,txt){return {name:name,data:enc.encode(txt)}}
+  return [
+   f('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'),
+   f('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'),
+   f('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Look-ahead update" sheetId="1" r:id="rId1"/><sheet name="Summary" sheetId="2" r:id="rId2"/></sheets></workbook>'),
+   f('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'),
+   f('xl/styles.xml',STYLES),
+   f('xl/worksheets/sheet1.xml',sheetXml(rows,[6,26,34,11,52,14,13,13,14,9,14,8,13,13,14,14,24,11,40,14,13],1,'A1:U'+rows.length)),
+   f('xl/worksheets/sheet2.xml',sheetXml(sum,[28,22],0,null))]}
+function crc32(u8){var t=crc32.t;if(!t){t=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0}}
+  var c2=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c2=t[(c2^u8[i])&255]^(c2>>>8);return (c2^0xFFFFFFFF)>>>0}
+function zipBytes(files){
+  var enc=new TextEncoder(),parts=[],cd=[],off=0;
+  files.forEach(function(f){
+    var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    var lh=new Uint8Array(30+nm.length),v=new DataView(lh.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(8,0,true);v.setUint16(10,0,true);v.setUint16(12,0x21,true);
+    v.setUint32(14,crc,true);v.setUint32(18,sz,true);v.setUint32(22,sz,true);v.setUint16(26,nm.length,true);v.setUint16(28,0,true);lh.set(nm,30);
+    parts.push(lh,f.data);
+    var ch=new Uint8Array(46+nm.length),w=new DataView(ch.buffer);
+    w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(10,0,true);w.setUint16(12,0,true);w.setUint16(14,0x21,true);
+    w.setUint32(16,crc,true);w.setUint32(20,sz,true);w.setUint32(24,sz,true);w.setUint16(28,nm.length,true);w.setUint16(30,0,true);w.setUint16(32,0,true);w.setUint16(34,0,true);w.setUint16(36,0,true);w.setUint32(38,0,true);w.setUint32(42,off,true);ch.set(nm,46);
+    cd.push(ch);off+=lh.length+sz});
+  var cdsz=0;cd.forEach(function(x){cdsz+=x.length});
+  var end=new Uint8Array(22),e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true);e.setUint16(4,0,true);e.setUint16(6,0,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdsz,true);e.setUint32(16,off,true);e.setUint16(20,0,true);
+  var all=parts.concat(cd,[end]),tot=0;all.forEach(function(x){tot+=x.length});
+  var out=new Uint8Array(tot),p=0;all.forEach(function(x){out.set(x,p);p+=x.length});return out}
+function xlsxBytes(onlyUpd){return zipBytes(xlsxFiles(onlyUpd))}
+//ENDPURE
+
+/* ================= Screen part ================= */
+var KEY='lau_v1',F='win',Q='',OPEN={},SECOPEN={},NS_RS=['Weather','Approval pending','Material','Labour','Drawing or design','Land or site access','Equipment','Other'],PCTS=['10','25','50','75','90'];
+var MIME_X='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function h(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(k==='class')e.className=a[k];else if(k==='text')e.textContent=a[k];else if(k.slice(0,2)==='on')e[k]=a[k];else e.setAttribute(k,a[k])}
+  if(c)(Array.isArray(c)?c:[c]).forEach(function(x){if(x==null)return;e.appendChild(typeof x==='string'?document.createTextNode(x):x)});return e}
+function $(id){return document.getElementById(id)}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(function(){t.className=''},2600)}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}S.date=todayIso();if(!S.items)S.items={}}
+var st2;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='✓ Saved on this phone';clearTimeout(st2);st2=setTimeout(function(){$('saved').textContent='Saved on this phone'},1500)}catch(e){$('saved').textContent='Not saved (private mode?)'}}
+function ens(id){return S.items[id]||(S.items[id]={})}
+function secOf(id){return SEC.filter(function(s){return s.id===id})[0]}
+function getA(id){return ACT.filter(function(a){return a.id===id})[0]}
+
+function match(a){var r=IT(a.id);
+  if(F==='done'||F==='prog'||F==='delay'||F==='wait'){if(r.st!==F)return false}
+  else if(F==='help'){if(!r.help)return false}
+  else if(F==='notupd'){if(isUpd(r)||!inWin(a))return false}
+  else if(F==='due'){if(r.st==='done'||a.ongoing||dd(S.date,a.f)>7||a.f<S.date)return false}
+  else if(F==='win'&&!Q){if(!inWin(a))return false}
+  if(Q){var t=(a.id+' '+a.name+' '+a.wb+' #'+a.n).toLowerCase();if(t.indexOf(Q)<0)return false}
+  return true}
+
+function headEl(a){
+  var r=IT(a.id),b=h('button',{class:'head',type:'button'});
+  b.onclick=function(){OPEN[a.id]=!OPEN[a.id];refreshCard(a.id)};
+  b.appendChild(h('div',{class:'meta'},[h('span',{text:'#'+a.n+' · '+a.id}),a.who==='Employer'?h('span',{class:'tag emp',text:'Employer activity'}):null,(a.fl<=5&&!a.ongoing&&a.f>=S.date)?h('span',{class:'tag tight',text:'Time is tight'}):null]));
+  b.appendChild(h('div',{class:'nm',text:a.name}));
+  b.appendChild(h('div',{class:'plan',text:a.ongoing?('Ongoing: '+fmt(a.s)+' → '+fmt(a.f)):('Plan: '+fmt(a.s)+' → '+fmt(a.f)+' · '+a.d+' working days')}));
+  var p=h('div',{class:'pills'});
+  p.appendChild(h('span',{class:'pill '+(r.st||'none'),text:r.st?(STICON[r.st]+' '+STL[r.st]+((r.pct&&r.st!=='done')?' '+r.pct+'%':'')):(isUpd(r)?'Noted':'Not updated')}));
+  var v=varInfo(a,r)||hintInfo(a,r);if(v)p.appendChild(h('span',{class:'pill '+v.c,text:v.t}));
+  if(r.help)p.appendChild(h('span',{class:'pill help',text:'🙋 Needs HO support'}));
+  b.appendChild(p);return b}
+
+function dateRow(a,r,label,key,today,plan){
+  var inp=h('input',{type:'date'});inp.value=r[key]||'';
+  inp.onchange=function(){ens(a.id)[key]=inp.value;save();refreshCard(a.id)};
+  var m=h('div',{class:'mini'});
+  if(today)m.appendChild(h('button',{type:'button',class:'mb',text:'Today',onclick:function(){ens(a.id)[key]=S.date;save();refreshCard(a.id)}}));
+  if(plan)m.appendChild(h('button',{type:'button',class:'mb',text:'As planned',onclick:function(){ens(a.id)[key]=plan;save();refreshCard(a.id)}}));
+  return h('div',{class:'df'},[h('label',{text:label}),inp,m])}
+
+function bodyEl(a){
+  var r=IT(a.id),b=h('div',{class:'body'});
+  if(a.who==='Employer')b.appendChild(h('div',{class:'note',text:'This is an Employer activity. Please record what you have received or know.'}));
+  b.appendChild(h('h4',{text:'What is happening?'}));
+  var o=h('div',{class:'opts'});
+  ['notst','prog','done','delay','wait'].forEach(function(k){
+    o.appendChild(h('button',{type:'button',class:'opt s-'+k+(r.st===k?' on':''),text:STICON[k]+' '+STL[k],onclick:function(){
+      var x=ens(a.id);
+      if(x.st===k){x.st=''}else{x.st=k;if(k==='done'){if(!x.af)x.af=S.date;x.pct='100'}else if(x.pct==='100'){x.pct=''}}
+      save();refreshCard(a.id)}}))});
+  b.appendChild(o);
+  if(!r.st)b.appendChild(h('div',{class:'note',text:'Tap one status above. You can tap it again to undo.'}));
+  var st=r.st;
+  if(st==='prog'||st==='delay'||st==='wait'||st==='done'){
+    b.appendChild(h('h4',{text:'Dates (only if you know them)'}));
+    b.appendChild(dateRow(a,r,'Actual start','as',true,a.s));
+    if(st==='done')b.appendChild(dateRow(a,r,'Actual finish','af',true,a.f));
+    else b.appendChild(dateRow(a,r,'Expected finish','ef',false,a.f))}
+  if(st==='prog'||st==='delay'||st==='wait'){
+    b.appendChild(h('h4',{text:'How much is done? (optional)'}));
+    var po=h('div',{class:'opts'});
+    PCTS.forEach(function(p){po.appendChild(h('button',{type:'button',class:'opt sm p'+(r.pct===p?' on':''),text:p+'%',onclick:function(){var x=ens(a.id);x.pct=(x.pct===p)?'':p;save();refreshCard(a.id)}}))});
+    b.appendChild(po)}
+  if(st==='delay'||st==='wait'){
+    b.appendChild(h('h4',{text:'Reason (you can choose more than one)'}));
+    var ro=h('div',{class:'opts'});
+    NS_RS.forEach(function(p){var on=r.rs&&r.rs.indexOf(p)>=0;ro.appendChild(h('button',{type:'button',class:'opt sm r'+(on?' on':''),text:p,onclick:function(){var x=ens(a.id);x.rs=x.rs||[];var i=x.rs.indexOf(p);if(i>=0)x.rs.splice(i,1);else x.rs.push(p);save();refreshCard(a.id)}}))});
+    b.appendChild(ro)}
+  b.appendChild(h('div',{class:'sw'+(r.help?' on':''),role:'button',tabindex:'0',text:r.help?'🙋 I need HO support for this (tap to undo)':'🙋 I need HO support for this',onclick:function(){var x=ens(a.id);x.help=!x.help;save();refreshCard(a.id)}}));
+  b.appendChild(h('h4',{text:'Anything HO should know? (optional)'}));
+  var ta=h('textarea',{placeholder:'Type here, for example: approval is pending with Thromde',maxlength:'400'});ta.value=r.rm||'';
+  ta.oninput=function(){ens(a.id).rm=ta.value;save();refreshTop()};
+  ta.onchange=function(){var c=$('c-'+a.id);if(c){var old=c.querySelector('.head');if(old)c.replaceChild(headEl(a),old)}};
+  b.appendChild(ta);
+  if(isUpd(r)){var cl=h('button',{type:'button',class:'clr',text:'Clear this activity'});
+    cl.onclick=function(){if(cl.dataset.s==='1'){delete S.items[a.id];save();refreshCard(a.id)}else{cl.dataset.s='1';cl.textContent='Tap again to clear';setTimeout(function(){cl.dataset.s='';cl.textContent='Clear this activity'},2500)}};b.appendChild(cl)}
+  return b}
+
+function cardEl(a){
+  var r=IT(a.id),c=h('div',{class:'card act',id:'c-'+a.id});
+  c.style.setProperty('--sc',r.st?STC[r.st]:'#cbd5e1');
+  c.appendChild(headEl(a));if(OPEN[a.id])c.appendChild(bodyEl(a));return c}
+function refreshCard(id){var a=getA(id),old=$('c-'+id);if(old)old.parentNode.replaceChild(cardEl(a),old);refreshTop()}
+
+function refreshTop(){
+  var c=counts();
+  $('pbar').style.width=Math.round(c.winUpd*100/Math.max(c.win,1))+'%';
+  var m=c.winUpd===0?"Let's start. Tap any activity below.":c.winUpd<c.win/2?'Good going. '+c.winUpd+' of '+c.win+' look-ahead activities updated.':c.winUpd<c.win?'Almost there. '+c.winUpd+' of '+c.win+' look-ahead activities updated.':'All '+c.win+' look-ahead activities updated. Thank you! Now tap Share.';
+  $('ptxt').textContent=m;
+  var tl=[['done','Completed',c.done],['prog','In progress',c.prog],['delay','Delayed',c.delay],['wait','Waiting',c.wait],['help','Need HO support',c.help],['notupd','Still to update',c.winNone]];
+  var t=$('tiles');t.innerHTML='';
+  tl.forEach(function(x){t.appendChild(h('button',{type:'button',class:'tile t-'+x[0]+(F===x[0]?' on':''),onclick:function(){F=(F===x[0])?'win':x[0];renderAll()}},[h('b',{text:String(x[2])}),h('span',{text:x[1]})]))});
+  SEC.forEach(function(s){var el=$('sc-'+s.id);if(!el)return;var it=ACT.filter(function(a){return a.sec===s.id&&match(a)}),u=it.filter(function(a){return isUpd(IT(a.id))}).length;el.textContent=u+' of '+it.length+' updated';var b=$('sb-'+s.id);if(b)b.style.width=Math.round(u*100/Math.max(it.length,1))+'%'})}
+
+function renderChips(){
+  var c=$('chips');c.innerHTML='';
+  [['win','Next '+wkN()+' weeks'],['all','All activities'],['notupd','Still to update'],['due','Due this week'],['help','Need support']].forEach(function(x){
+    c.appendChild(h('button',{type:'button',class:'chip'+(F===x[0]?' on':''),text:x[1],onclick:function(){F=x[0];renderAll()}}))})}
+function renderList(){
+  var L=$('list');L.innerHTML='';var any=false,total=0;
+  SEC.forEach(function(s,si){
+    var vis=ACT.filter(function(a){return a.sec===s.id&&match(a)});
+    if(!vis.length)return;any=true;total+=vis.length;
+    var u=vis.filter(function(a){return isUpd(IT(a.id))}).length;
+    var dflt=(F!=='all')||!!Q,open=(SECOPEN[s.id]===undefined)?dflt:SECOPEN[s.id];
+    var hd=h('div',{class:'sec',role:'button',onclick:function(){SECOPEN[s.id]=!open;renderList()}},[h('h2',{text:(si+1)+'. '+s.t}),h('span',{class:'cnt',id:'sc-'+s.id,text:u+' of '+vis.length+' updated'}),h('span',{class:'chev',text:open?'▲':'▼'})]);
+    L.appendChild(hd);
+    L.appendChild(h('div',{class:'secbar'},[h('i',{id:'sb-'+s.id,style:'width:'+Math.round(u*100/vis.length)+'%'})]));
+    if(open){var lastWb=null;vis.forEach(function(a){
+      if(a.wb&&a.wb!==lastWb){L.appendChild(h('div',{class:'sub2',text:a.wb}))}
+      lastWb=a.wb;L.appendChild(cardEl(a))})}});
+  if(!any)L.appendChild(h('div',{class:'card empty',text:'Nothing to show here. Tap "All activities" to see everything.'}));
+  else if(F==='win'&&!Q)L.appendChild(h('div',{class:'foot',text:'Showing '+total+' activities starting before '+fmt(winEnd())+'. Tap "All activities" to see the rest of the programme.'}))}
+function renderWins(){var w=$('wins');w.innerHTML='';[28,56,84].forEach(function(d){w.appendChild(h('button',{type:'button',class:'chip'+((S.win||84)===d?' on':''),text:(d/7)+' weeks',onclick:function(){S.win=d;save();renderAll()}}))})}
+function renderAll(){renderWins();renderChips();renderList();refreshTop()}
+
+/* ---- sharing ---- */
+function copyText(t,done){
+  function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.focus();x.select();try{document.execCommand('copy');done&&done(true)}catch(e){done&&done(false)}x.remove()}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){done&&done(true)},fb);else fb()}
+function dl(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);toast('Saved: '+name)}
+function shareFile(blob,name,type,title){
+  var f=null;try{f=new File([blob],name,{type:type})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:title}).catch(function(e){if(!e||e.name!=='AbortError')dl(blob,name)});return}
+  dl(blob,name);toast('Saved. Now attach it in WhatsApp from your Downloads or Files.')}
+function fname(ext){return 'P6-Update-'+S.date+'.'+ext}
+function closeSheet(){var o=$('ov');if(o)o.remove()}
+function openSheet(){
+  closeSheet();
+  var ta=h('textarea',{id:'msg'});ta.value=buildText();
+  var ov=h('div',{class:'overlay',id:'ov',onclick:function(e){if(e.target===ov)closeSheet()}});
+  var sh=h('div',{class:'sheet'});
+  sh.appendChild(h('button',{class:'x',type:'button',text:'✕',onclick:closeSheet}));
+  sh.appendChild(h('h3',{text:'Share your update'}));
+  sh.appendChild(h('div',{class:'pj',text:'Choose any one. Check the message first; you can edit it.'}));
+  var b1=h('div',{class:'blk'});
+  b1.appendChild(h('h4',{text:'💬 WhatsApp group or Text'}));
+  b1.appendChild(h('p',{text:'Tap "Copy and open WhatsApp", then open the group and paste. This works for any length.'}));
+  b1.appendChild(ta);
+  var bt=h('div',{class:'btns'});
+  bt.appendChild(h('button',{type:'button',class:'btn grn',text:'Copy and open WhatsApp',onclick:function(){copyText(ta.value,function(ok){toast(ok?'Copied. Open your group and paste.':'Could not copy. Please select the text and copy it.');if(ok)setTimeout(function(){location.href='whatsapp://send'},500)})}}));
+  bt.appendChild(h('button',{type:'button',class:'btn',text:'Copy text only',onclick:function(){copyText(ta.value,function(ok){toast(ok?'Copied.':'Could not copy.')})}}));
+  bt.appendChild(h('button',{type:'button',class:'btn',text:'Short summary to WhatsApp',onclick:function(){var s=buildShort(1800);window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank')}}));
+  bt.appendChild(h('button',{type:'button',class:'btn',text:'Save as .txt file',onclick:function(){dl(new Blob([ta.value],{type:'text/plain'}),fname('txt'))}}));
+  b1.appendChild(bt);sh.appendChild(b1);
+  var b2=h('div',{class:'blk'});
+  b2.appendChild(h('h4',{text:'📊 Excel file (.xlsx)'}));
+  b2.appendChild(h('p',{text:'Opens in Excel, Google Sheets and phone spreadsheet apps. Has every P6 activity and a Summary sheet. You can also send only the rows you updated.'}));
+  var x2=h('div',{class:'btns'});
+  x2.appendChild(h('button',{type:'button',class:'btn pri',text:'Share Excel (all activities)',onclick:function(){shareFile(new Blob([xlsxBytes(false)],{type:MIME_X}),fname('xlsx'),MIME_X,'P6 Update')}}));
+  x2.appendChild(h('button',{type:'button',class:'btn',text:'Share Excel (updated rows only)',onclick:function(){shareFile(new Blob([xlsxBytes(true)],{type:MIME_X}),fname('xlsx'),MIME_X,'Update')}}));
+  x2.appendChild(h('button',{type:'button',class:'btn',text:'Save to phone',onclick:function(){dl(new Blob([xlsxBytes(false)],{type:MIME_X}),fname('xlsx'))}}));
+  b2.appendChild(x2);sh.appendChild(b2);
+  var b3=h('div',{class:'blk'});
+  b3.appendChild(h('h4',{text:'🌐 HTML report'}));
+  b3.appendChild(h('p',{text:'A neat page with colours that opens in any browser. Good for email or WhatsApp.'}));
+  var x3=h('div',{class:'btns'});
+  x3.appendChild(h('button',{type:'button',class:'btn pri',text:'Share HTML report',onclick:function(){shareFile(new Blob([buildHtml()],{type:'text/html'}),fname('html'),'text/html','Look-ahead Update')}}));
+  x3.appendChild(h('button',{type:'button',class:'btn',text:'Save to phone',onclick:function(){dl(new Blob([buildHtml()],{type:'text/html'}),fname('html'))}}));
+  b3.appendChild(x3);sh.appendChild(b3);
+  sh.appendChild(h('div',{class:'foot',text:'On iPhone, if a file does not share directly, use Save, then open Files and share from there.'}));
+  ov.appendChild(sh);document.body.appendChild(ov)}
+
+/* ---- start ---- */
+function init(){
+  load();
+  $('pjline').textContent=PJ.name+', '+PJ.pkg+' | '+PJ.stretch;
+  $('foot').textContent='Client: '+PJ.client+' | Contractor: '+PJ.contractor;
+  $('rdate').value=S.date;$('rby').value=S.by||'';
+  $('rdate').onchange=function(){if($('rdate').value){S.date=$('rdate').value;renderAll()}};
+  $('rby').oninput=function(){S.by=$('rby').value;save()};
+  $('q').oninput=function(){Q=$('q').value.trim().toLowerCase();renderList()};
+  $('tipHide').onclick=function(){S.tip=false;$('tip').classList.add('hidden');save()};
+  $('showTip').onclick=function(){S.tip=true;$('tip').classList.remove('hidden');window.scrollTo(0,0);save()};
+  var ca=$('clearAll');ca.onclick=function(){if(ca.dataset.s==='1'){S.items={};S.by='';$('rby').value='';save();renderAll();toast('All entries cleared');ca.dataset.s='';ca.textContent='Clear all entries on this phone'}else{ca.dataset.s='1';ca.textContent='Tap again to clear everything';setTimeout(function(){ca.dataset.s='';ca.textContent='Clear all entries on this phone'},3000)}};
+  $('shareBtn').onclick=openSheet;
+  if(!S.tip)$('tip').classList.add('hidden');
+  var ua=navigator.userAgent||'',pt=$('platTip');
+  if(/iPhone|iPad|iPod/i.test(ua))pt.textContent='iPhone tip: open this page in Safari. Tap the Share icon, then "Add to Home Screen" for one-tap access.';
+  else if(/Android/i.test(ua))pt.textContent='Android tip: open this page in Chrome. Tap the three dots, then "Add to Home screen" for one-tap access.';
+  else pt.textContent='Tip: on a phone, add this page to the Home screen for one-tap access.';
+  renderAll()}
+if(typeof document!=='undefined'&&document.getElementById('list'))init();
+</script>
+</body>
+</html>
